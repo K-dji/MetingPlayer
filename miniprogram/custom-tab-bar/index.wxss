@@ -1,0 +1,175 @@
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  height: 120rpx;
+  /* 全面屏手势条：content-box 让安全区加在 120rpx 之外，不挤压图标 */
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  display: flex;
+  align-items: stretch;
+  background: var(--elev);
+  border-top: 1rpx solid var(--line);
+  box-sizing: content-box;
+}
+
+.tabbar__item {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4rpx;
+  color: var(--text-3);
+  font-size: 21rpx;
+}
+
+.tabbar__item.is-active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tabbar__indicator {
+  position: absolute;
+  top: 6rpx;
+  width: 36rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: var(--accent-strong);
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.2s ease, transform 0.28s ease;
+}
+
+.tabbar__item.is-active .tabbar__indicator {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.tabbar__icon {
+  width: 36rpx;
+  height: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+}
+
+.tabbar__item.is-active .tabbar__icon {
+  color: var(--accent-strong);
+}
+
+/* 房子：屋顶三角 + 屋身 */
+.ic-home {
+  position: relative;
+  width: 34rpx;
+  height: 32rpx;
+}
+
+.ic-home::before {
+  content: '';
+  position: absolute;
+  left: 1rpx;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-bottom: 14rpx solid currentColor;
+}
+
+.ic-home::after {
+  content: '';
+  position: absolute;
+  left: 5rpx;
+  top: 14rpx;
+  width: 24rpx;
+  height: 16rpx;
+  border: 4rpx solid currentColor;
+  border-top: none;
+  border-radius: 0 0 5rpx 5rpx;
+  box-sizing: border-box;
+}
+
+/* 放大镜 */
+.ic-mag {
+  position: relative;
+  width: 24rpx;
+  height: 24rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ic-mag::after {
+  content: '';
+  position: absolute;
+  right: -9rpx;
+  bottom: -6rpx;
+  width: 12rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* 人像：头 + 肩 */
+.ic-user {
+  position: relative;
+  width: 32rpx;
+  height: 34rpx;
+}
+
+.ic-user::before {
+  content: '';
+  position: absolute;
+  left: 9rpx;
+  top: 0;
+  width: 14rpx;
+  height: 14rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ic-user::after {
+  content: '';
+  position: absolute;
+  left: 3rpx;
+  bottom: 0;
+  width: 26rpx;
+  height: 14rpx;
+  border: 4rpx solid currentColor;
+  border-bottom: none;
+  border-radius: 14rpx 14rpx 0 0;
+  box-sizing: border-box;
+}
+
+/* 大屏：底部导航别横贯整个 iPad，收窄居中更好按 */
+@media (min-width: 500px) {
+  .tabbar {
+    left: 50%;
+    right: auto;
+    width: 520px;
+    transform: translateX(-50%);
+    border-radius: 20px 20px 0 0;
+    border-left: 1rpx solid var(--line);
+    border-right: 1rpx solid var(--line);
+  }
+}
+
+/* 小屏：图标与文字再收一点，避免拥挤 */
+@media (max-width: 340px) {
+  .tabbar {
+    height: 108rpx;
+  }
+
+  .tabbar__label {
+    font-size: 20rpx;
+  }
+}
+

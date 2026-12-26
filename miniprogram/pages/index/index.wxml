@@ -1,0 +1,145 @@
+<view class="page-root {{themeClass}}">
+  <app-bar bind:menu="onMenu" bind:search="onSearch" bind:home="onHome" />
+
+  <view class="view">
+    <view class="page">
+      <view wx:if="{{demo && notice}}" class="notice">
+        <view class="notice__dot">!</view>
+        <text class="notice__text">{{notice}}</text>
+      </view>
+
+      <view class="refresh-bar">
+        <text class="refresh-bar__text">{{refreshing ? '正在换一批…' : '下拉刷新，换一批新歌'}}</text>
+      </view>
+
+      <view wx:if="{{loading && sections.length === 0}}" class="rail">
+        <view class="skeleton chart-skeleton"></view>
+        <view class="skeleton chart-skeleton"></view>
+        <view class="skeleton chart-skeleton"></view>
+      </view>
+
+      <view wx:else class="rail">
+        <view
+          wx:for="{{charts}}"
+          wx:key="id"
+          class="chart fade-in"
+          hover-class="chart--hover"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          bindtap="onPlaySection"
+        >
+          <view class="chart__cover" style="{{item.coverStyle}}">
+            <text class="chart__glyph">{{item.glyph}}</text>
+            <view class="chart__count"><text class="chart__note">♪</text>{{item.count}}</view>
+            <view class="chart__play"><view class="ic-play"></view></view>
+          </view>
+          <text class="chart__name">{{item.name}}</text>
+          <text class="chart__meta">{{item.desc}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{loading && sections.length === 0}}" class="section">
+        <view class="skeleton sk-title"></view>
+        <view class="section-loading">
+          <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="skeleton sk-row"></view>
+        </view>
+      </view>
+
+      <view
+        wx:for="{{sections}}"
+        wx:key="key"
+        wx:for-item="section"
+        class="section"
+      >
+        <view class="section-head">
+          <view class="section-head__text">
+            <text class="section-title">{{section.title}}</text>
+            <text class="section-sub">{{section.subtitle}}</text>
+          </view>
+          <view
+            class="link-btn"
+            data-id="{{section.id}}"
+            data-name="{{section.title}}"
+            bindtap="onPlaySection"
+          >
+            <view class="ic-play link-play"></view>
+            <text>播放全部</text>
+          </view>
+        </view>
+
+        <view wx:if="{{!section.loaded}}" class="section-loading">
+          <view wx:for="{{[1, 2, 3, 4]}}" wx:key="*this" class="skeleton sk-row"></view>
+        </view>
+
+        <view wx:elif="{{section.songs.length === 0}}" class="section-empty">
+          <text class="section-empty__text">这一栏暂时没有可播放曲目，点右上「换一批」再试</text>
+        </view>
+
+        <view wx:else class="tracklist">
+          <song-item
+            wx:for="{{section.songs}}"
+            wx:key="key"
+            wx:for-index="si"
+            item="{{item}}"
+            active="{{playerItem && playerItem.key === item.key}}"
+            playing="{{playerPlaying}}"
+            data-si="{{si}}"
+            data-section="{{section.key}}"
+            bind:select="onSelect"
+          />
+        </view>
+      </view>
+
+      <view class="section">
+        <view class="section-head">
+          <view class="section-head__text">
+            <text class="section-title">精选歌单</text>
+            <text class="section-sub">{{playlistsAi ? 'AI 现编的主题，和榜单不重样' : 'AI 暂时没应答，先用这组备选'}}</text>
+          </view>
+          <view class="link-btn {{curating ? 'link-btn--busy' : ''}}" bindtap="onRefreshCuration">
+            <text>{{curating ? '编排中…' : '换一组'}}</text>
+          </view>
+        </view>
+
+        <view class="grid">
+          <view
+            wx:for="{{playlists}}"
+            wx:key="key"
+            class="pl fade-in"
+            hover-class="pl--hover"
+            data-keyword="{{item.keyword}}"
+            data-name="{{item.name}}"
+            bindtap="onPlayCurated"
+          >
+            <view class="pl__cover" style="{{item.coverStyle}}">
+              <text class="pl__glyph">{{item.glyph}}</text>
+              <view wx:if="{{item.ai}}" class="pl__badge">AI</view>
+              <view class="pl__play"><view class="ic-play"></view></view>
+            </view>
+            <text class="pl__name">{{item.name}}</text>
+            <text class="pl__meta">{{item.meta}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="footer">
+        <text class="footer__text">Meting Player · 基于 Meting 协议</text>
+        <text class="footer__sub">音频由各音乐平台提供，仅供学习交流</text>
+      </view>
+    </view>
+  </view>
+
+  <mini-player
+    item="{{playerItem}}"
+    playing="{{playerPlaying}}"
+    loading="{{playerLoading}}"
+    progress="{{playerProgress}}"
+    queueCount="{{queueCount}}"
+    bind:open="onOpenPlayer"
+    bind:toggle="onToggle"
+    bind:queue="onOpenQueue"
+  />
+
+  <app-drawer show="{{showDrawer}}" active="home" bind:close="onCloseDrawer" />
+
+</view>

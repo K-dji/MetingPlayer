@@ -1,0 +1,358 @@
+<view class="page-root {{themeClass}}">
+  <app-bar back bind:back="onBack" bind:search="onSearch" bind:home="onHome" />
+
+  <view class="view">
+    <view class="page">
+      <scroll-view class="seg" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="seg__inner">
+          <view
+            wx:for="{{tabs}}"
+            wx:key="key"
+            class="seg__item {{tab === item.key ? 'is-on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTab"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+
+      <!-- 播放 -->
+      <block wx:if="{{tab === 'play'}}">
+        <view class="set-card">
+          <text class="set-card__title">播放</text>
+          <text class="set-card__sub">音质与连播偏好会保存在本机</text>
+          <view class="divider set-divider"></view>
+
+          <view class="set-block">
+            <text class="set-label">音质</text>
+            <text class="set-hint">请求 320K 时若音源仅提供 128K 会自动降级</text>
+            <view class="segs">
+              <view
+                wx:for="{{qualities}}"
+                wx:key="key"
+                class="segs__item {{settings.quality === item.key ? 'is-on' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="onQuality"
+              >{{item.label}}</view>
+            </view>
+          </view>
+
+          <view class="divider"></view>
+
+          <view class="set-row">
+            <view class="set-row__text">
+              <text class="set-label">自动播放下一首</text>
+              <text class="set-hint">一曲结束后继续播放队列</text>
+            </view>
+            <switch
+              checked="{{settings.autoNext}}"
+              color="#0e7d8c"
+              bindchange="onAutoNext"
+            />
+          </view>
+
+          <view class="divider"></view>
+
+          <view class="set-block">
+            <text class="set-label">默认播放模式</text>
+            <view class="segs segs--wrap">
+              <view
+                wx:for="{{modes}}"
+                wx:key="key"
+                class="segs__item {{settings.playMode === item.key ? 'is-on' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="onMode"
+              >{{item.label}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 音源 -->
+      <block wx:elif="{{tab === 'source'}}">
+        <view class="set-card">
+          <text class="set-card__title">默认音源</text>
+          <text class="set-card__sub">决定搜索默认项与播放时优先使用的音源。首页榜单固定取网易云榜单数据，播放时再按这里的设置换源。</text>
+
+          <view class="src-list">
+            <view
+              wx:for="{{sources}}"
+              wx:key="key"
+              class="src {{settings.defaultSource === item.key ? 'is-on' : ''}}"
+              hover-class="src--hover"
+              data-key="{{item.key}}"
+              bindtap="onSource"
+            >
+              <view class="src__badge">{{item.badge}}</view>
+              <view class="src__main">
+                <text class="src__name">{{item.name}}</text>
+                <text wx:if="{{item.note}}" class="src__note">{{item.note}}</text>
+              </view>
+              <view wx:if="{{item.blocked}}" class="src__warn">暂不可用</view>
+              <view class="radio {{settings.defaultSource === item.key ? 'is-on' : ''}}">
+                <view class="radio__dot"></view>
+              </view>
+            </view>
+          </view>
+
+          <text class="set-hint">某个音源连续解析失败后会被自动暂停 10 分钟，播放时改由其它音源接手，不会影响听歌。</text>
+          <view class="btn-row">
+            <view class="btn btn--ghost" hover-class="pressed" bindtap="onResetHealth">重新检测音源</view>
+          </view>
+        </view>
+
+        <view class="set-card">
+          <text class="set-card__title">外部 Meting 地址</text>
+          <text class="set-hint">地址需要包含 {server} / {type} / {id} 占位符，留空则用内置实例（kfjie → 清羽 → qijieya 依次兜底）。填了但不通也不会全灭，会自动往后切。</text>
+          <input
+            class="field"
+            value="{{apiInput}}"
+            placeholder="https://your-meting.example/api"
+            placeholder-class="field__ph"
+            bindinput="onApiInput"
+          />
+          <text wx:if="{{apiError}}" class="field-error">{{apiError}}</text>
+
+          <view class="btn-row">
+            <view class="btn btn--ghost" hover-class="pressed" bindtap="onResetApi">恢复默认</view>
+            <view class="btn btn--ghost" hover-class="pressed" bindtap="onTestApi">测试连接</view>
+            <view class="btn btn--solid" hover-class="pressed" bindtap="onSaveApi">保存</view>
+          </view>
+
+          <view wx:if="{{testMessage}}" class="test test--{{testState}}">{{testMessage}}</view>
+        </view>
+
+        <view class="set-card">
+          <text class="set-card__title">音源诊断</text>
+          <text class="set-hint">逐层排查：接口能不能搜到歌 → 能不能解析出直链 → 直链在手机上能不能播 → 每家实例各自通不通 → iTunes 试听兜底通不通。放不出声时先跑一遍。</text>
+
+          <view class="diag">
+            <view wx:for="{{diagSteps}}" wx:key="key" class="diag__row">
+              <view class="diag__dot diag__dot--{{item.status}}"></view>
+              <view class="diag__text">
+                <text class="diag__label">{{item.label}}</text>
+                <text class="diag__detail">{{item.detail}}</text>
+              </view>
+            </view>
+            <text wx:if="{{diagSteps.length === 0}}" class="diag__empty">还没跑过诊断</text>
+          </view>
+
+          <view wx:if="{{diagDownloadHosts.length > 0}}" class="diag__hosts">
+            <text class="diag__hosts-title">需要加入 downloadFile 合法域名的地址</text>
+            <view
+              wx:for="{{diagDownloadHosts}}"
+              wx:key="*this"
+              class="host"
+              hover-class="host--hover"
+              data-host="{{item}}"
+              bindtap="onCopyHost"
+            >
+              <text class="host__text">{{item}}</text>
+              <text class="host__copy">复制</text>
+            </view>
+            <text class="diag__hosts-tip">小程序后台 → 开发管理 → 开发设置 → 服务器域名 → downloadFile 合法域名。酷狗走同源流，只需第一项；网易云会跳到 m7xx / m8xx 那 8 台，也必须一起加。</text>
+          </view>
+
+          <view wx:if="{{diagRequestHosts.length > 0}}" class="diag__hosts">
+            <text class="diag__hosts-title">需要加入 request 合法域名的地址</text>
+            <view
+              wx:for="{{diagRequestHosts}}"
+              wx:key="*this"
+              class="host"
+              hover-class="host--hover"
+              data-host="{{item}}"
+              bindtap="onCopyHost"
+            >
+              <text class="host__text">{{item}}</text>
+              <text class="host__copy">复制</text>
+            </view>
+            <text class="diag__hosts-tip">同一页面里的「request 合法域名」，这几项都要加，少一个对应的备用源就用不上</text>
+          </view>
+
+          <view class="btn-row">
+            <view class="btn btn--solid" hover-class="pressed" bindtap="onRunDiagnose">
+              {{diagRunning ? '诊断中…' : '开始诊断'}}
+            </view>
+          </view>
+        </view>
+
+        <view class="set-card">
+          <text class="set-card__title">音频中转地址</text>
+          <text class="set-hint">各平台 CDN 域名（{{whitelistTip}} 等）经常变，逐个加白名单很难维护。自建一个 302 中转后只填这里，白名单里只需要你自己的域名。留空表示直连。</text>
+          <input
+            class="field"
+            value="{{proxyInput}}"
+            placeholder="https://your-domain.com/audio?url={url}"
+            placeholder-class="field__ph"
+            bindinput="onProxyInput"
+          />
+          <view class="btn-row">
+            <view class="btn btn--ghost" hover-class="pressed" bindtap="onSaveProxy">保存</view>
+          </view>
+        </view>
+
+        <view class="set-card">
+          <view class="set-row">
+            <view class="set-row__text">
+              <text class="set-label">AI 智能搜索</text>
+              <text class="set-hint">使用 {{aiModel}} 把一句话转换成搜索条件</text>
+            </view>
+            <switch
+              checked="{{settings.aiEnabled}}"
+              color="#0e7d8c"
+              bindchange="onAiToggle"
+            />
+          </view>
+        </view>
+      </block>
+
+      <!-- 外观 -->
+      <block wx:elif="{{tab === 'look'}}">
+        <view class="set-card">
+          <text class="set-card__title">主题</text>
+          <text class="set-card__sub">顶栏保持墨绿，内容区跟随深浅色切换</text>
+
+          <view class="theme" data-key="system" bindtap="onTheme">
+            <view class="theme__preview theme__preview--auto"><view class="theme__half"></view></view>
+            <view class="theme__text">
+              <text class="set-label">跟随系统</text>
+              <text class="set-hint">随系统的深色模式自动切换</text>
+            </view>
+            <view class="radio {{settings.theme === 'system' ? 'is-on' : ''}}"><view class="radio__dot"></view></view>
+          </view>
+
+          <view class="divider"></view>
+
+          <view class="theme" data-key="light" bindtap="onTheme">
+            <view class="theme__preview theme__preview--light"></view>
+            <view class="theme__text">
+              <text class="set-label">浅色</text>
+              <text class="set-hint">#f4f7fa 内容区，适合白天</text>
+            </view>
+            <view class="radio {{settings.theme === 'light' ? 'is-on' : ''}}"><view class="radio__dot"></view></view>
+          </view>
+
+          <view class="divider"></view>
+
+          <view class="theme" data-key="dark" bindtap="onTheme">
+            <view class="theme__preview theme__preview--dark"></view>
+            <view class="theme__text">
+              <text class="set-label">深色</text>
+              <text class="set-hint">#0a1317 内容区，夜里更护眼</text>
+            </view>
+            <view class="radio {{settings.theme === 'dark' ? 'is-on' : ''}}"><view class="radio__dot"></view></view>
+          </view>
+        </view>
+
+        <view class="set-card">
+          <text class="set-card__title">配色说明</text>
+          <text class="set-hint">墨绿渐变顶栏、浅蓝白内容区与青色强调色参考 Meting Player 网页版；榜单封面用渐变加单字代替版权图片。</text>
+        </view>
+      </block>
+
+      <!-- 数据 -->
+      <block wx:elif="{{tab === 'data'}}">
+        <view class="set-card">
+          <view class="set-row">
+            <text class="set-label">存储占用</text>
+            <text class="set-value">{{storageKB}} KB</text>
+          </view>
+          <view class="divider"></view>
+
+          <view class="act" hover-class="act--hover" bindtap="onClearCache">
+            <text class="act__label">清空搜索缓存</text>
+            <text class="act__hint">删除 10 分钟内缓存的结果</text>
+          </view>
+          <view class="divider"></view>
+
+          <view class="act" hover-class="act--hover" bindtap="onClearAudioCache">
+            <text class="act__label">清空播放地址缓存</text>
+            <text class="act__hint">已缓存 {{audioCacheCount}} 首 · 本地预下载 {{preloadFileCount}} 首，清空后下次会重新解析</text>
+          </view>
+          <view class="divider"></view>
+
+          <view class="act" hover-class="act--hover" bindtap="onShowPlaybackLog">
+            <text class="act__label">后台连播自检</text>
+            <text class="act__hint">{{bgSummary}}，点开看时间线</text>
+          </view>
+          <view class="divider"></view>
+
+          <view class="act" hover-class="act--hover" bindtap="onClearSearchHistory">
+            <text class="act__label">清空搜索历史</text>
+            <text class="act__hint">首页搜索页的关键词记录</text>
+          </view>
+          <view class="divider"></view>
+
+          <view class="act" hover-class="act--hover" bindtap="onClearHistory">
+            <text class="act__label">清空播放记录</text>
+            <text class="act__hint">最近播放列表</text>
+          </view>
+          <view class="divider"></view>
+
+          <view class="act" hover-class="act--hover" bindtap="onClearFavorites">
+            <text class="act__label act__label--danger">清空收藏</text>
+            <text class="act__hint">已收藏的歌曲</text>
+          </view>
+        </view>
+
+        <view class="set-card">
+          <text class="set-card__title">恢复默认</text>
+          <text class="set-hint">会重置接口地址、主题与全部本地记录，操作不可撤销。</text>
+          <view class="btn btn--line btn--danger" hover-class="pressed" bindtap="onResetAll">
+            恢复默认设置
+          </view>
+        </view>
+      </block>
+
+      <!-- 关于 -->
+      <block wx:else>
+        <view class="about-hero">
+          <view class="about-hero__mark">
+            <view class="about-wave"><view class="about-wave__bar"></view><view class="about-wave__bar about-wave__bar--hi"></view><view class="about-wave__bar about-wave__bar--mid"></view></view>
+          </view>
+          <text class="about-hero__name">Meting Player</text>
+          <text class="about-hero__sub">多音源在线音乐播放器 · 微信小程序教育版</text>
+        </view>
+
+        <view class="set-card">
+          <view class="set-row"><text class="set-label">版本</text><text class="set-value">v{{appVersion}}</text></view>
+          <view class="divider"></view>
+          <view class="set-row"><text class="set-label">AppID</text><text class="set-value">{{appId}}</text></view>
+          <view class="divider"></view>
+          <view class="set-row"><text class="set-label">AI 模型</text><text class="set-value">{{aiModel}}</text></view>
+          <view class="divider"></view>
+          <view class="set-row">
+            <view class="set-row__text">
+              <text class="set-label">Meting</text>
+              <text class="set-hint">开源音乐 API 框架</text>
+            </view>
+            <text class="set-link" data-url="https://github.com/metowolf/Meting" bindtap="onCopyLink">复制链接</text>
+          </view>
+          <view class="divider"></view>
+          <view class="set-row">
+            <view class="set-row__text">
+              <text class="set-label">Meting-API</text>
+              <text class="set-hint">标准化的 Meting 接口实现</text>
+            </view>
+            <text class="set-link" data-url="https://github.com/metowolf/Meting-API" bindtap="onCopyLink">复制链接</text>
+          </view>
+        </view>
+
+        <view class="about-note">
+          <text class="about-note__text">音频与封面版权归各音乐平台所有，本项目仅用于学习与技术演示。数据保存在本机，不上传服务器。</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <mini-player
+    item="{{playerItem}}"
+    playing="{{playerPlaying}}"
+    loading="{{playerLoading}}"
+    progress="{{playerProgress}}"
+    queueCount="{{queueCount}}"
+    aboveTab="{{false}}"
+    bind:open="onOpenPlayer"
+    bind:toggle="onToggle"
+    bind:queue="onOpenQueue"
+  />
+</view>

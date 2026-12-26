@@ -1,0 +1,9 @@
+{
+  "desc": "Meting Player 页面索引",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

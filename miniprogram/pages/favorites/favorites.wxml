@@ -1,0 +1,64 @@
+<view class="page-root {{themeClass}}">
+  <app-bar back bind:back="onBack" bind:home="onHomeFallback" bind:search="onGoSearch" />
+
+  <view class="view">
+    <view class="page">
+      <view class="fav-head">
+        <view class="fav-head__text">
+          <text class="fav-head__title">我的收藏</text>
+          <text class="fav-head__sub">共 {{songs.length}} 首 · {{syncLabel}}</text>
+        </view>
+        <view wx:if="{{songs.length > 0}}" class="btn btn--solid fav-head__play" hover-class="pressed" bindtap="onPlayAll">
+          <view class="ic-play"></view>
+          <text>播放全部</text>
+        </view>
+      </view>
+
+      <view wx:if="{{cloudHint}}" class="fav-hint">
+        <text>{{cloudHint}}</text>
+      </view>
+
+      <view wx:if="{{songs.length > 0}}" class="tracklist">
+        <view wx:for="{{songs}}" wx:key="key" class="fav-row">
+          <view class="fav-row__main">
+            <song-item
+              item="{{item}}"
+              active="{{playerItem && playerItem.key === item.key}}"
+              playing="{{playerPlaying}}"
+              data-si="{{index}}"
+              bind:select="onSelect"
+            />
+          </view>
+          <view
+            class="fav-row__remove {{removingKey === item.key ? 'is-busy' : ''}}"
+            hover-class="pressed"
+            data-si="{{index}}"
+            catchtap="onRemove"
+          >
+            <text>{{removingKey === item.key ? '移除中' : '移除'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <empty-state
+        wx:else
+        title="收藏夹还是空的"
+        desc="在播放页点心形按钮，喜欢的歌就会收进这里"
+        action="去搜索"
+        bind:action="onGoSearch"
+      />
+    </view>
+  </view>
+
+  <mini-player
+    item="{{playerItem}}"
+    playing="{{playerPlaying}}"
+    loading="{{playerLoading}}"
+    progress="{{playerProgress}}"
+    queueCount="{{queueCount}}"
+    aboveTab="{{false}}"
+    bind:open="onOpenPlayer"
+    bind:toggle="onToggle"
+    bind:queue="onOpenQueue"
+  />
+</view>

@@ -1,0 +1,240 @@
+<view class="page-root theme-dark np {{cheap ? 'np--cheap' : ''}} {{isSmall ? 'np--small' : ''}} {{isLandscape ? 'np--landscape' : ''}}">
+  <image
+    wx:if="{{item && item.cover && !coverFailed}}"
+    class="np__bg"
+    src="{{item.cover}}"
+    mode="aspectFill"
+  />
+  <view class="np__bg np__bg--fallback" style="{{item ? item.coverStyle : ''}}"></view>
+  <view class="np__scrim"></view>
+
+  <view class="np__inner" style="padding-top: {{statusBarHeight}}px;">
+    <!-- 右上角是微信胶囊的位置，这里不放任何控件；队列入口在下方 chips 里 -->
+    <view class="np__head" style="padding-right: {{capsuleRight}}px;">
+      <view class="np__icon" hover-class="np__icon--hover" bindtap="onBack">
+        <view class="chev"></view>
+      </view>
+      <text class="np__head-title">{{item ? platformName + (sourceSwitched ? ' · 已换源' : ' · 正在播放') : 'Meting Player'}}</text>
+      <view class="np__head-gap"></view>
+    </view>
+
+    <view class="np__stage">
+      <view class="disc {{playing ? 'is-spin' : ''}}" bindtap="onOpenLyric">
+        <view class="disc__ring"></view>
+        <view class="disc__art" style="{{item ? item.coverStyle : ''}}">
+          <image
+            wx:if="{{item && item.cover && !coverFailed}}"
+            class="disc__img"
+            src="{{item.cover}}"
+            mode="aspectFill"
+            binderror="onCoverError"
+          />
+          <text wx:elif="{{item}}" class="disc__initial">{{item.initial}}</text>
+          <view wx:else class="disc__brand"><view class="disc__bar"></view><view class="disc__bar disc__bar--hi"></view><view class="disc__bar disc__bar--mid"></view></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 上次退出时听到一半：点「继续」跳回那一秒 -->
+    <view wx:if="{{resumeTip}}" class="resume-bar">
+      <text class="resume-bar__text">{{resumeTip}}</text>
+      <view class="resume-bar__btn" hover-class="resume-bar__btn--hover" bindtap="onResume">继续</view>
+      <view class="resume-bar__close" hover-class="resume-bar__btn--hover" bindtap="onResumeDismiss">×</view>
+    </view>
+
+    <!-- 片段提示：量到的时长不到 40 秒，多半是试听 / 剪辑版，引导用户手动换源 -->
+    <view wx:if="{{shortMusic}}" class="short-bar">
+      <text class="short-bar__text">该音乐可能不是完整版，建议手动尝试切换</text>
+      <view class="short-bar__btn" hover-class="short-bar__btn--hover" bindtap="onOpenSource">换源</view>
+    </view>
+
+    <view class="np__meta">
+      <text class="np__name">{{item ? item.name : '还没有播放'}}</text>
+      <text class="np__artist">{{item ? item.artist : '去首页挑一首'}}</text>
+      <text wx:if="{{error}}" class="np__error" bindtap="onRetry">{{error}} · 点此重试</text>
+    </view>
+
+    <!-- 音源加载失败：自动弹出「是否检测连通？」，点了就检测，失败再提示重连 -->
+    <view wx:if="{{error}}" class="conn-bar conn-bar--{{connectivity}}">
+      <block wx:if="{{connectivity === 'idle'}}">
+        <text class="conn-bar__text">音源加载失败，是否检测连通？</text>
+        <view class="conn-bar__btn" hover-class="conn-bar__btn--hover" bindtap="onCheckConnectivity">检测连通</view>
+      </block>
+      <block wx:elif="{{connectivity === 'checking'}}">
+        <view class="spinner conn-bar__spinner"></view>
+        <text class="conn-bar__text">正在检测连通…</text>
+      </block>
+      <block wx:elif="{{connectivity === 'reconnecting'}}">
+        <view class="spinner conn-bar__spinner"></view>
+        <text class="conn-bar__text">正在重连…</text>
+      </block>
+      <block wx:else>
+        <text class="conn-bar__text">{{connectivityNote}}</text>
+        <view class="conn-bar__btn conn-bar__btn--warn" hover-class="conn-bar__btn--hover" bindtap="onReconnect">重连</view>
+      </block>
+    </view>
+
+    <!-- 播放页小歌词：唱到哪句高亮哪句，点一下看全屏 -->
+    <view class="np__lyric" bindtap="onOpenLyric">
+      <block wx:if="{{lyricLines.length > 0}}">
+        <text class="np__lyric-line">{{lyricActive >= 0 ? lyricLines[lyricActive].text : '♪ 前奏'}}</text>
+        <text wx:if="{{lyricActive + 1 < lyricLines.length}}" class="np__lyric-next">{{lyricLines[lyricActive + 1].text}}</text>
+      </block>
+      <text wx:elif="{{lyricLoading}}" class="np__lyric-hint">歌词加载中…</text>
+      <text wx:else class="np__lyric-hint">暂无歌词 · 点唱片看大屏</text>
+    </view>
+
+    <view class="np__progress">
+      <slider
+        class="np__slider"
+        min="0"
+        max="{{durationSeconds > 0 ? durationSeconds : 1}}"
+        step="1"
+        value="{{sliderValue}}"
+        activeColor="#6fc9d6"
+        backgroundColor="rgba(255, 255, 255, 0.22)"
+        block-color="#ffffff"
+        block-size="14"
+        bindchanging="onSeeking"
+        bindchange="onSeek"
+      />
+      <view class="np__times">
+        <text>{{currentText}}</text>
+        <text>{{durationText}}</text>
+      </view>
+    </view>
+
+    <view class="np__controls">
+      <view class="np__side" bindtap="onMode">
+        <text class="np__mode">{{modeLabel}}</text>
+      </view>
+      <view class="np__btn" hover-class="np__btn--hover" bindtap="onPrev">
+        <view class="ic-prev"></view>
+      </view>
+      <view class="np__main" hover-class="np__main--hover" bindtap="onToggle">
+        <view wx:if="{{loading}}" class="spinner"></view>
+        <view wx:elif="{{playing}}" class="pause"></view>
+        <view wx:else class="play"></view>
+      </view>
+      <view class="np__btn" hover-class="np__btn--hover" bindtap="onNext">
+        <view class="ic-next"></view>
+      </view>
+      <view class="np__side np__side--right" bindtap="onFavorite">
+        <text class="heart {{favorited ? 'is-on' : ''}}">{{favorited ? '♥' : '♡'}}</text>
+      </view>
+    </view>
+
+    <view class="np__chips">
+      <view class="pchip" hover-class="pchip--hover" bindtap="onQueue">
+        <view class="ic-queue pchip__ic"></view>
+        <text>队列 {{queue.length}}</text>
+      </view>
+      <view class="pchip" hover-class="pchip--hover" bindtap="onFavorite">
+        <text>{{favorited ? '已收藏' : '收藏'}}</text>
+      </view>
+      <view class="pchip {{sourceSwitched ? 'pchip--warn' : ''}}" hover-class="pchip--hover" bindtap="onOpenSource">
+        <text>{{platformName || '本地播放'}}</text>
+        <text class="pchip__switch">换源</text>
+      </view>
+    </view>
+
+    <view wx:if="{{durationNote}}" class="np__note">{{durationNote}}</view>
+  </view>
+
+  <view wx:if="{{showQueue}}" class="mask" bindtap="onCloseQueue"></view>
+  <view wx:if="{{showQueue}}" class="sheet queue-sheet" catchtap="noop">
+    <view class="sheet__grab"></view>
+    <view class="queue-head">
+      <text class="queue-title">播放队列</text>
+      <text class="queue-count">{{queue.length}} 首</text>
+    </view>
+    <scroll-view scroll-y class="queue-list">
+      <song-item
+        wx:for="{{queue}}"
+        wx:key="key"
+        wx:for-index="qi"
+        item="{{item}}"
+        active="{{queueIndex === qi}}"
+        playing="{{playing}}"
+        data-qi="{{qi}}"
+        bind:select="onSelectQueue"
+      />
+      <view wx:if="{{queue.length === 0}}" class="queue-empty">队列是空的，去首页挑一首吧。</view>
+    </scroll-view>
+  </view>
+
+  <!-- 换音源面板：点底部音源标签打开 -->
+  <view wx:if="{{showSource}}" class="mask" bindtap="onCloseSource"></view>
+  <view wx:if="{{showSource}}" class="sheet source-sheet" catchtap="noop">
+    <view class="sheet__grab"></view>
+    <view class="queue-head">
+      <text class="queue-title">换音源</text>
+      <text class="queue-count">换到别的平台再试一次</text>
+    </view>
+    <view class="source-list">
+      <view
+        wx:for="{{sourceOptions}}"
+        wx:key="name"
+        class="source-row {{item.active ? 'is-active' : ''}}"
+        hover-class="source-row--hover"
+        data-key="{{item.key || ''}}"
+        bindtap="onPickSource"
+      >
+        <view class="source-badge" style="background: {{item.color}};">{{item.badge}}</view>
+        <view class="source-main">
+          <text class="source-name">{{item.name}}</text>
+          <text wx:if="{{item.origin}}" class="source-tip">这首歌原本的音源</text>
+        </view>
+        <text wx:if="{{item.active}}" class="source-check">正在用</text>
+      </view>
+    </view>
+    <view class="source-foot">换源只认歌名和歌手都一样的版本，不会放成翻唱。</view>
+  </view>
+
+  <!-- 全屏歌词 -->
+  <view wx:if="{{showLyric}}" class="lyric-full" catchtap="noop">
+    <view class="lyric-full__head" style="padding-top: {{statusBarHeight}}px;">
+      <view class="np__icon" hover-class="np__icon--hover" bindtap="onCloseLyric">
+        <view class="chev chev--down"></view>
+      </view>
+      <view class="lyric-full__title">
+        <text class="lyric-full__name">{{item ? item.name : ''}}</text>
+        <text class="lyric-full__artist">{{item ? item.artist : ''}}</text>
+      </view>
+      <view class="np__head-gap"></view>
+    </view>
+
+    <scroll-view
+      wx:if="{{lyricLines.length > 0}}"
+      scroll-y
+      scroll-with-animation
+      scroll-top="{{lyricScrollTop}}"
+      class="lyric-full__body"
+      style="height: {{lyricViewHeight}}px;"
+    >
+      <view class="lyric-full__pad"></view>
+      <view
+        wx:for="{{lyricLines}}"
+        wx:key="time"
+        wx:for-index="li"
+        class="lyric-full__line {{lyricActive === li ? 'is-active' : ''}}"
+        data-li="{{li}}"
+        bindtap="onLyricTap"
+      >{{item.text || '♪'}}</view>
+      <view class="lyric-full__pad"></view>
+    </scroll-view>
+
+    <view wx:else class="lyric-full__empty" style="height: {{lyricViewHeight}}px;">
+      <text>{{lyricLoading ? '歌词加载中…' : '这首歌暂时没有歌词'}}</text>
+    </view>
+
+    <view class="lyric-full__foot">
+      <text class="lyric-full__time">{{currentText}} / {{durationText}}</text>
+      <view class="lyric-full__btn" hover-class="np__btn--hover" bindtap="onToggle">
+        <view wx:if="{{loading}}" class="spinner"></view>
+        <view wx:elif="{{playing}}" class="pause"></view>
+        <view wx:else class="play"></view>
+      </view>
+    </view>
+  </view>
+</view>

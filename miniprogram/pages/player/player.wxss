@@ -1,0 +1,1037 @@
+/* 播放页：沉浸式深色 + 模糊封面 */
+
+.np {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #070d10;
+  padding-bottom: 0;
+}
+
+.np__bg {
+  position: absolute;
+  left: -12%;
+  top: -12%;
+  width: 124%;
+  height: 124%;
+  filter: blur(60rpx) saturate(1.4);
+  opacity: 0.32;
+}
+
+.np__bg--fallback {
+  filter: none;
+  opacity: 0.5;
+}
+
+.np__scrim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(7, 13, 16, 0.5) 0%, rgba(7, 13, 16, 0.78) 52%, #070d10 100%);
+}
+
+.np__inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* 上下左右都留出安全区：横屏时刘海在左侧，不能压住返回键 */
+  padding: 0 calc(44rpx + env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 26rpx)
+    calc(44rpx + env(safe-area-inset-left));
+  box-sizing: border-box;
+}
+
+.np__head {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 108rpx;
+  flex: none;
+}
+
+.np__icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(233, 241, 244, 0.82);
+  position: relative;
+  flex: none;
+}
+
+.np__icon--hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.np__head-title {
+  flex: 1;
+  text-align: center;
+  font-size: 21rpx;
+  letter-spacing: 0.4rpx;
+  color: rgba(233, 241, 244, 0.7);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 顶栏右侧不放置控件，但仍留出与返回键等宽的空白，让标题真正居中 */
+.np__head-gap {
+  width: 72rpx;
+  height: 1rpx;
+  flex: none;
+}
+
+.np__badge {
+  position: absolute;
+  right: 8rpx;
+  top: 8rpx;
+  min-width: 24rpx;
+  height: 24rpx;
+  padding: 0 6rpx;
+  border-radius: 12rpx;
+  background: #6fc9d6;
+  color: #062028;
+  font-size: 16rpx;
+  line-height: 24rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+.chev {
+  width: 22rpx;
+  height: 22rpx;
+  border-left: 4rpx solid currentColor;
+  border-bottom: 4rpx solid currentColor;
+  transform: rotate(-45deg);
+  margin-top: -8rpx;
+}
+
+.np__stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+}
+
+.disc {
+  position: relative;
+  width: 520rpx;
+  height: 520rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: disc-spin 32s linear infinite;
+  animation-play-state: paused;
+  box-shadow: 0 30rpx 80rpx rgba(0, 0, 0, 0.45);
+}
+
+.disc.is-spin {
+  animation-play-state: running;
+}
+
+@keyframes disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.disc__ring {
+  position: absolute;
+  left: 14rpx;
+  top: 14rpx;
+  right: 14rpx;
+  bottom: 14rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.disc__art {
+  position: relative;
+  width: 430rpx;
+  height: 430rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.disc__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.disc__initial {
+  font-size: 104rpx;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.disc__brand {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  height: 80rpx;
+}
+
+.disc__bar {
+  width: 8rpx;
+  height: 34rpx;
+  border-radius: 4rpx;
+  background: #7fd7e2;
+}
+
+.disc__bar--hi {
+  height: 66rpx;
+}
+
+.disc__bar--mid {
+  height: 50rpx;
+}
+
+.np__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 6rpx 20rpx 0;
+  flex: none;
+}
+
+.np__name {
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: -0.6rpx;
+  color: #eef6f8;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.np__artist {
+  font-size: 24rpx;
+  color: rgba(233, 241, 244, 0.66);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.np__error {
+  font-size: 21rpx;
+  color: #ffb4b4;
+  margin-top: 4rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* 音源加载失败后的连通提示条：一条细横条，不抢唱片的视觉重心 */
+.conn-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 180, 180, 0.12);
+  border: 1rpx solid rgba(255, 180, 180, 0.3);
+}
+
+.conn-bar--ok {
+  background: rgba(111, 201, 214, 0.14);
+  border-color: rgba(111, 201, 214, 0.32);
+}
+
+.conn-bar--fail {
+  background: rgba(255, 193, 102, 0.14);
+  border-color: rgba(255, 193, 102, 0.32);
+}
+
+.conn-bar__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 21rpx;
+  color: rgba(233, 241, 244, 0.88);
+  line-height: 1.4;
+}
+
+.conn-bar__btn {
+  flex: none;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: #6fc9d6;
+  color: #062028;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.conn-bar__btn--warn {
+  background: #ffc166;
+  color: #3a2600;
+}
+
+.conn-bar__btn--hover {
+  opacity: 0.78;
+}
+
+.conn-bar__spinner {
+  flex: none;
+}
+
+.np__progress {
+  flex: none;
+  margin-top: 18rpx;
+}
+
+.np__slider {
+  margin: 0 6rpx;
+}
+
+.np__times {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10rpx;
+  margin-top: -4rpx;
+  font-size: 20rpx;
+  color: rgba(233, 241, 244, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.np__controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.np__side {
+  width: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: rgba(233, 241, 244, 0.6);
+}
+
+.np__side--right {
+  justify-content: flex-end;
+}
+
+.np__mode {
+  font-size: 20rpx;
+  padding: 6rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.heart {
+  font-size: 44rpx;
+  line-height: 1;
+  color: rgba(233, 241, 244, 0.72);
+}
+
+.heart.is-on {
+  color: #ff8a8a;
+}
+
+.np__btn {
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #eef6f8;
+}
+
+.np__btn--hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.np__btn .ic-prev,
+.np__btn .ic-next {
+  border-top-width: 16rpx;
+  border-bottom-width: 16rpx;
+}
+
+.np__btn .ic-prev {
+  border-right-width: 24rpx;
+}
+
+.np__btn .ic-next {
+  border-left-width: 24rpx;
+}
+
+.np__btn .ic-prev::after,
+.np__btn .ic-next::after {
+  top: -16rpx;
+  height: 32rpx;
+  width: 5rpx;
+}
+
+.np__main {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  background: #eef6f8;
+  color: #0d2730;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16rpx 40rpx rgba(0, 0, 0, 0.35);
+}
+
+.np__main--hover {
+  transform: scale(0.97);
+}
+
+.play {
+  width: 0;
+  height: 0;
+  border-left: 34rpx solid #0d2730;
+  border-top: 21rpx solid transparent;
+  border-bottom: 21rpx solid transparent;
+  margin-left: 8rpx;
+}
+
+.pause {
+  display: flex;
+  gap: 10rpx;
+}
+
+.pause::before,
+.pause::after {
+  content: '';
+  width: 9rpx;
+  height: 34rpx;
+  border-radius: 3rpx;
+  background: #0d2730;
+}
+
+.spinner {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 5rpx solid rgba(13, 39, 48, 0.18);
+  border-top-color: #0d2730;
+  animation: np-spin 0.8s linear infinite;
+}
+
+@keyframes np-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.np__chips {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  margin-top: 28rpx;
+}
+
+.pchip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 56rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  color: rgba(233, 241, 244, 0.78);
+  font-size: 21rpx;
+}
+
+.pchip--hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* 换源后如实标注，避免用户以为播的是原音源 */
+.pchip--warn {
+  background: rgba(255, 193, 102, 0.16);
+  border-color: rgba(255, 193, 102, 0.34);
+  color: #ffd79a;
+}
+
+.pchip__ic {
+  transform: scale(0.8);
+}
+
+/* 音源标签上的「换源」小字，提示这里可以点 */
+.pchip__switch {
+  font-size: 18rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(233, 241, 244, 0.9);
+}
+
+/* 换音源面板 */
+.source-sheet {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 20rpx);
+}
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  padding: 4rpx 4rpx 8rpx;
+}
+
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 20rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+}
+
+.source-row--hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.source-row.is-active {
+  border-color: rgba(111, 201, 214, 0.6);
+  background: rgba(111, 201, 214, 0.14);
+}
+
+.source-badge {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #ffffff;
+  flex: none;
+}
+
+.source-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.source-name {
+  font-size: 27rpx;
+  color: var(--text);
+}
+
+.source-tip {
+  font-size: 20rpx;
+  color: var(--text-3);
+}
+
+.source-check {
+  font-size: 21rpx;
+  color: #6fc9d6;
+  flex: none;
+}
+
+.source-foot {
+  padding: 12rpx 8rpx 0;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: var(--text-3);
+  text-align: center;
+}
+
+/* 上次听到一半的提示条：一条细横条，不抢唱片的视觉重心 */
+.resume-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 10rpx;
+  padding: 12rpx 16rpx 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(111, 201, 214, 0.14);
+  border: 1rpx solid rgba(111, 201, 214, 0.32);
+}
+
+.resume-bar__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 21rpx;
+  color: rgba(233, 241, 244, 0.86);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.resume-bar__btn {
+  flex: none;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: #6fc9d6;
+  color: #062028;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.resume-bar__btn--hover {
+  opacity: 0.78;
+}
+
+.resume-bar__close {
+  flex: none;
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: rgba(233, 241, 244, 0.6);
+}
+
+/* 片段提示条：时长不到 40 秒时出现，用暖色提醒「可能不是完整版」 */
+.short-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 10rpx;
+  padding: 12rpx 16rpx 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 186, 92, 0.16);
+  border: 1rpx solid rgba(255, 186, 92, 0.42);
+}
+
+.short-bar__text {
+  flex: 1;
+  min-width: 0;
+  font-size: 21rpx;
+  line-height: 1.4;
+  color: #ffd9a0;
+}
+
+.short-bar__btn {
+  flex: none;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: #ffba5c;
+  color: #2a1a04;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.short-bar__btn--hover {
+  opacity: 0.78;
+}
+
+/* 时长校验提示：只在换源后时长对不上时出现 */
+.np__note {
+  margin-top: 16rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 193, 102, 0.12);
+  border: 1rpx solid rgba(255, 193, 102, 0.22);
+  color: rgba(255, 219, 170, 0.92);
+  font-size: 21rpx;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* 队列 */
+.queue-sheet {
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.queue-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 4rpx 8rpx 16rpx;
+}
+
+.queue-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.queue-count {
+  font-size: 21rpx;
+  color: var(--text-3);
+}
+
+.queue-list {
+  height: 58vh;
+}
+
+.queue-empty {
+  padding: 60rpx 20rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+/* ==========================================================================
+   手机适配：低端机 / 小屏 / 横屏
+   ========================================================================== */
+
+/* 低端机：整屏模糊非常吃 GPU，直接换成不模糊的暗色底 */
+.np--cheap .np__bg:not(.np__bg--fallback) {
+  display: none;
+}
+
+.np--cheap .np__bg--fallback {
+  filter: none;
+  opacity: 0.24;
+}
+
+/* 小屏（iPhone SE 这类 320-340pt）：唱片和按钮整体缩一档 */
+.np--small .disc {
+  width: 400rpx;
+  height: 400rpx;
+}
+
+.np--small .disc__art {
+  width: 330rpx;
+  height: 330rpx;
+}
+
+.np--small .disc__initial {
+  font-size: 80rpx;
+}
+
+.np--small .np__name {
+  font-size: 36rpx;
+}
+
+.np--small .np__main {
+  width: 112rpx;
+  height: 112rpx;
+}
+
+.np--small .np__btn {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.np--small .np__side {
+  width: 88rpx;
+}
+
+/*
+ * 横屏：竖向只剩 300-400px，而 rpx 按屏宽算更大，
+ * 所以尺寸一律取「rpx 与 vh 的较小值」，让唱片跟着可用高度缩。
+ */
+.np--landscape .np__head {
+  height: 40px;
+}
+
+.np--landscape .np__stage {
+  padding: 0;
+}
+
+.np--landscape .disc {
+  width: min(300rpx, 46vh);
+  height: min(300rpx, 46vh);
+}
+
+.np--landscape .disc__ring {
+  left: 8rpx;
+  top: 8rpx;
+  right: 8rpx;
+  bottom: 8rpx;
+}
+
+.np--landscape .disc__art {
+  width: 82%;
+  height: 82%;
+}
+
+.np--landscape .disc__initial {
+  font-size: min(64rpx, 10vh);
+}
+
+.np--landscape .np__meta {
+  padding-top: 0;
+}
+
+.np--landscape .np__name {
+  font-size: min(34rpx, 5.4vh);
+}
+
+.np--landscape .np__artist {
+  font-size: min(22rpx, 3.4vh);
+}
+
+.np--landscape .np__progress {
+  margin-top: 6rpx;
+}
+
+.np--landscape .np__controls {
+  margin-top: 6rpx;
+}
+
+.np--landscape .np__main {
+  width: min(96rpx, 15vh);
+  height: min(96rpx, 15vh);
+}
+
+.np--landscape .np__btn {
+  width: min(76rpx, 12vh);
+  height: min(76rpx, 12vh);
+}
+
+.np--landscape .np__chips {
+  margin-top: 8rpx;
+}
+
+.np--landscape .pchip {
+  height: min(48rpx, 7vh);
+  font-size: min(20rpx, 2.9vh);
+}
+
+/* 队列面板在横屏下不要顶到屏幕顶 */
+.np--landscape .queue-sheet {
+  max-height: 90vh;
+}
+
+.np--landscape .queue-list {
+  height: min(58vh, 240px);
+}
+
+/* ==========================================================================
+   歌词
+   ========================================================================== */
+
+/* 播放页小歌词：两行，当前句高亮，下一句做预告 */
+.np__lyric {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  padding: 14rpx 24rpx 0;
+  min-height: 96rpx;
+  box-sizing: border-box;
+}
+
+.np__lyric-line {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #eef6f8;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.np__lyric-next {
+  font-size: 22rpx;
+  color: rgba(233, 241, 244, 0.42);
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.np__lyric-hint {
+  font-size: 22rpx;
+  color: rgba(233, 241, 244, 0.42);
+}
+
+/* 全屏歌词 */
+.lyric-full {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  background: rgba(7, 13, 16, 0.94);
+  animation: lyric-in 0.24s ease-out;
+}
+
+@keyframes lyric-in {
+  from {
+    opacity: 0;
+    transform: translateY(4%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lyric-full__head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding-left: calc(44rpx + env(safe-area-inset-left));
+  padding-right: calc(44rpx + env(safe-area-inset-right));
+  height: 108rpx;
+  box-sizing: content-box;
+}
+
+.lyric-full__title {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  min-width: 0;
+}
+
+.lyric-full__name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #eef6f8;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lyric-full__artist {
+  font-size: 20rpx;
+  color: rgba(233, 241, 244, 0.55);
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chev--down {
+  transform: rotate(-135deg);
+  margin-top: 6rpx;
+}
+
+.lyric-full__body {
+  flex: 1;
+  min-height: 0;
+  padding: 0 calc(56rpx + env(safe-area-inset-right)) 0
+    calc(56rpx + env(safe-area-inset-left));
+  box-sizing: border-box;
+}
+
+/* 上下留白，让第一句和最后一句也能滚到中间 */
+.lyric-full__pad {
+  height: 40%;
+}
+
+/* 每行固定高度，和 JS 里的 LYRIC_LINE_HEIGHT 保持一致，居中才算得准 */
+.lyric-full__line {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 30rpx;
+  color: rgba(233, 241, 244, 0.42);
+  text-align: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 0 8rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lyric-full__line.is-active {
+  color: #7fd7e2;
+  font-size: 34rpx;
+  font-weight: 700;
+  transform: scale(1.02);
+}
+
+.lyric-full__empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: rgba(233, 241, 244, 0.45);
+}
+
+.lyric-full__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 20rpx calc(56rpx + env(safe-area-inset-right))
+    calc(40rpx + env(safe-area-inset-bottom)) calc(56rpx + env(safe-area-inset-left));
+}
+
+.lyric-full__time {
+  font-size: 22rpx;
+  color: rgba(233, 241, 244, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.lyric-full__btn {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #eef6f8;
+  color: #0d2730;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* 小屏：歌词字号收一档，避免一句折成三行 */
+.np--small .np__lyric-line {
+  font-size: 25rpx;
+}
+
+.np--small .lyric-full__line {
+  font-size: 27rpx;
+}
+
+.np--small .lyric-full__line.is-active {
+  font-size: 30rpx;
+}
+
+/* 横屏：小歌词压扁，把高度让给唱片 */
+.np--landscape .np__lyric {
+  min-height: 0;
+  padding-top: 4rpx;
+}
+
+.np--landscape .np__lyric-line {
+  font-size: min(24rpx, 3.6vh);
+}
+
+.np--landscape .np__lyric-next {
+  display: none;
+}
+
+
+

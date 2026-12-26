@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "app-bar": "/components/app-bar/index",
+    "app-drawer": "/components/app-drawer/index",
+    "song-item": "/components/song-item/index",
+    "mini-player": "/components/mini-player/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "backgroundColor": "#f4f7fa"
+}

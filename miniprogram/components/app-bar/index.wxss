@@ -1,0 +1,320 @@
+/* 自定义顶栏：固定定位 + 胶囊避让 + 占位块 */
+
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  background: linear-gradient(152deg, #1e4d59 0%, #143541 44%, #0b1d24 100%);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(120% 90% at 50% -20%, rgba(96, 196, 210, 0.38), transparent 62%);
+  pointer-events: none;
+}
+
+/* 与顶栏同色的占位块：内容区 -28rpx 上浮后，圆角后面露出的还是墨绿 */
+.bar__placeholder {
+  width: 100%;
+  background: linear-gradient(152deg, #1e4d59 0%, #143541 44%, #0b1d24 100%);
+  pointer-events: none;
+}
+
+.bar__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding-left: 20rpx;
+  padding-right: 20rpx;
+  color: #eaf3f5;
+  box-sizing: border-box;
+}
+
+.bar__btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.bar__btn--edge {
+  margin-left: -8rpx;
+}
+
+/* 搜索键跟在品牌右边，右上角整段留空给胶囊 */
+.bar__btn--search {
+  margin-left: 2rpx;
+}
+
+.bar__btn--hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bar__spacer {
+  flex: 1;
+  min-width: 8rpx;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  min-width: 0;
+  /* 搜索键跑到品牌右边了，这里要能被压缩，否则小屏会把键挤出去 */
+  flex: 0 1 auto;
+  max-width: 62%;
+  margin-left: 4rpx;
+  overflow: hidden;
+}
+
+.brand__mark {
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.16);
+}
+
+.brand__wave {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  height: 28rpx;
+}
+
+.brand__bar {
+  width: 4rpx;
+  height: 14rpx;
+  border-radius: 2rpx;
+  background: #7fd7e2;
+}
+
+.brand__bar--sh {
+  height: 24rpx;
+}
+
+.brand__bar--mid {
+  height: 18rpx;
+}
+
+.brand__text {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand__name {
+  font-size: 31rpx;
+  font-weight: 700;
+  letter-spacing: 0.4rpx;
+  color: #eaf3f5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand__em {
+  font-size: 25rpx;
+  font-weight: 400;
+  opacity: 0.55;
+  margin-left: 6rpx;
+  white-space: nowrap;
+  flex: none;
+}
+
+.ic-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  width: 32rpx;
+}
+
+.ic-menu__line {
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+}
+
+.ic-menu__line:nth-child(1) {
+  width: 30rpx;
+}
+
+.ic-menu__line:nth-child(2) {
+  width: 22rpx;
+}
+
+.ic-menu__line:nth-child(3) {
+  width: 26rpx;
+}
+
+.ic-back {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 4rpx solid currentColor;
+  border-bottom: 4rpx solid currentColor;
+  transform: rotate(45deg);
+  margin-left: 6rpx;
+}
+
+.ic-search-local {
+  position: relative;
+  width: 30rpx;
+  height: 30rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ic-search-local::after {
+  content: '';
+  position: absolute;
+  right: -11rpx;
+  bottom: -8rpx;
+  width: 15rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* 小屏：收紧左右留白与间距，品牌只留 Meting */
+@media (max-width: 340px) {
+  .bar__inner {
+    padding-left: 14rpx;
+    gap: 4rpx;
+  }
+
+  .brand {
+    gap: 10rpx;
+  }
+
+  .brand__mark {
+    width: 50rpx;
+    height: 50rpx;
+    border-radius: 15rpx;
+  }
+
+  .brand__name {
+    font-size: 28rpx;
+  }
+
+  .bar__btn {
+    width: 64rpx;
+    height: 64rpx;
+  }
+}
+
+/* 大屏：顶栏内容居中，避免在 iPad 上被拉得太散 */
+@media (min-width: 500px) {
+  .bar__inner {
+    max-width: 750px;
+    margin: 0 auto;
+    padding-left: 24px;
+  }
+}
+
+/*
+ * 高度很矮（横屏手机 / 折叠屏半展开）：
+ * rpx 是按屏宽算的，横屏时 1rpx 反而更大，品牌标记会顶出 42px 高的顶栏。
+ * 这里改成固定 px，保证顶栏始终装得下。
+ */
+@media (max-height: 520px) {
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .brand__wave {
+    height: 14px;
+    gap: 2px;
+  }
+
+  .brand__bar {
+    width: 2px;
+    height: 7px;
+  }
+
+  .brand__bar--sh {
+    height: 12px;
+  }
+
+  .brand__bar--mid {
+    height: 9px;
+  }
+
+  .brand__name {
+    font-size: 16px;
+  }
+
+  .brand__em {
+    font-size: 12px;
+    margin-left: 3px;
+  }
+
+  .bar__btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ic-menu {
+    width: 17px;
+    gap: 3px;
+  }
+
+  .ic-menu__line {
+    height: 2px;
+  }
+
+  .ic-menu__line:nth-child(1) {
+    width: 16px;
+  }
+
+  .ic-menu__line:nth-child(2) {
+    width: 12px;
+  }
+
+  .ic-menu__line:nth-child(3) {
+    width: 14px;
+  }
+
+  .ic-search-local {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+
+  .ic-search-local::after {
+    right: -6px;
+    bottom: -4px;
+    width: 8px;
+    height: 2px;
+  }
+
+  .ic-back {
+    width: 11px;
+    height: 11px;
+    border-left-width: 2px;
+    border-bottom-width: 2px;
+  }
+}
+

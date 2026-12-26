@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "搜索",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-bar": "/components/app-bar/index",
+    "app-drawer": "/components/app-drawer/index",
+    "song-item": "/components/song-item/index",
+    "mini-player": "/components/mini-player/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "disableScroll": true,
+  "backgroundColorTop": "#070d10",
+  "backgroundColorBottom": "#070d10",
+  "usingComponents": {
+    "song-item": "/components/song-item/index"
+  }
+}

@@ -1,0 +1,34 @@
+<view wx:if="{{show}}" class="drawer">
+  <view class="drawer__mask" bindtap="onClose"></view>
+
+  <view class="drawer__panel" catchtap="noop" style="padding-top: {{statusBarHeight + 24}}px;">
+    <view class="drawer__head">
+      <view class="drawer__mark">
+        <view class="wave"><view class="wave__bar"></view><view class="wave__bar wave__bar--hi"></view><view class="wave__bar wave__bar--mid"></view></view>
+      </view>
+      <view class="drawer__id">
+        <text class="drawer__name">Meting Player</text>
+        <text class="drawer__sub">多音源在线音乐播放器 · {{version}}</text>
+      </view>
+    </view>
+
+    <view class="drawer__list">
+      <view
+        wx:for="{{items}}"
+        wx:key="key"
+        class="drawer__item {{active === item.key ? 'is-on' : ''}}"
+        hover-class="drawer__item--hover"
+        data-index="{{index}}"
+        bindtap="onNav"
+      >
+        <text class="drawer__label">{{item.label}}</text>
+        <view wx:if="{{active === item.key}}" class="drawer__dot"></view>
+      </view>
+    </view>
+
+    <view class="drawer__foot">
+      <text class="drawer__foot-text">本地播放器</text>
+      <text class="drawer__foot-sub">队列、收藏与搜索历史只存在本机</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,664 @@
+/* ==========================================================================
+   Meting Player · 设计令牌
+   参考：墨绿渐变顶栏 + 浅蓝白内容区 + 青色强调（mint / teal）
+   ========================================================================== */
+
+page {
+  background: #f4f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC',
+    'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  color: #12191e;
+  font-size: 30rpx;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  /* 长按不弹系统菜单，避免列表长按出现选中蓝条 */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-light {
+  --bg: #f4f7fa;
+  --bg-2: #ffffff;
+  --elev: #ffffff;
+  --text: #12191e;
+  --text-2: #606b73;
+  --text-3: #69737a;
+  --line: rgba(16, 40, 50, 0.09);
+  --chip: rgba(16, 40, 50, 0.055);
+  --chip-strong: rgba(16, 40, 50, 0.1);
+  --field: #f7f9fb;
+  --shadow-sm: 0 4rpx 20rpx rgba(12, 38, 48, 0.06);
+  --shadow-md: 0 28rpx 68rpx rgba(12, 38, 48, 0.14);
+  --cover-fallback: #2a4550;
+  --skeleton-a: rgba(16, 40, 50, 0.055);
+  --skeleton-b: rgba(16, 40, 50, 0.1);
+}
+
+.theme-dark {
+  --bg: #0a1317;
+  --bg-2: #0f1c22;
+  --elev: #12222a;
+  --text: #e9f1f4;
+  --text-2: #8fa1aa;
+  --text-3: #8d9ba3;
+  --line: rgba(255, 255, 255, 0.08);
+  --chip: rgba(255, 255, 255, 0.06);
+  --chip-strong: rgba(255, 255, 255, 0.12);
+  --field: #0e1c23;
+  --shadow-sm: 0 4rpx 20rpx rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 32rpx 76rpx rgba(0, 0, 0, 0.5);
+  --cover-fallback: #22343d;
+  --skeleton-a: rgba(255, 255, 255, 0.06);
+  --skeleton-b: rgba(255, 255, 255, 0.12);
+}
+
+/* 顶栏在深浅色下都是同一块墨绿，前景色单独定义 */
+.theme-light,
+.theme-dark {
+  --header-grad: linear-gradient(152deg, #1e4d59 0%, #143541 44%, #0b1d24 100%);
+  --header-glow: radial-gradient(120% 90% at 50% -20%, rgba(96, 196, 210, 0.38), transparent 62%);
+  --on-header: #eaf3f5;
+  --on-header-bright: #eef6f8;
+  --on-header-soft: #9ce6ef;
+  --on-header-accent: #7fd7e2;
+  --accent: #3ea6b5;
+  --accent-strong: #0e7d8c;
+  --accent-soft: rgba(62, 166, 181, 0.14);
+  --accent-text: #0e7d8c;
+  --red: #ec4c4c;
+  --gold: #e6b45a;
+  --radius-xs: 16rpx;
+  --radius-sm: 24rpx;
+  --radius: 32rpx;
+  --radius-lg: 44rpx;
+}
+
+.theme-dark {
+  --accent-text: #6fc9d6;
+}
+
+/* ------------------------------- 基础布局 ------------------------------- */
+
+/*
+ * 底部留白要同时躲开「迷你播放器 + tabBar」两层：
+ * tabBar 120rpx、迷你播放器 112rpx、两层之间的间距 12rpx，再加 40rpx 呼吸位。
+ * 直接写死一个够用的值，比在每个页面算 md 更稳。
+ */
+.page-root {
+  min-height: 100vh;
+  color: var(--text);
+  padding-bottom: calc(300rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  /*
+   * 顶栏是 fixed 的：下拉刷新时内容会整体下移，顶栏和占位块之间会露出背景。
+   * 这里把同一段墨绿渐变刷在页面顶部，露出来的就还是墨绿而不是白条。
+   */
+  background-color: var(--bg);
+  background-image: linear-gradient(152deg, #1e4d59 0%, #143541 44%, #0b1d24 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 320rpx;
+  background-position: left top;
+}
+
+/* 内容区浮在墨绿顶栏之上，顶部圆角与参考站一致 */
+.view {
+  position: relative;
+  z-index: 1;
+  margin-top: -28rpx;
+  border-radius: 44rpx 44rpx 0 0;
+  background: var(--bg);
+  padding-top: 12rpx;
+  min-height: 60vh;
+}
+
+.page {
+  padding: 28rpx 32rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 44rpx;
+  box-sizing: border-box;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -0.4rpx;
+  color: var(--text);
+}
+
+.section-sub {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--text-2);
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.tiny {
+  font-size: 22rpx;
+}
+
+.card {
+  background: var(--elev);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  box-shadow: var(--shadow-sm);
+  border: 1rpx solid var(--line);
+}
+
+.card--flat {
+  box-shadow: none;
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  min-height: 96rpx;
+}
+
+.row__label {
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.row__hint {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 24rpx;
+  color: var(--text-3);
+}
+
+.arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 3rpx solid var(--text-3);
+  border-right: 3rpx solid var(--text-3);
+  transform: rotate(45deg);
+  margin-left: 4rpx;
+  flex: none;
+}
+
+/* ------------------------------- 按钮 / 标签 ---------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  height: 72rpx;
+  padding: 0 30rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.btn--solid {
+  background: var(--accent-strong);
+  color: #ffffff;
+}
+
+.btn--ghost {
+  background: var(--chip);
+  color: var(--text);
+}
+
+.btn--line {
+  border: 1rpx solid var(--line);
+  color: var(--text-2);
+  background: transparent;
+}
+
+.btn--wide {
+  width: 100%;
+  height: 84rpx;
+}
+
+.pressed {
+  opacity: 0.72;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36rpx;
+  padding: 0 14rpx;
+  border-radius: 999rpx;
+  background: var(--chip);
+  color: var(--text-2);
+  font-size: 21rpx;
+  white-space: nowrap;
+  flex: none;
+}
+
+.chip--accent {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.chip--warn {
+  background: rgba(230, 180, 90, 0.18);
+  color: #a97819;
+}
+
+.chip--hi {
+  background: rgba(236, 76, 76, 0.12);
+  color: var(--red);
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 60rpx;
+  padding: 0 26rpx;
+  border-radius: 999rpx;
+  background: var(--chip);
+  color: var(--text-2);
+  font-size: 25rpx;
+  white-space: nowrap;
+  flex: none;
+}
+
+.chip-btn--on {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-2);
+  flex: none;
+}
+
+/* ------------------------------- 封面 / 图形 ---------------------------- */
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--cover-fallback);
+}
+
+.cover__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover__initial {
+  position: relative;
+  z-index: 1;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.cover__initial--lg {
+  font-size: 72rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 通用图标：全部用 CSS 绘制，避免额外素材 */
+.ic-search {
+  position: relative;
+  width: 26rpx;
+  height: 26rpx;
+  border: 4rpx solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.ic-search::after {
+  content: '';
+  position: absolute;
+  right: -10rpx;
+  bottom: -7rpx;
+  width: 14rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.ic-play {
+  width: 0;
+  height: 0;
+  border-left: 18rpx solid currentColor;
+  border-top: 11rpx solid transparent;
+  border-bottom: 11rpx solid transparent;
+  margin-left: 4rpx;
+}
+
+.ic-pause {
+  display: flex;
+  gap: 6rpx;
+}
+
+.ic-pause::before,
+.ic-pause::after {
+  content: '';
+  width: 6rpx;
+  height: 22rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+}
+
+.ic-prev,
+.ic-next {
+  position: relative;
+  width: 0;
+  height: 0;
+  border-top: 12rpx solid transparent;
+  border-bottom: 12rpx solid transparent;
+}
+
+.ic-prev {
+  border-right: 18rpx solid currentColor;
+}
+
+.ic-next {
+  border-left: 18rpx solid currentColor;
+}
+
+.ic-prev::after,
+.ic-next::after {
+  content: '';
+  position: absolute;
+  top: -12rpx;
+  width: 4rpx;
+  height: 24rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+}
+
+.ic-prev::after {
+  left: 6rpx;
+}
+
+.ic-next::after {
+  right: 6rpx;
+}
+
+.ic-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+  width: 26rpx;
+}
+
+.ic-queue::before,
+.ic-queue::after {
+  content: '';
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: currentColor;
+}
+
+.ic-queue::before {
+  width: 26rpx;
+}
+
+.ic-queue::after {
+  width: 18rpx;
+}
+
+/* ------------------------------- 骨架屏 --------------------------------- */
+
+.skeleton {
+  background: linear-gradient(100deg, var(--skeleton-a) 30%, var(--skeleton-b) 50%, var(--skeleton-a) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 12rpx;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* ------------------------------- 弹层 ---------------------------------- */
+
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(7, 20, 26, 0.55);
+  z-index: 90;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: var(--elev);
+  border-radius: 44rpx 44rpx 0 0;
+  padding: 12rpx 32rpx calc(28rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -20rpx 60rpx rgba(6, 24, 32, 0.28);
+  animation: sheet-up 0.26s ease-out;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(12%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.sheet__grab {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: var(--chip-strong);
+  margin: 8rpx auto 20rpx;
+}
+
+/* ------------------------------- 过渡 ---------------------------------- */
+
+.fade-in {
+  animation: fade-in 0.24s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   手机适配
+   1. 触控热区  2. 小屏（≤340pt）  3. 大屏 / 平板  4. 横屏  5. 低端机降级
+   ========================================================================== */
+
+/* ------------------------------- 1. 触控 -------------------------------- */
+
+/* 可点元素至少 88rpx（44pt）热区，视觉尺寸由各组件自己控制 */
+.tap-area {
+  position: relative;
+}
+
+.tap-area::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88rpx;
+  height: 88rpx;
+  transform: translate(-50%, -50%);
+  background: transparent;
+}
+
+/* 文字型按钮加一点内边距，别让手指点空 */
+.link-btn,
+.chip-btn,
+.btn {
+  min-height: 60rpx;
+}
+
+.btn--wide {
+  min-height: 84rpx;
+}
+
+/* 长列表滚动时不要出现滚动条与回弹白底 */
+.list-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ------------------------------- 2. 小屏 -------------------------------- */
+
+/* iPhone SE / 老 4.7 寸：左右留白收紧、区块间距压缩 */
+@media (max-width: 340px) {
+  .page {
+    padding: 24rpx 24rpx 32rpx;
+    gap: 34rpx;
+  }
+
+  .section-title {
+    font-size: 33rpx;
+  }
+
+  .card {
+    padding: 24rpx;
+  }
+
+  .page-root {
+    padding-bottom: calc(280rpx + env(safe-area-inset-bottom));
+  }
+}
+
+/* ------------------------------- 3. 大屏 -------------------------------- */
+
+/*
+ * iPad / 折叠屏展开后 750rpx 会按屏宽等比放大，字会变得很大。
+ * 这里把内容收进 750px（正好等于设计稿宽度，1rpx≈1px）居中，
+ * 左右留白不至于被拉散，读起来更像一块竖屏阅读区。
+ */
+@media (min-width: 500px) {
+  .page {
+    max-width: 750px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 32px 28px 56px;
+    gap: 36px;
+  }
+
+  .view {
+    border-radius: 28px 28px 0 0;
+  }
+
+  .sheet {
+    left: 50%;
+    right: auto;
+    width: 560px;
+    max-width: 92vw;
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------- 4. 横屏 -------------------------------- */
+
+/*
+ * 横屏 / 折叠屏半展开时竖向只剩 300-500px，
+ * 而 rpx 按屏宽算会更大，所以这里一律换成固定 px，把密度压回来。
+ */
+@media (max-height: 520px) {
+  .page {
+    padding: 14px 16px 24px;
+    gap: 18px;
+  }
+
+  .section-title {
+    font-size: 17px;
+  }
+
+  .section-sub {
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .page-root {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+
+  .chip {
+    height: 20px;
+    font-size: 11px;
+  }
+}
+
+/* --------------------------- 5. 低端机降级 ------------------------------ */
+
+/* 大范围模糊背景在低端安卓上会掉帧，交给播放页按需关闭 */
+.reduce-motion .np__bg {
+  filter: none;
+}
+
+/* 系统开了「减弱动态效果」时关掉装饰动画 */
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .eq__bar,
+  .skeleton {
+    animation: none;
+  }
+}
+

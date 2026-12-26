@@ -1,0 +1,225 @@
+<view class="page-root {{themeClass}}">
+  <app-bar bind:menu="onMenu" bind:search="onSearchTop" bind:home="onHome" />
+
+  <view class="view">
+    <view class="page">
+      <view class="searchbar">
+        <view class="searchbar__ic"><view class="ic-search"></view></view>
+        <input
+          class="searchbar__input"
+          value="{{keyword}}"
+          placeholder="搜索歌曲、歌手"
+          placeholder-class="searchbar__ph"
+          confirm-type="search"
+          bindinput="onInput"
+          bindconfirm="onConfirm"
+        />
+        <view wx:if="{{keyword}}" class="searchbar__clear" bindtap="onClear">×</view>
+        <view class="searchbar__submit" hover-class="pressed" bindtap="onSearchTap">搜索</view>
+      </view>
+
+      <scroll-view class="sources" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="sources__inner">
+          <view
+            wx:for="{{sources}}"
+            wx:key="key"
+            class="chip-btn {{source === item.key ? 'chip-btn--on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onSource"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+
+      <view wx:if="{{searched}}" class="tabs">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="key"
+          class="tabs__item {{activeTab === item.key ? 'is-on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onTab"
+        >
+          <text class="tabs__text">{{item.label}}</text>
+          <view class="tabs__line"></view>
+        </view>
+      </view>
+
+      <!-- 首次进入：热门 / 历史 / AI -->
+      <block wx:if="{{!searched}}">
+        <view class="block">
+          <text class="block__title">热门搜索</text>
+          <view class="tags">
+            <view
+              wx:for="{{hot}}"
+              wx:key="*this"
+              class="tag"
+              hover-class="tag--hover"
+              data-word="{{item}}"
+              bindtap="onHot"
+            >{{item}}</view>
+          </view>
+        </view>
+
+        <view wx:if="{{history.length > 0}}" class="block">
+          <view class="block__head">
+            <text class="block__title">搜索历史</text>
+            <text class="block__action" bindtap="onClearHistory">清空</text>
+          </view>
+          <view class="tags">
+            <view
+              wx:for="{{history}}"
+              wx:key="*this"
+              class="tag"
+              hover-class="tag--hover"
+              data-word="{{item}}"
+              bindtap="onHot"
+            >{{item}}</view>
+          </view>
+        </view>
+
+        <view class="ai">
+          <view class="ai__head">
+            <view class="ai__badge">AI</view>
+            <view class="ai__text">
+              <text class="ai__title">{{aiLoading ? '正在理解你的描述…' : '说不清想听什么？'}}</text>
+              <text class="ai__sub">用一句话描述场景、心情或风格，AI 帮你找歌</text>
+            </view>
+          </view>
+
+          <view class="ai__input-row">
+            <input
+              class="ai__input"
+              value="{{keyword}}"
+              placeholder="例如：适合跑步的英文歌"
+              placeholder-class="ai__ph"
+              confirm-type="search"
+              bindinput="onInput"
+              bindconfirm="onAi"
+            />
+            <view
+              class="ai__go {{aiLoading ? 'ai__go--busy' : ''}}"
+              hover-class="pressed"
+              bindtap="onAi"
+            >{{aiLoading ? '思考中' : '帮我找'}}</view>
+          </view>
+
+          <view class="ai__examples">
+            <view
+              wx:for="{{aiExamples}}"
+              wx:key="*this"
+              class="ai__example"
+              hover-class="tag--hover"
+              data-word="{{item}}"
+              bindtap="onAiExample"
+            >{{item}}</view>
+          </view>
+        </view>
+
+        <view class="hint-card">
+          <text class="hint-card__title">关于版权</text>
+          <text class="hint-card__text">搜索结果来自各音乐平台公开接口，部分曲目可能因为版权限制无法播放，可以切换音源再试。</text>
+        </view>
+      </block>
+
+      <!-- 搜索结果 -->
+      <block wx:else>
+        <view wx:if="{{aiNote}}" class="ai-note">
+          <view class="ai-note__badge">AI</view>
+          <view class="ai-note__main">
+            <text class="ai-note__title">{{aiNote}}</text>
+            <text wx:if="{{aiKeywords.length > 1}}" class="ai-note__sub">试过：{{aiKeywords}}</text>
+          </view>
+          <view class="ai-note__action" hover-class="pressed" bindtap="onAiRetry">换个说法</view>
+        </view>
+
+        <view wx:if="{{loading}}" class="skeleton-list">
+          <view wx:for="{{[1, 2, 3, 4, 5]}}" wx:key="*this" class="skeleton sk-row"></view>
+        </view>
+
+        <view wx:elif="{{error}}" class="error-card">
+          <text class="error-card__title">没能拿到结果</text>
+          <text class="error-card__text">{{error}}</text>
+          <view class="btn btn--solid" hover-class="pressed" bindtap="onRetry">重试</view>
+        </view>
+
+        <block wx:elif="{{activeTab === 'artist'}}">
+          <view wx:if="{{artists.length > 0}}" class="artists">
+            <view
+              wx:for="{{artists}}"
+              wx:key="key"
+              class="artist-row"
+              hover-class="artist-row--hover"
+              data-name="{{item.name}}"
+              data-source="{{item.source}}"
+              bindtap="onArtist"
+            >
+              <view class="artist-row__art" style="{{item.coverStyle}}">
+                <image wx:if="{{item.cover}}" class="cover__img" src="{{item.cover}}" mode="aspectFill" />
+                <text wx:else class="cover__initial">{{item.initial}}</text>
+              </view>
+              <view class="artist-row__main">
+                <text class="artist-row__name">{{item.name}}</text>
+                <text class="artist-row__meta">{{item.count}} 首相关歌曲</text>
+              </view>
+              <view class="arrow"></view>
+            </view>
+          </view>
+          <empty-state
+            wx:else
+            title="没有匹配到艺人"
+            desc="试试只搜歌手名，或者切换到「单曲」看看"
+            action="重新输入"
+            bind:action="onReset"
+          />
+        </block>
+
+        <block wx:else>
+          <view wx:if="{{songs.length > 0}}" class="result-meta">
+            <text class="result-meta__text">找到 {{songs.length}} 首</text>
+            <text class="result-meta__hint">点击任意一行开始播放</text>
+          </view>
+
+          <view wx:if="{{songs.length > 0}}" class="tracklist">
+            <song-item
+              wx:for="{{songs}}"
+              wx:key="key"
+              wx:for-index="si"
+              item="{{item}}"
+              active="{{playerItem && playerItem.key === item.key}}"
+              playing="{{playerPlaying}}"
+              data-si="{{si}}"
+              bind:select="onSelect"
+            />
+          </view>
+
+          <view
+            wx:if="{{hasMore}}"
+            class="more"
+            hover-class="pressed"
+            bindtap="onLoadMore"
+          >{{loadingMore ? '正在加载…' : '加载更多'}}</view>
+
+          <empty-state
+            wx:if="{{songs.length === 0}}"
+            title="没有找到相关歌曲"
+            desc="换个关键词，或者切换音源再试一次"
+            action="重新输入"
+            bind:action="onReset"
+          />
+        </block>
+      </block>
+    </view>
+  </view>
+
+  <mini-player
+    item="{{playerItem}}"
+    playing="{{playerPlaying}}"
+    loading="{{playerLoading}}"
+    progress="{{playerProgress}}"
+    queueCount="{{queueCount}}"
+    bind:open="onOpenPlayer"
+    bind:toggle="onToggle"
+    bind:queue="onOpenQueue"
+  />
+
+  <app-drawer show="{{showDrawer}}" active="search" bind:close="onCloseDrawer" />
+</view>

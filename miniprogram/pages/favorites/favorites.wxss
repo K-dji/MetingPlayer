@@ -1,0 +1,86 @@
+.fav-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 12rpx 4rpx 4rpx;
+}
+
+.fav-head__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+}
+
+.fav-head__title {
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: -0.6rpx;
+  color: var(--text);
+}
+
+.fav-head__sub {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.fav-head__play {
+  height: 66rpx;
+  padding: 0 24rpx;
+  gap: 8rpx;
+  flex: none;
+}
+
+.fav-head__play .ic-play {
+  border-left-width: 13rpx;
+  border-top-width: 8rpx;
+  border-bottom-width: 8rpx;
+}
+
+.tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+/* 一行 = 歌曲信息 + 行尾「移除」按钮 */
+.fav-row {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.fav-row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fav-row__remove {
+  flex: none;
+  height: 52rpx;
+  padding: 0 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line);
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: transparent;
+}
+
+.fav-row__remove.is-busy {
+  opacity: 0.5;
+}
+
+.fav-hint {
+  margin: 16rpx 4rpx 4rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: var(--chip);
+  font-size: 22rpx;
+  line-height: 1.5;
+  color: var(--text-2);
+}

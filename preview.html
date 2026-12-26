@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html data-page-node-id="gQUJimC0SiJCbVdLZUMP8S" lang="zh-CN">
+<head data-page-node-id="o0jC9ksYGLSkFmB8uJD63l">
+<script data-page-node-id="zhGcnu1bMOje9NvUMRk5LP" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="l55RydKgkzHWb3U05vGDXi" charset="utf-8">
+<meta data-page-node-id="ba5IumdAxLWxaZ0uoDboV8" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="zVgPYzuIvZbgUpPor0y4Yc" data-pnid-children="lm0EKNPJIna2dJuxImntS3">Meting Player · 界面预览</title>
+<style data-page-node-id="MPHFduG46NRZPAzOyYJUsE" data-pnid-children="QTRT3GommC4Z4VK9EYS1Ks">
+  :root {
+    --bg: #f4f7fa;
+    --elev: #ffffff;
+    --text: #12191e;
+    --text-2: #606b73;
+    --text-3: #69737a;
+    --line: rgba(16, 40, 50, 0.09);
+    --chip: rgba(16, 40, 50, 0.055);
+    --accent: #3ea6b5;
+    --accent-strong: #0e7d8c;
+    --accent-soft: rgba(62, 166, 181, 0.14);
+    --header: linear-gradient(152deg, #1e4d59 0%, #143541 44%, #0b1d24 100%);
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+      "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 38px 44px 50px;
+    font-family: var(--font);
+    color: #e9f1f4;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(30, 77, 89, 0.55), transparent 65%),
+      radial-gradient(800px 600px at 95% 0%, rgba(14, 125, 140, 0.16), transparent 60%),
+      #070d10;
+    min-height: 100vh;
+  }
+  header.page-head { max-width: 2380px; margin: 0 auto; }
+  .page-head h1 { margin: 0; font-size: 27px; letter-spacing: -0.4px; }
+  .page-head h1 span { font-weight: 400; opacity: 0.5; font-size: 18px; margin-left: 6px; }
+  .page-head p { margin: 8px 0 0; font-size: 12.5px; color: rgba(233, 241, 244, 0.62); }
+  .page-head .tags { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .page-head .tags span {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07); color: rgba(233, 241, 244, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .screens { display: flex; gap: 26px; margin: 30px auto 0; max-width: 2380px; align-items: flex-start; }
+  .frame { width: 360px; flex: none; }
+  .phone {
+    width: 360px; height: 762px; border-radius: 38px; overflow: hidden; position: relative;
+    background: var(--bg); color: var(--text);
+    display: flex; flex-direction: column;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+  .caption { text-align: center; margin-top: 14px; font-size: 11.5px; color: rgba(233, 241, 244, 0.48); }
+
+  .status {
+    position: absolute; top: 0; left: 0; right: 0; height: 30px; z-index: 6;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; font-size: 10.5px; font-weight: 600; color: #eaf3f5;
+  }
+  .status .right { display: flex; gap: 5px; align-items: center; opacity: 0.85; font-size: 9px; }
+  .status .right i { display: block; width: 14px; height: 8px; border: 1px solid currentColor; border-radius: 2px; position: relative; }
+  .status .right i::after { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 4px; background: currentColor; }
+
+  /* 顶栏 */
+  .topbar { position: relative; background: var(--header); padding-top: 30px; flex: none; }
+  .topbar::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120% 90% at 50% -20%, rgba(96, 196, 210, 0.38), transparent 62%);
+    pointer-events: none;
+  }
+  .nav { position: relative; height: 46px; display: flex; align-items: center; gap: 7px; padding: 0 11px; color: #eaf3f5; }
+  .icon-btn { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .brand { display: flex; align-items: center; gap: 8px; margin-left: 2px; }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .brand-mark .bars { display: flex; align-items: center; gap: 2px; height: 14px; }
+  .brand-mark .bars i { width: 2px; height: 7px; border-radius: 1px; background: #7fd7e2; }
+  .brand-mark .bars i:nth-child(2) { height: 12px; }
+  .brand-mark .bars i:nth-child(3) { height: 9px; }
+  .brand-text { font-size: 14.5px; font-weight: 700; letter-spacing: 0.2px; }
+  .brand-text em { font-style: normal; font-weight: 400; font-size: 11.5px; opacity: 0.55; margin-left: 3px; }
+  .nav .spacer { flex: 1; }
+
+  /* 内容区 */
+  .view { flex: 1; margin-top: -9px; border-radius: 22px 22px 0 0; background: var(--bg); padding: 12px 16px 0; overflow: hidden; position: relative; }
+  .notice {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(230, 180, 90, 0.12); border: 1px solid rgba(230, 180, 90, 0.3);
+    font-size: 9.5px; color: #a97819; margin-bottom: 12px;
+  }
+  .notice .dot { width: 13px; height: 13px; border-radius: 50%; background: rgba(230, 180, 90, 0.3); display: grid; place-items: center; font-size: 8px; font-weight: 700; }
+
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .sec-head h2 { margin: 0; font-size: 15.5px; letter-spacing: -0.2px; }
+  .sec-head .sub { margin-top: 2px; font-size: 9.5px; color: var(--text-2); }
+  .sec-head .link { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-2); }
+  .sec-head .link svg { width: 9px; height: 9px; }
+
+  .rail { display: flex; gap: 9px; margin-bottom: 18px; }
+  .chart { flex: 1; min-width: 0; }
+  .chart-cover { position: relative; height: 106px; border-radius: 12px; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(12, 38, 48, 0.14); }
+  .chart-cover .glyph { font-size: 44px; font-weight: 600; color: rgba(255, 255, 255, 0.9); letter-spacing: 2px; }
+  .chart-cover .count {
+    position: absolute; left: 5px; top: 5px; display: flex; gap: 3px; align-items: center;
+    padding: 2px 6px; border-radius: 999px; background: rgba(9, 26, 33, 0.5);
+    color: rgba(255, 255, 255, 0.92); font-size: 8px;
+  }
+  .chart-cover .pbtn {
+    position: absolute; right: 5px; bottom: 5px; width: 21px; height: 21px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); color: #0d2730; display: grid; place-items: center;
+  }
+  .chart-cover .pbtn svg { width: 9px; height: 9px; margin-left: 1px; }
+  .chart .name { display: block; margin-top: 5px; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chart .meta { display: block; font-size: 9px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .track { display: flex; align-items: center; gap: 9px; padding: 5px 5px; border-radius: 12px; }
+  .track + .track { margin-top: 1px; }
+  .track .idx { width: 20px; font-size: 9.5px; color: var(--text-3); font-variant-numeric: tabular-nums; flex: none; }
+  .track .art { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; color: rgba(255, 255, 255, 0.88); font-size: 15px; font-weight: 700; flex: none; }
+  .track .main { flex: 1; min-width: 0; }
+  .track .tname { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: -0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track .tmeta { display: block; margin-top: 2px; font-size: 9.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track .time { font-size: 9.5px; color: var(--text-3); flex: none; }
+  .track.on { background: var(--accent-soft); }
+  .track.on .tname, .track.on .idx { color: var(--accent-strong); }
+  .eq { display: flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+  .eq i { width: 2px; background: var(--accent-strong); border-radius: 1px; animation: bounce 1s ease-in-out infinite; }
+  .eq i:nth-child(1) { height: 40%; }
+  .eq i:nth-child(2) { height: 100%; animation-delay: -0.3s; }
+  .eq i:nth-child(3) { height: 65%; animation-delay: -0.6s; }
+  @keyframes bounce { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+  .grid { display: flex; flex-wrap: wrap; gap: 13px 10px; }
+  .pl { width: calc(50% - 5px); }
+  .pl-cover { position: relative; height: 148px; border-radius: 16px; display: grid; place-items: center; }
+  .pl-cover .glyph { font-size: 38px; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
+  .pl-cover .pbtn { position: absolute; right: 7px; bottom: 7px; width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: #0d2730; display: grid; place-items: center; }
+  .pl-cover .pbtn svg { width: 9px; height: 9px; margin-left: 1px; }
+  .pl .name { display: block; margin-top: 5px; font-size: 11.5px; font-weight: 600; }
+  .pl .meta { display: block; font-size: 9.5px; color: var(--text-2); }
+
+  /* 搜索 */
+  .searchbar { display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 5px 0 13px; background: var(--elev); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 2px 10px rgba(12, 38, 48, 0.06); }
+  .searchbar svg { width: 14px; height: 14px; color: var(--text-3); flex: none; }
+  .searchbar .ph { flex: 1; font-size: 11.5px; color: var(--text-3); }
+  .searchbar .go { height: 34px; padding: 0 15px; border-radius: 999px; background: var(--accent-strong); color: #fff; font-size: 11px; display: grid; place-items: center; }
+  .chips { display: flex; gap: 7px; margin: 10px -16px 0; padding: 2px 16px; overflow: hidden; }
+  .chip { height: 28px; padding: 0 13px; border-radius: 999px; background: var(--chip); color: var(--text-2); font-size: 11px; display: flex; align-items: center; white-space: nowrap; flex: none; }
+  .chip.on { background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; }
+  .tabs { display: flex; gap: 24px; margin: 12px 0 4px; }
+  .tabs span { position: relative; font-size: 12px; color: var(--text-2); padding-bottom: 7px; }
+  .tabs span.on { color: var(--text); font-weight: 600; }
+  .tabs span.on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 16px; height: 2.5px; border-radius: 2px; background: var(--accent-strong); transform: translateX(-50%); }
+  .block-title { font-size: 12px; font-weight: 600; margin: 4px 0 9px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .tag { height: 30px; padding: 0 14px; border-radius: 999px; background: var(--chip); color: var(--text-2); font-size: 11.5px; display: flex; align-items: center; }
+  .ai { display: flex; align-items: center; gap: 9px; padding: 11px; border-radius: 14px; background: var(--elev); border: 1px solid var(--line); margin-top: 14px; }
+  .ai .badge { width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-strong); font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .ai .t1 { font-size: 12px; font-weight: 600; }
+  .ai .t2 { font-size: 9.5px; color: var(--text-2); margin-top: 2px; }
+  .ai .arw { margin-left: auto; width: 6px; height: 6px; border-top: 1.5px solid var(--text-3); border-right: 1.5px solid var(--text-3); transform: rotate(45deg); }
+  .hint { margin-top: 14px; padding: 12px; border-radius: 13px; background: var(--chip); }
+  .hint .h { font-size: 10px; font-weight: 600; color: var(--text-2); }
+  .hint .p { margin-top: 4px; font-size: 9px; line-height: 1.65; color: var(--text-3); }
+  .result-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 9.5px; color: var(--text-2); margin: 4px 0 4px; }
+  .result-meta em { font-style: normal; color: var(--text-3); font-size: 8.5px; }
+
+  /* 我的 */
+  .me-hero { border-radius: 18px; padding: 16px 16px 13px; background: linear-gradient(150deg, #1e4d59, #143541 46%, #0b1d24); color: #eaf3f5; position: relative; overflow: hidden; box-shadow: 0 12px 30px rgba(8, 30, 38, 0.3); }
+  .me-hero::before { content: ""; position: absolute; left: -20%; right: -20%; top: -70%; height: 140%; background: radial-gradient(50% 50% at 50% 50%, rgba(96, 196, 210, 0.34), transparent 70%); }
+  .me-top { position: relative; display: flex; align-items: center; gap: 11px; }
+  .me-mark { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); display: grid; place-items: center; flex: none; }
+  .me-mark .bars { display: flex; align-items: center; gap: 3px; height: 20px; }
+  .me-mark .bars i { width: 2.5px; height: 9px; border-radius: 2px; background: #7fd7e2; }
+  .me-mark .bars i:nth-child(2) { height: 18px; }
+  .me-mark .bars i:nth-child(3) { height: 13px; }
+  .me-name { font-size: 18px; font-weight: 700; }
+  .me-sub { font-size: 10px; color: rgba(234, 243, 245, 0.7); margin-top: 3px; }
+  .me-stats { position: relative; display: flex; margin-top: 15px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .me-stat { flex: 1; }
+  .me-stat b { display: block; font-size: 19px; font-weight: 700; }
+  .me-stat span { font-size: 9.5px; color: rgba(234, 243, 245, 0.68); }
+  .me-notice { display: flex; align-items: flex-start; gap: 7px; padding: 10px 11px; border-radius: 13px; background: rgba(230, 180, 90, 0.1); border: 1px solid rgba(230, 180, 90, 0.26); margin-top: 14px; }
+  .me-notice .chip-w { font-size: 8.5px; padding: 2px 7px; border-radius: 999px; background: rgba(230, 180, 90, 0.18); color: #a97819; flex: none; }
+  .me-notice p { margin: 0; font-size: 9.5px; line-height: 1.6; color: #96701f; }
+  .card { background: var(--elev); border: 1px solid var(--line); border-radius: 15px; padding: 13px 12px; margin-top: 13px; box-shadow: 0 2px 8px rgba(12, 38, 48, 0.04); }
+  .card-title { font-size: 11.5px; font-weight: 600; margin: 0 2px 8px; }
+  .me-row { display: flex; align-items: center; justify-content: space-between; min-height: 42px; font-size: 12px; }
+  .me-row .hint { font-size: 9.5px; color: var(--text-3); margin: 0; padding: 0; background: none; }
+  .me-row + .me-row { border-top: 1px solid var(--line); }
+  .arw-s { width: 5px; height: 5px; border-top: 1.5px solid var(--text-3); border-right: 1.5px solid var(--text-3); transform: rotate(45deg); display: inline-block; margin-left: 4px; }
+  .me-empty { font-size: 10px; color: var(--text-2); line-height: 1.7; }
+
+  /* 设置 */
+  .seg { display: flex; gap: 6px; overflow: hidden; margin: 0 -16px; padding: 2px 16px; }
+  .seg span { height: 32px; padding: 0 14px; border-radius: 999px; background: var(--elev); border: 1px solid var(--line); font-size: 11.5px; color: var(--text-2); display: flex; align-items: center; flex: none; }
+  .seg span.on { background: var(--accent-soft); border-color: transparent; color: var(--accent-strong); font-weight: 600; }
+  .set-card { background: var(--elev); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-top: 13px; box-shadow: 0 2px 8px rgba(12, 38, 48, 0.04); }
+  .set-card h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .set-card .desc { font-size: 9.5px; color: var(--text-2); margin-top: 3px; }
+  .set-block { padding: 11px 0 4px; }
+  .set-block + .set-block { border-top: 1px solid var(--line); }
+  .label { font-size: 12px; display: block; }
+  .sub { font-size: 9px; color: var(--text-2); margin-top: 3px; display: block; line-height: 1.55; }
+  .segs { display: flex; gap: 3px; padding: 3px; border-radius: 11px; background: #f7f9fb; margin-top: 8px; }
+  .segs span { flex: 1; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 10.5px; color: var(--text-2); }
+  .segs span.on { background: #fff; color: var(--text); font-weight: 600; box-shadow: 0 1px 4px rgba(12, 38, 48, 0.1); }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; }
+  .set-row + .set-row { border-top: 1px solid var(--line); }
+  .switch { width: 40px; height: 23px; border-radius: 999px; background: var(--accent-strong); position: relative; flex: none; }
+  .switch::after { content: ""; position: absolute; right: 2px; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: #fff; }
+  .slider { position: relative; height: 3px; border-radius: 2px; background: #e3e9ec; margin: 14px 4px 8px; }
+  .slider::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 80%; border-radius: 2px; background: var(--accent-strong); }
+  .slider::after { content: ""; position: absolute; left: 80%; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--accent-strong); transform: translate(-50%, -50%); }
+
+  /* 播放页 */
+  .player { background: #070d10; color: #eef6f8; }
+  .player .glow { position: absolute; inset: -20%; background: radial-gradient(45% 40% at 50% 30%, rgba(62, 166, 181, 0.5), transparent 70%), radial-gradient(40% 40% at 70% 70%, rgba(125, 95, 147, 0.35), transparent 70%); filter: blur(20px); }
+  .player .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 13, 16, 0.35), rgba(7, 13, 16, 0.72) 55%, #070d10); }
+  .p-inner { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; padding: 30px 22px 18px; }
+  .p-head { display: flex; align-items: center; height: 52px; color: rgba(233, 241, 244, 0.85); }
+  .p-head .t { flex: 1; text-align: center; font-size: 10.5px; color: rgba(233, 241, 244, 0.65); }
+  .p-head .ic { width: 34px; height: 34px; display: grid; place-items: center; }
+  .p-head .ic svg { width: 17px; height: 17px; }
+  .disc-wrap { flex: 1; display: grid; place-items: center; min-height: 0; }
+  .disc { width: 252px; height: 252px; border-radius: 50%; background: rgba(255, 255, 255, 0.04); display: grid; place-items: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); position: relative; }
+  .disc::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .disc-art { width: 208px; height: 208px; border-radius: 50%; display: grid; place-items: center; font-size: 56px; font-weight: 700; color: rgba(255, 255, 255, 0.92); background: linear-gradient(150deg, #3f7d96, #1d4050); }
+  .p-meta { text-align: center; }
+  .p-meta .n { font-size: 19px; font-weight: 700; }
+  .p-meta .a { font-size: 11px; color: rgba(233, 241, 244, 0.65); margin-top: 4px; }
+  .p-slider { margin-top: 20px; }
+  .p-slider .line { position: relative; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
+  .p-slider .line::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34%; border-radius: 2px; background: #6fc9d6; }
+  .p-slider .line::after { content: ""; position: absolute; left: 34%; top: 50%; width: 11px; height: 11px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+  .p-times { display: flex; justify-content: space-between; margin-top: 6px; font-size: 9px; color: rgba(233, 241, 244, 0.55); }
+  .p-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .p-side { width: 52px; font-size: 9px; color: rgba(233, 241, 244, 0.6); }
+  .p-side.right { text-align: right; font-size: 20px; color: #ff8a8a; }
+  .p-side .mode { padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); display: inline-block; }
+  .p-btn { width: 44px; height: 44px; display: grid; place-items: center; color: #eef6f8; }
+  .p-btn svg { width: 20px; height: 20px; }
+  .p-main { width: 66px; height: 66px; border-radius: 50%; background: #eef6f8; color: #0d2730; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+  .p-main svg { width: 24px; height: 24px; margin-left: 2px; }
+  .p-chips { display: flex; justify-content: center; gap: 7px; margin-top: 16px; }
+  .p-chip { height: 28px; padding: 0 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 9px; color: rgba(233, 241, 244, 0.78); display: flex; align-items: center; gap: 4px; }
+
+  /* 迷你播放器 + tabbar */
+  .mini { position: absolute; left: 12px; right: 12px; bottom: 66px; height: 56px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(12, 38, 48, 0.16); display: flex; align-items: center; gap: 9px; padding: 0 9px; color: var(--text); overflow: hidden; }
+  .mini.flat { bottom: 12px; }
+  .mini .prog { position: absolute; left: 0; top: 0; right: 0; height: 2px; background: var(--chip); }
+  .mini .prog i { display: block; height: 100%; width: 34%; background: var(--accent-strong); }
+  .mini .art { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, 0.9); background: linear-gradient(150deg, #1e4d59, #0b1d24); flex: none; }
+  .mini .mt { flex: 1; min-width: 0; }
+  .mini .mt b { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .mt span { display: block; font-size: 9px; color: var(--text-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini .play { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-strong); color: #fff; display: grid; place-items: center; flex: none; }
+  .mini .play svg { width: 13px; height: 13px; margin-left: 1px; }
+  .mini .q { width: 26px; display: grid; place-items: center; color: var(--text-3); flex: none; }
+  .mini .q svg { width: 15px; height: 15px; }
+
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: #fff; border-top: 1px solid var(--line); display: flex; z-index: 4; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 9.5px; color: var(--text-3); position: relative; }
+  .tab svg { width: 17px; height: 17px; }
+  .tab.on { color: var(--text); font-weight: 600; }
+  .tab.on svg { color: var(--accent-strong); }
+  .tab.on::before { content: ""; position: absolute; top: 3px; width: 18px; height: 3px; border-radius: 2px; background: var(--accent-strong); }
+</style>
+</head>
+<body data-page-node-id="xIE3z9tizEXSNojPgnP9RP">
+<header data-page-node-id="CfqWWA6Et6BKwoJTSA3MSl" class="page-head">
+  <h1 data-page-node-id="gTfiiKkmfwPWcHKst5p4xj"><!--pnid:9aZhDJJlm6UIpyb7E4BxgC-->Meting Player <span data-page-node-id="bDEUPiRjS0H6ID2E7SugI0"><!--pnid:gAvv6VgqpFnQi5LdSUYxnu-->界面预览</span></h1>
+  <p data-page-node-id="iCKYO79EvgBv25L3ZuTY4Y"><!--pnid:193rwoYcA55tq7ZybaipAQ-->全面参考 meting-player.pages.dev：墨绿渐变顶栏、浅蓝白内容区、青色强调色。静态示意，实际交互以小程序为准。</p>
+  <div data-page-node-id="wFnLuGLh2TunlTCSJdSgME" class="tags">
+    <span data-page-node-id="N7JRFPkd34xfdBQVbClj6u"><!--pnid:oK9Zmxj2jiLrVyACJ8YjiM-->首页 · 榜单 / 新歌 / 精选歌单</span>
+    <span data-page-node-id="5BXfsOSVHmHpNhNnf6hGcp"><!--pnid:tYo3D24z0RbqsXRSOUDMEH-->搜索 · 多音源 / 综合 / 单曲 / 艺人</span>
+    <span data-page-node-id="uPr99Vk31yTbv2xNaOFAND"><!--pnid:5zJCKvm51akJTlR8nl19Kh-->我的 · 本地数据总览</span>
+    <span data-page-node-id="66rFOiXEyxIxVdPDGGN8re"><!--pnid:65t1i4xTn38aC4s6Jr9Cic-->设置 · 五段式分组</span>
+    <span data-page-node-id="yh3vB8qUqaIGZxL13xlXVN"><!--pnid:yveAZ1uof9yxf1sHcFDkt0-->播放 · 沉浸式黑胶盘</span>
+  </div>
+</header>
+
+<div data-page-node-id="X8qEvqcJjmTwNHLfBChsa1" class="screens">
+
+  <!--pnid:kLVxwsAtVRVYWA0dhq6xjZ--><!-- 首页 -->
+  <div data-page-node-id="DUe9IUf7NBBtCbtofopDBZ" class="frame">
+    <div data-page-node-id="hOFcYalz8HpK9rnxabJLvA" class="phone">
+      <div data-page-node-id="jUZlv4kkgpXS1Q4jkab81a" class="status"><span data-page-node-id="KtyFxpN6El39YHdS4tBrOj"><!--pnid:Aaj8FXHWshIlcepSBShlgV-->9:41</span><span data-page-node-id="DTthukr2a5Ax7WLlXjAyAb" class="right"><span data-page-node-id="YSur8nN4NQC9Xh0BMQiZ0H"><!--pnid:c2dCHdLFAzHbHjsmDzMBIK-->●●●</span><i data-page-node-id="XYbwr2UbECdUv3l2iEJaCt"></i></span></div>
+      <div data-page-node-id="Yk2SVk5Xkgt6NJvDMLPDKH" class="topbar">
+        <div data-page-node-id="l4rYvxrdPaRuyyNGDkambP" class="nav">
+          <div data-page-node-id="LeJng5WsTb0lWsPZVeqi4N" class="icon-btn"><svg data-page-node-id="OVEn8c1t6man9I7DnqcAZ5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="yf9u0YHkfYeTzF1qLHCmjY" d="M4 7h16M4 12h11M4 17h14"/></svg></div>
+          <div data-page-node-id="SkKGcZbB26u7w8If9POWwg" class="brand">
+            <div data-page-node-id="d8mcW9GRMHSw1HwvNaZnhL" class="brand-mark"><div data-page-node-id="rylpK1Ey6YtWBQX97cjmKI" class="bars"><i data-page-node-id="AnXXt20ZpTHr0MVc2eReY2"></i><i data-page-node-id="LkqOyh6XPrvycTulk0pjTl"></i><i data-page-node-id="Bc85RJn8XydtaNNkKxduoE"></i></div></div>
+            <div data-page-node-id="x1AdWdeUouA8r2VTsLEoN2" class="brand-text"><!--pnid:XUNTJP5vItvSUlRYE15ldC-->Meting<em data-page-node-id="CALERQfWigpoOgUUo1JRe0"><!--pnid:EgdmKZI4BNUXGxfZ5E3nbf-->Player</em></div>
+          </div>
+          <div data-page-node-id="CJxCu1hXLmT0PrWcj9F1Kv" class="spacer"></div>
+          <div data-page-node-id="XfcHOddg2WIKgLw0Bldskg" class="icon-btn"><svg data-page-node-id="HGnxjkwxD7q5ycPOjZUASx" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="7738xARnv0v5N37q8Nvtgl" cx="11" cy="11" r="6.4"/><path data-page-node-id="hEQhyszJ8bhINLj39lYUhP" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+      <div data-page-node-id="91cqP8R8xufHPqP1BG9eDq" class="view">
+        <div data-page-node-id="IPF04rJkk00lDxWeiesrV5" class="notice"><span data-page-node-id="cUxQKsbPQGOBjYY9A57GXF" class="dot"><!--pnid:TUaaqk4hQa92KtAEDLkyb1-->!</span><span data-page-node-id="r0fqnpeI8hiYOStqgoW1Gh"><!--pnid:vceZ5vOeAcghZwxMFNhFn4-->接口未连通，当前展示示例数据（本地预览用）</span></div>
+        <div data-page-node-id="O6EDQQ93gtNutQfcPWI2aq" class="rail">
+          <div data-page-node-id="FlaZSiUrVhfAU47MhnZnPn" class="chart">
+            <div data-page-node-id="QIXcu35dUqXgqOoFhvEE39" class="chart-cover" style="background:linear-gradient(150deg,#3f7d96,#1d4050)">
+              <span data-page-node-id="YFOwpZCdkBNQwB9toperSJ" class="glyph"><!--pnid:UmGjejwAICSCB0kkf8WtJw-->新</span>
+              <span data-page-node-id="uy6KYZme0duSBSL7Nv2vH2" class="count"><!--pnid:Lz4JYtwxi0VSBVnXKjf7XI-->♪ 刚刚发行</span>
+              <span data-page-node-id="cvcotVB2mSUBGLUzSOr3Xl" class="pbtn"><svg data-page-node-id="X6U0MztR4yn8ro1ZN0IBpL" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="EhPOmQNSon0oZ3yq9eWRJh" d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <b data-page-node-id="bgTGJu3CZohAgoAr3Ssje2" class="name"><!--pnid:c9bPRI7y52nmZBdUaXrlXf-->新歌榜</b><span data-page-node-id="7D8FxvS9aRPXfrHz8V1TT6" class="meta"><!--pnid:zcJScCrNBd215jGpJJkMWN-->200 首 · 每天更新</span>
+          </div>
+          <div data-page-node-id="MzCWcggdIBmcDp7ndeKF3n" class="chart">
+            <div data-page-node-id="wDdiKJLGn3f2vqMT4ZXprD" class="chart-cover" style="background:linear-gradient(150deg,#4a9075,#1f5745)">
+              <span data-page-node-id="PWJMCBT1MdsKPpiNa3MM3u" class="glyph"><!--pnid:pxTy0xQlsdt1dMQS5ZED7j-->热</span>
+              <span data-page-node-id="3M24xpy4pPYDYdnZymZAsZ" class="count"><!--pnid:FFEqd0cGRmixGHGG1pCEKn-->♪ 142.7亿</span>
+              <span data-page-node-id="RyXWwg1tk1aJpUsvjVMC8h" class="pbtn"><svg data-page-node-id="2nGEcKpOyX5lQe84SYXHg7" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="7msJlefxVYufsqehzjaz39" d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <b data-page-node-id="LOcQSFZTeojHCUGjDw1KYT" class="name"><!--pnid:NQ38w8oPsR2cpX8INzHAmZ-->热歌榜</b><span data-page-node-id="dGUMWAhX4jZDKlZnaxEK1n" class="meta"><!--pnid:ogGVvqhGuiO1jkXYlQbuWq-->200 首 · 每天更新</span>
+          </div>
+          <div data-page-node-id="sWumEJMPu1mNFRoamfvxCl" class="chart">
+            <div data-page-node-id="gvsRPh87N49pT8ZAk6DIAA" class="chart-cover" style="background:linear-gradient(150deg,#43748c,#1d4354)">
+              <span data-page-node-id="ssf0WZkjXdRRohnnVP7sE0" class="glyph"><!--pnid:DwtX4rIgcsWxFwY6SqpJkB-->飙</span>
+              <span data-page-node-id="eWxzP90KrVEgWnbNrphtgE" class="count"><!--pnid:9YwBmbDWSC2IxKOxFLlwWN-->♪ 4855万</span>
+              <span data-page-node-id="2OskVElt2ZHGiKYVuPBBrX" class="pbtn"><svg data-page-node-id="zC3fESxNmTObS90dEwbgR2" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="dVTNpbTp7BREGaSj8qjndD" d="M8 5v14l11-7z"/></svg></span>
+            </div>
+            <b data-page-node-id="XnWKs8dcTdreKM7xE7oTRt" class="name"><!--pnid:45rwxRutJE4n9a2K8FX7qh-->飙升榜</b><span data-page-node-id="arx8DmWEQTjJclBhEVqrAt" class="meta"><!--pnid:diTYAbEwmK7wRWvDc5xuWz-->200 首 · 每天更新</span>
+          </div>
+        </div>
+
+        <div data-page-node-id="RsC5dsE0wLGkFQ2vBys0Ac">
+          <div data-page-node-id="z4kI7ATP2z7mBkS1FbRCXx" class="sec-head">
+            <div data-page-node-id="7XQ7g8PQnskN53xKC2sT45"><h2 data-page-node-id="5l63iAi7lHAHJMwYbO9OSQ"><!--pnid:sVW9nSGvLeWMmO0YAd2Oha-->新歌榜</h2><div data-page-node-id="Sgw2flsbZBoHWFxDAvdywN" class="sub"><!--pnid:YtKVVd5WqNBYhjxV6GCJMI-->刚刚发行，先听为快</div></div>
+            <div data-page-node-id="EvkN5ou9xVxX1dyyqqPm4g" class="link"><svg data-page-node-id="OL2W5HkZoTHiycLSArJgli" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="o9xEdPMq5uD3uPWeVT7l4f" d="M8 5v14l11-7z"/></svg><span data-page-node-id="ZQGxnNWpDajLobQTzOWgPt"><!--pnid:y6nFPXIp7mAz0VDWt7lxE3-->播放全部</span></div>
+          </div>
+          <div data-page-node-id="1nVKyN22KDd5UyPf5zmJOk" class="track on">
+            <span data-page-node-id="Y2ztv9NmanxvoZALMJqGrH" class="idx"><span data-page-node-id="WiYFw9FdJKIjne3ZgXhyGB" class="eq"><i data-page-node-id="YfgzEFUhyvHaaXrAW879uR"></i><i data-page-node-id="ySrWUGJtey4JoQQEiNoFtd"></i><i data-page-node-id="HQnAvUB6fOsB6cbXqngnUY"></i></span></span>
+            <div data-page-node-id="txtXuby0yNi2CXCukmisf1" class="art" style="background:linear-gradient(150deg,#4a9075,#245a48)"><!--pnid:sNHByZb5xc9CUyrj6xsm3P-->折</div>
+            <div data-page-node-id="Oty5F8HmoZdgaxbCBW53pF" class="main"><b data-page-node-id="05exOaTonVtUKQSysNyFJP" class="tname"><!--pnid:WpNYMGbMBG6PhAQlc0L9Z7-->折返</b><span data-page-node-id="9Tv4RLj6HJcMnnuRPSsusX" class="tmeta"><!--pnid:gw9aVxpLdDPcZ2FAP37nR8-->雾岛 · 折返</span></div>
+            <span data-page-node-id="zFr3habJYChcdBCJFX4DxW" class="time"><!--pnid:TycwulwHScY7Q7yutCLPkF-->03:06</span>
+          </div>
+          <div data-page-node-id="uqxdVzbEaVT24ZbgPGOpNv" class="track">
+            <span data-page-node-id="GxKno4sFPztni0nOB7C0m8" class="idx"><!--pnid:qErfoktu7Rvviv1Rn2MyO5-->02</span>
+            <div data-page-node-id="7LG9iemZUQZ55SflMciApj" class="art" style="background:linear-gradient(150deg,#9a6b4a,#5a3a24)"><!--pnid:GnnKYYRFLs46dBfqJf21j4-->L</div>
+            <div data-page-node-id="9ZjYS42aJNiVS8aVJb3mA3" class="main"><b data-page-node-id="p73Bb4PstJZsEf0B97tzdi" class="tname"><!--pnid:WwU6aKaHzfhXaudEe5bJvP-->Lighthouse</b><span data-page-node-id="FetzgAPcn9Kr9m2dFrb7dq" class="tmeta"><!--pnid:v58iKJ6jTqlGYNIdxbxcQB-->Mono Lake · Harbor Lights</span></div>
+            <span data-page-node-id="bMRxuJF9vTEg8nxQp1njBi" class="time"><!--pnid:DKoi18ANwI5CL1ux1HcW3j-->05:42</span>
+          </div>
+          <div data-page-node-id="rlCSLv2mSQWccoOt3yR7zk" class="track">
+            <span data-page-node-id="CcQ4PNAkN0P78BEv1L9GSb" class="idx"><!--pnid:L3kNWXDKWmzpDsjJOThKRK-->03</span>
+            <div data-page-node-id="d8J3NqXPnx5GuskoIfSIh5" class="art" style="background:linear-gradient(150deg,#9c5a5a,#5a2c2c)"><!--pnid:wASRwA011UvwOgbqHTBfzq-->第</div>
+            <div data-page-node-id="Rt5d6up5yObgjizKubhIxu" class="main"><b data-page-node-id="CDaajOTL9uEIDCupnR6Oon" class="tname"><!--pnid:hXIr93gKcRvugroXNC3crx-->第七次日落</b><span data-page-node-id="OpGQLKNxtnKrNPd9RvBKSu" class="tmeta"><!--pnid:HU3mwqvA6V9CIY21BT0Clu-->顾时 · 日落以前</span></div>
+            <span data-page-node-id="tsVduGYoLIPLVG4gb9qfT5" class="time"><!--pnid:Lo1sRD6fQ7zlwpwdQTVRmu-->04:14</span>
+          </div>
+        </div>
+
+        <div data-page-node-id="IXQw02KsTREpi0wdfqmCNf" style="margin-top:16px">
+          <div data-page-node-id="6CrrVNqiFy0jeJSkRlwXw6" class="sec-head">
+            <div data-page-node-id="7fgzsjYYLWCVraQnCp7NPC"><h2 data-page-node-id="Ozl8V6dB0iFudxGuINuIen"><!--pnid:mr5e9C0710EAVKrw7GwUQ3-->热歌榜</h2><div data-page-node-id="KEDX59wZEentwZS0T08H4e" class="sub"><!--pnid:SvpLEHVmkHT4ZYfeE3Pktm-->此刻最多人听</div></div>
+            <div data-page-node-id="ju2iBQxqLcPdlXnfeQJFI8" class="link"><svg data-page-node-id="9ZPamubhbDt17rEErp8b3m" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="zt3AsWpSKyagc3kAWuOcsX" d="M8 5v14l11-7z"/></svg><span data-page-node-id="Vt8E77RRGh8fpTwa3rlCpA"><!--pnid:XztTFrj5dMiUhn41s9NsnD-->播放全部</span></div>
+          </div>
+          <div data-page-node-id="91WXviUMwWH2Bw7FxC3WUA" class="track">
+            <span data-page-node-id="Amd9fnsEnZJXtc0212fN7a" class="idx"><!--pnid:FCqouxPBsevbfue7GbmVJN-->01</span>
+            <div data-page-node-id="B3AUbC3NJKvmrZxuCKWaTy" class="art" style="background:linear-gradient(150deg,#3f7d96,#1d4050)"><!--pnid:7arHgUhX4eOrrAysB03aEr-->C</div>
+            <div data-page-node-id="mmXBVj4gIudKGffCCFtTWA" class="main"><b data-page-node-id="aFwlKpPO0odrlWd5gt1KKz" class="tname"><!--pnid:FGgHoCCcWOAoFyeYNlE0nV-->Cinema Blue</b><span data-page-node-id="dm7kaAskASYXC76xk1Nfi2" class="tmeta"><!--pnid:fodWOPqDbjdMibCWVDCYeX-->Neon Sunday · Blue Hour</span></div>
+            <span data-page-node-id="u2edBbkqGPYH5wTg72bg2Z" class="time"><!--pnid:aquHjeFtdr7iGqpMso4XrR-->04:31</span>
+          </div>
+        </div>
+
+        <div data-page-node-id="iPaOwKkj3BQGaQi0udupLe" style="margin-top:16px">
+          <div data-page-node-id="iKpEOJbhrlAyCksy6U3lLC" class="sec-head"><div data-page-node-id="u6YjRTyCsDNiWAVGR5sDYQ"><h2 data-page-node-id="Bb0FAHP3qdXrzzE4tfZDkT"><!--pnid:czSmhbVR7CLQqm0MMFDsMQ-->精选歌单</h2><div data-page-node-id="72zfNjezQeBl5pczo5nijq" class="sub"><!--pnid:PA4fT3moHMwZiWF7XrCtQS-->AI 现编的主题，和榜单不重样</div></div></div>
+          <div data-page-node-id="oBWEnvNpsgDim7bkrsiFMx" class="grid">
+            <div data-page-node-id="PLC1a" class="pl">
+              <div data-page-node-id="PLC1b" class="pl-cover" style="background:linear-gradient(150deg,#7d5f93,#463257)">
+                <span data-page-node-id="PLC1c" class="glyph">夜</span><span data-page-node-id="PLC1d" class="pbtn"><svg data-page-node-id="PLC1e" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="PLC1f" d="M8 5v14l11-7z"/></svg></span>
+              </div>
+              <b data-page-node-id="PLC1g" class="name">深夜电台</b><span data-page-node-id="PLC1h" class="meta">一个人听歌的时候</span>
+            </div>
+            <div data-page-node-id="PLC2a" class="pl">
+              <div data-page-node-id="PLC2b" class="pl-cover" style="background:linear-gradient(150deg,#3f7d96,#1d4050)">
+                <span data-page-node-id="PLC2c" class="glyph">通</span><span data-page-node-id="PLC2d" class="pbtn"><svg data-page-node-id="PLC2e" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="PLC2f" d="M8 5v14l11-7z"/></svg></span>
+              </div>
+              <b data-page-node-id="PLC2g" class="name">通勤节拍</b><span data-page-node-id="PLC2h" class="meta">地铁上的鼓点</span>
+            </div>
+            <div data-page-node-id="PLC3a" class="pl">
+              <div data-page-node-id="PLC3b" class="pl-cover" style="background:linear-gradient(150deg,#9a6b4a,#5a3a24)">
+                <span data-page-node-id="PLC3c" class="glyph">旧</span><span data-page-node-id="PLC3d" class="pbtn"><svg data-page-node-id="PLC3e" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="PLC3f" d="M8 5v14l11-7z"/></svg></span>
+              </div>
+              <b data-page-node-id="PLC3g" class="name">华语老歌</b><span data-page-node-id="PLC3h" class="meta">爸妈也会跟着唱</span>
+            </div>
+            <div data-page-node-id="PLC4a" class="pl">
+              <div data-page-node-id="PLC4b" class="pl-cover" style="background:linear-gradient(150deg,#4a9075,#1f5745)">
+                <span data-page-node-id="PLC4c" class="glyph">静</span><span data-page-node-id="PLC4d" class="pbtn"><svg data-page-node-id="PLC4e" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="PLC4f" d="M8 5v14l11-7z"/></svg></span>
+              </div>
+              <b data-page-node-id="PLC4g" class="name">书房纯音乐</b><span data-page-node-id="PLC4h" class="meta">专注，不被打扰</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="x3wfkj2oKw2iERW3QLU1L7" class="mini">
+        <div data-page-node-id="O1jPiJz8YA8OHc9KQB3AdP" class="prog"><i data-page-node-id="2WKtW9xTQEJcZzewc0uS26"></i></div>
+        <div data-page-node-id="EtXv4qvzW5GFKXZMJxJ1Ri" class="art"><!--pnid:03iz99xKWudsUR9AsYd9Yd-->折</div>
+        <div data-page-node-id="0PFhl7GUeSzTopk2uoyPNU" class="mt"><b data-page-node-id="WJZ2eBpfdCjUQMzZyHUBwE"><!--pnid:P15IpSmSEfLlB0PZXC9UII-->折返</b><span data-page-node-id="Yk9QTn2zK9BAf1cMtBw7K0"><!--pnid:wPUH1R8nMi6WgUp5gqW3AD-->雾岛</span></div>
+        <div data-page-node-id="H4nHFlRNFMvRhcGCSm88Lj" class="play"><svg data-page-node-id="hezWBmpMTlfYuGwbGdTjhI" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="veUTgZFv65P3nOyumu2i1s" height="14" rx="1" width="3.4" x="7" y="5"/><rect data-page-node-id="Ivq3wObLnDL15mYcM8kuII" height="14" rx="1" width="3.4" x="13.6" y="5"/></svg></div>
+        <div data-page-node-id="yrQz1xkbKNH19k5dnZpxrP" class="q"><svg data-page-node-id="waEiWrphZUw36chNEBdmDU" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="hOmWMzUxSgAMzi0EMYQnVs" d="M4 7h16M4 12h11M4 17h13"/></svg></div>
+      </div>
+
+      <div data-page-node-id="bqlOSCCz7ysDNJgJYiZ4hf" class="tabbar">
+        <div data-page-node-id="LFy5JcFYLY99xfBMG0gh3s" class="tab on"><svg data-page-node-id="tmSmQs4uus2X0urJAE2qQp" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="c10XissAqpbhldWdtVn4DI" d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-page-node-id="4PVN2rpEhNzpmYdsMHfpEl"><!--pnid:vZg3XhGpeAcqkPFPBAcCcG-->首页</span></div>
+        <div data-page-node-id="WZTIDOjpsgiHDtu7iYZouG" class="tab"><svg data-page-node-id="KFgBTN00mq90VPgnglqGUR" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="rRBVMVp7awhylGrdSrc2d6" cx="11" cy="11" r="6.4"/><path data-page-node-id="iexKp0pQ725bkbdr1xl4Ze" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg><span data-page-node-id="S5dzYr9svQ9s2uvbywYZYc"><!--pnid:hTTPMjpG5agfD6OrEluXFt-->搜索</span></div>
+        <div data-page-node-id="fF37yz0jnl5x8lzWceRrGT" class="tab"><svg data-page-node-id="i889bYHHcFW9J79x5GUgqQ" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="h3szDQkYHe5UjaeK3faiMY" cx="12" cy="8.5" r="3.6"/><path data-page-node-id="qyhTB42jAXUQi9gZiFyw3s" d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6" stroke-linecap="round"/></svg><span data-page-node-id="HrMPAcvVmPDySlXV6L0KgW"><!--pnid:tp7JoGePv4lg02deTb5A8e-->我的</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="InIBTMm08Y0JjX6taGbq4U" class="caption"><!--pnid:mV1GdKXV3fZl7elegIiCx9-->首页 · 新歌榜 / 热歌榜 / AI 精选歌单</div>
+  </div>
+
+  <!--pnid:48mcd865BHnHd96Dbdo9YD--><!-- 搜索初始 -->
+  <div data-page-node-id="yjHlEdTzNXEpx5g4m4LJaH" class="frame">
+    <div data-page-node-id="F78UqK7kWx0tDvuTSspuNR" class="phone">
+      <div data-page-node-id="wW0Gti1WdTamVfRSSPg8iP" class="status"><span data-page-node-id="x75x1EEHbTRxsPwDg1lP7n"><!--pnid:yy1B0harJoSW7dS7IyAsCT-->9:41</span><span data-page-node-id="0gZIP4ppqEVFV37BtLW4t1" class="right"><span data-page-node-id="ZK3gR8KWjmIqRGi0Fsw2Sl"><!--pnid:WEu1PWFQ3ROPfzAD5EHUqG-->●●●</span><i data-page-node-id="IC1R9qjDqk7SLbyrh3rHSB"></i></span></div>
+      <div data-page-node-id="797wWLN5iL9fZE3eSJNy4b" class="topbar">
+        <div data-page-node-id="x19Sfs6Sr47ojdviMdDtHa" class="nav">
+          <div data-page-node-id="HBsuQucFw7jDKsfxHnFOfy" class="icon-btn"><svg data-page-node-id="GeyNDomGj5pzO1Luv2UzlG" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="27atQQJmcupcNepFVVTJFt" d="M4 7h16M4 12h11M4 17h14"/></svg></div>
+          <div data-page-node-id="dQc1J9LnyDXVy41mm6v7hx" class="brand"><div data-page-node-id="LSmr2P42nR1hQz0ToeVSPz" class="brand-mark"><div data-page-node-id="EFlYmcOh0tAAEJFstnJZ8U" class="bars"><i data-page-node-id="bT0xe90SrE1bsygWgrPwru"></i><i data-page-node-id="FmkHgqmom9v6CxebLEKk4p"></i><i data-page-node-id="4820xtI2ZM763yvJdaDlx7"></i></div></div><div data-page-node-id="zrxEEGh91vDSY8BTzLlBBD" class="brand-text"><!--pnid:XRL3Mtf6kYV2cTENxi9COC-->Meting<em data-page-node-id="K7XI5mkm3vMPtJngI3P1Q6"><!--pnid:w5EYGCdLY4kQlxDMsgzBV2-->Player</em></div></div>
+          <div data-page-node-id="nmkfKsIWTpZIBnjpr6ObkB" class="spacer"></div>
+          <div data-page-node-id="DKDsI8dEADYoYUadeFSDnf" class="icon-btn"><svg data-page-node-id="84YIa4aCdDu5uEdgBnJy5o" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="aBvlv7ajkDsKLmZGjnuLfE" cx="11" cy="11" r="6.4"/><path data-page-node-id="FHNWJ8givkvkOFcH7B7LQb" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+      <div data-page-node-id="vcG8EWWtm30rZRimnymHHs" class="view">
+        <div data-page-node-id="0GBYXJDLAT47s4xp9DXm3n" class="searchbar">
+          <svg data-page-node-id="Qd9bsJbSnfMtqObq2bl67y" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle data-page-node-id="RObCrqZJ4O0oQQZG3mCvg0" cx="11" cy="11" r="6.4"/><path data-page-node-id="ssRiLZobOTYZwEjgi78GZQ" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg>
+          <span data-page-node-id="jAhZO76Y4fxqW5BL4hMfRs" class="ph"><!--pnid:IASszPzSbPZyk8jsZUGHkE-->搜索歌曲、歌手</span>
+          <span data-page-node-id="0pCFvrtLUw79cIRQcXV0Fj" class="go"><!--pnid:wfeLEcxINHdZ4DuTooW2C6-->搜索</span>
+        </div>
+
+        <div data-page-node-id="jPC5cWPdJPLRWTH66ryy0Z" class="chips">
+          <span data-page-node-id="aN6LNb8wbQKe1R85zEgCov" class="chip on"><!--pnid:0dPO3HOfCM7EO8pciQOOrR-->全部音源</span>
+          <span data-page-node-id="Eaps1ZJK3eblminSzKLbKO" class="chip"><!--pnid:FGOh8KgEhp0siFxcMTN1mL-->网易云</span>
+          <span data-page-node-id="cRp7Pc5rdrID7NrPN5d1Xd" class="chip"><!--pnid:KnLf5hBJJcMSxnuBgH9X0s-->QQ 音乐</span>
+          <span data-page-node-id="x8hZxTUhWCRHOuCSmo1ffL" class="chip"><!--pnid:wagTNVywZN5pbAxE1PPZmG-->酷狗</span>
+          <span data-page-node-id="FLSnDNg6mRqD4yxLwEkL4U" class="chip"><!--pnid:MsKOxefekAlPmdf1Y7g1tW-->酷我</span>
+          <span data-page-node-id="zKChLxF2SL6o5PiFosITvi" class="chip"><!--pnid:oLYW99N8Fuh6go92QsRTvS-->咪咕</span>
+        </div>
+
+        <div data-page-node-id="z1gwdlvdqRDAQBE8Fhp3jD" style="margin-top:16px">
+          <div data-page-node-id="85aycOZVVJ7ZfZmKx6rUEJ" class="block-title"><!--pnid:684mpqUy2jFNwJwq4N81Bx-->热门搜索</div>
+          <div data-page-node-id="PxDh6ldSKPzdDXFqv3qswt" class="tags">
+            <span data-page-node-id="IdClQT3wdF7b4vGAU1CoLY" class="tag"><!--pnid:IEU4zNmHTTZaexEqwPYybT-->周杰伦</span><span data-page-node-id="ryqNpunP1IcN8uMH1U3pMC" class="tag"><!--pnid:GMAvgjmQGYZvYv1jj1rMoK-->林俊杰</span><span data-page-node-id="jiBdrgSnD2WDDkvDwH5G2m" class="tag"><!--pnid:pxvqo1Y9zjPm2cpgpAV4JP-->五月天</span>
+            <span data-page-node-id="3lIwqvJZHyJ4uRTEeroo5b" class="tag"><!--pnid:9g3x5jWYP03FoNHr82Kdz7-->City Pop</span><span data-page-node-id="GZv3kK6nNpRF1hG3znV4rl" class="tag"><!--pnid:5yQUHiDcMRgRZG47fNT7mw-->说唱</span><span data-page-node-id="aDAZCVoZQjmHSvvAw46z6h" class="tag"><!--pnid:V1f8GM1St3drkDekjdtUsF-->钢琴</span>
+            <span data-page-node-id="uNorr9k23gDIrjf266FRar" class="tag"><!--pnid:5YAuZU5srBuZD4fEj27jZ2-->陈奕迅</span><span data-page-node-id="b6pCPwqHJANQZTVihNBCeN" class="tag"><!--pnid:2o1wnVm7sINr84Keu8mp8U-->宇多田ヒカル</span>
+          </div>
+        </div>
+
+        <div data-page-node-id="emUw20tmrj7CWKcqsHIS41" style="margin-top:16px">
+          <div data-page-node-id="f71naZe5d27SBQnl9BMw8s" class="block-title"><!--pnid:otGTVRdUyQ4seHqpFzJIQ2-->搜索历史</div>
+          <div data-page-node-id="sYrZZxzI3NvIwoUG87TvYS" class="tags">
+            <span data-page-node-id="8KZz2cbnpDzoERTQ3Hh4AU" class="tag"><!--pnid:pI8lLGgl55NPVSyL8goJ0l-->晴天</span><span data-page-node-id="5zz9Wx467C27XmCyZJUNc4" class="tag"><!--pnid:ENtGCT8fPrxfuFhUqVdiwr-->稻香</span><span data-page-node-id="HVJmoWvFY0UbYpB24J8QNP" class="tag"><!--pnid:GsSyWDzku13EQnJ8SYQdFp-->落日飞车</span>
+          </div>
+        </div>
+
+        <div data-page-node-id="amgoLUp6qZXaOtNgh7AcXO" class="ai">
+          <div data-page-node-id="3RPyE0hFsFJxswESwgxagd" class="badge"><!--pnid:TsEudseGEKLG9e1PSiHRLr-->AI</div>
+          <div data-page-node-id="zgHZhhBhp5r6tSBPOK5gNU"><div data-page-node-id="69B4748DeMHmEJiT0yelq4" class="t1"><!--pnid:iZGl6AG5Uig4ALl7apAyxv-->说不清想听什么？</div><div data-page-node-id="T6j4HJljNPuDx2ak1zSTkw" class="t2"><!--pnid:brMoh2Sje0D9Tgr8l8saAI-->输入一句话，让 AI 帮你找歌</div></div>
+          <div data-page-node-id="7jHxQ9xh1kxu3qUF3uNZhu" class="arw"></div>
+        </div>
+
+        <div data-page-node-id="igghTI41bGWfoJ6Nmdu0Cg" class="hint">
+          <div data-page-node-id="gNkbfzhAKJ0nsEan9r5cMH" class="h"><!--pnid:lhOReH2TEcCdOPSlqaD2TQ-->关于版权</div>
+          <div data-page-node-id="e3k2X9wbaqqie5C7O6AVqW" class="p"><!--pnid:DExvtzQEfHy7eldNzehO0K-->搜索结果来自各音乐平台公开接口，部分曲目可能因为版权限制无法播放，可以切换音源再试。</div>
+        </div>
+      </div>
+
+      <div data-page-node-id="my67KSKWsKbKutbTl0AB15" class="mini">
+        <div data-page-node-id="sk5Sdv33h7HIksi9Fad22t" class="prog"><i data-page-node-id="OVmyvs8vHV1sOd5gkvNpTF" style="width:0"></i></div>
+        <div data-page-node-id="KDwpgsQILcwPqEb2WmNtFi" class="art"><span data-page-node-id="UBULkJLynckQQzeAVZY9Mo" style="display:flex; gap:2px; align-items:center"><i data-page-node-id="hAOB8jDf7XLMfuJU9FdCjq" style="width:2px; height:7px; background:#7fd7e2; display:block"></i><i data-page-node-id="bmEA6Suj7YESRQ2RTHeCjQ" style="width:2px; height:13px; background:#7fd7e2; display:block"></i><i data-page-node-id="cGA0BjTZ1w9cwTdafVdu09" style="width:2px; height:9px; background:#7fd7e2; display:block"></i></span></div>
+        <div data-page-node-id="ZUuRKBv0gjS44ngn8WSCct" class="mt"><b data-page-node-id="q0ObgfsbvnscsCMEF2BAP2"><!--pnid:tWngt8LAQWd6tn5F7ayuX7-->还没有播放</b><span data-page-node-id="g0rk71NNrN58sF0f9S2gbe"><!--pnid:d2TxXVvojbi2NVT9kcBhF8-->去首页挑一首</span></div>
+        <div data-page-node-id="BKAg7RwWgGFUfB7TZnbhp3" class="play" style="background:#e9edef; color:#606b73"><svg data-page-node-id="esDv18ZYTGbhUlF1jotEiM" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="zUKF2SI4R5rKqoRi8bt9Q1" d="M8 5v14l11-7z"/></svg></div>
+        <div data-page-node-id="rVCMqpnqGCdZMGVYyHJ9XL" class="q"><svg data-page-node-id="PgkS3ge3lGvMGXdL1uoU8H" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="B9fY6E9kU23rJlrQRp8bpz" d="M4 7h16M4 12h11M4 17h13"/></svg></div>
+      </div>
+
+      <div data-page-node-id="VN5zM5FX4I3a17WWQ2KFTz" class="tabbar">
+        <div data-page-node-id="3j4zySpRRcK3aKnydZqDd1" class="tab"><svg data-page-node-id="KkiyRYPzimSBCzXtY4oBUU" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="0qACt5TH7v4iSmTps3Tb7U" d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-page-node-id="80XuWUmSq0GFnj6t9EKqVE"><!--pnid:kJdQHwe0YDgLA5CRwehE8X-->首页</span></div>
+        <div data-page-node-id="etdH9fozPzJsOdzp97jTKt" class="tab on"><svg data-page-node-id="M2wY6UXANcUUc21GgXnok2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="XCW1BLgiah9jnwXQQUgSzb" cx="11" cy="11" r="6.4"/><path data-page-node-id="t7GO6De49Qgffs9f8rGCm4" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg><span data-page-node-id="8XCQZJlIRUz4FpweISEFqz"><!--pnid:seVf06VXrU7ZyK2ZkKlgEM-->搜索</span></div>
+        <div data-page-node-id="okzvrKaMbScDZ6ZyC0Jlu4" class="tab"><svg data-page-node-id="Bdb7uySNAk5aDxAHHNZqvn" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="ppXDbSSaptIhcD9MKZi8hg" cx="12" cy="8.5" r="3.6"/><path data-page-node-id="2mG4flTfPbvCJbHrkPK1pE" d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6" stroke-linecap="round"/></svg><span data-page-node-id="c88C9J85aF6YZEvT5CI8Bp"><!--pnid:A2qYi086T2wIPjSYxIoizT-->我的</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="fiw7sRU0TiOaUjVvH9jP94" class="caption"><!--pnid:ZuQDx8xNs5vR7UBkhhIdB7-->搜索 · 音源筛选 / 热门 / 历史 / AI</div>
+  </div>
+
+  <!--pnid:nKgdu8UPxRu98oLjYyFShy--><!-- 搜索结果 -->
+  <div data-page-node-id="5W0jDTTWClTtuG8Vlda8lT" class="frame">
+    <div data-page-node-id="jRUhbmBfxEaueB0zERyKN0" class="phone">
+      <div data-page-node-id="JhP01wA0ffPACPykyNB3HE" class="status"><span data-page-node-id="2Vuyydz2deVVCP3kOJqEcj"><!--pnid:CZraxsExeZArChrchIQO1M-->9:41</span><span data-page-node-id="NH7Us20tu3LZzxU3n594E6" class="right"><span data-page-node-id="In9pagnfUyBANFAqrvjjMF"><!--pnid:pKJqO9mFBj8ZbQ1XmBJOQ6-->●●●</span><i data-page-node-id="JXgD3Thma8AJGcS58T9lGP"></i></span></div>
+      <div data-page-node-id="1nDZpdmhPH0lbu4XdfDBnZ" class="topbar">
+        <div data-page-node-id="PBgCQVBzrJUhzmzI47TMte" class="nav">
+          <div data-page-node-id="ybMbmibyll2GtB17ECUk5p" class="icon-btn"><svg data-page-node-id="40AOQP9ryHeTaPR5fIjn0n" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="CKuQM555PoNqdZ5kQ2qJja" d="M4 7h16M4 12h11M4 17h14"/></svg></div>
+          <div data-page-node-id="yH2YBj0Gf6ufsbS5aPTfMm" class="brand"><div data-page-node-id="mC2PbPP398p0zTfeWC6mUw" class="brand-mark"><div data-page-node-id="Dg8y1FfUNcKWEmtRrnhRSE" class="bars"><i data-page-node-id="vh8B5PYAMzj9jGI94GS2aJ"></i><i data-page-node-id="yR3uXAhqMUzP3PooXNXV7C"></i><i data-page-node-id="6THbV4ooIlq7elL7hM4MW0"></i></div></div><div data-page-node-id="AM52HAFsIMtwEApXKvApjn" class="brand-text"><!--pnid:VAxCMqSVIUVYYdDSJauAP7-->Meting<em data-page-node-id="9X9t4IXKzhDGjsNbKYRsef"><!--pnid:3oOjiUEX3FTrENEx9AYype-->Player</em></div></div>
+          <div data-page-node-id="Y30aCDgHuVsQ19zvnOIEOP" class="spacer"></div>
+          <div data-page-node-id="ZU6qZJERvrSCDS9cGD3QhD" class="icon-btn"><svg data-page-node-id="ti9FZWqtLCmBtTtDwESdwi" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="ioeBW6kJtRoLl2OhHAc4Mh" cx="11" cy="11" r="6.4"/><path data-page-node-id="8zLwNclHbba9LBKnU8OuZ7" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+      <div data-page-node-id="SzbSCaSiB59ctLePGLOZui" class="view">
+        <div data-page-node-id="TtfxJWl7djUIyix0MaaWLd" class="searchbar">
+          <svg data-page-node-id="iBW5zvgEtV26mF4FR5xn56" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle data-page-node-id="n8BR0LhtKjXMXbUU1cCPWa" cx="11" cy="11" r="6.4"/><path data-page-node-id="1z38ySt9ok6uSSoKN2k9Pl" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg>
+          <span data-page-node-id="ntcCegsrVVjZqyMq3P1N51" class="ph" style="color:#12191e"><!--pnid:j6kzgazaIcInHwy03CasCV-->晴天</span>
+          <span data-page-node-id="Bs9hK0mKtPl16JXIrgbH7t" style="width:14px; height:14px; border-radius:50%; background:var(--chip); color:var(--text-2); font-size:11px; display:grid; place-items:center"><!--pnid:9EQBDbHQyHPpydmyhpJw01-->×</span>
+          <span data-page-node-id="ttLUo7Rdr12j8QCCJjejiN" class="go" style="margin-left:5px"><!--pnid:qIx3Cc6X3P4eBqCVVWRyJC-->搜索</span>
+        </div>
+
+        <div data-page-node-id="3nBQj3LVvXimrCFz9g463o" class="chips">
+          <span data-page-node-id="BGTMbzdQfU1pEPGqoM2ZeS" class="chip on"><!--pnid:0O5uJ2LqFuRxdmro3VksjD-->全部音源</span>
+          <span data-page-node-id="FF8q0gGU1DSmTXHrbOLzqb" class="chip"><!--pnid:AmohOuwuVAQFdtdXXDxGXh-->网易云</span>
+          <span data-page-node-id="wl7XEU1RVaMhVtDSZz7RFu" class="chip"><!--pnid:viom57NmfSX0arEVhoRj1P-->QQ 音乐</span>
+          <span data-page-node-id="duVV3EiK7Fvhn2cG194cG3" class="chip"><!--pnid:OfcmkeTNvXz3Fl84gUG275-->酷狗</span>
+          <span data-page-node-id="LMj7AlUNWvu8nCII17Vbx6" class="chip"><!--pnid:nKlAjDf7mxtRpxiPepRxWK-->酷我</span>
+        </div>
+
+        <div data-page-node-id="FxDKlftYPNZkCyTdeYW7Pb" class="tabs"><span data-page-node-id="FJCglXEuzqaOiFE2NkfdPq" class="on"><!--pnid:NOhFzUHth91fQqJXsmPOiK-->综合</span><span data-page-node-id="lwNllYiv5NU252Vn49FDKB"><!--pnid:Yy8rt9544uotss9tMDTLDw-->单曲</span><span data-page-node-id="9y2hAnLmXPoeWtyybLwThG"><!--pnid:5M6qMoGjEZod5Vww4fv4ZX-->艺人</span></div>
+
+        <div data-page-node-id="T1H87iahlvGyhokSwO6Gdl" class="result-meta"><span data-page-node-id="cNzzHYTYbcqWkWsGL0SQte"><!--pnid:dGLtUvT8HdTXdRQuwWcE1W-->找到 20 首</span><em data-page-node-id="TcsLY1qXuNWwAcnJEhizN0"><!--pnid:4UBr8obbWED2foc7fq5aeu-->点击任意一行开始播放</em></div>
+
+        <div data-page-node-id="jbILPWesQVwmvDnctoSfvw" class="track on">
+          <span data-page-node-id="V0pg8BiMaGieFDCm0wrTyk" class="idx"><span data-page-node-id="h839ZVciyVLe65YO7iv34R" class="eq"><i data-page-node-id="n0BNeS3oDpNo1ozUlJPQPk"></i><i data-page-node-id="5DSNRVEVzscbgrjI5MUIYs"></i><i data-page-node-id="rvChutiviDx2fn0IkSIgre"></i></span></span>
+          <div data-page-node-id="QoNRKEiD2tknZDhNgOv9fd" class="art" style="background:linear-gradient(150deg,#3f7d96,#1d4050)"><!--pnid:OvmjxK4zw7d2X2VY9EJ3mQ-->晴</div>
+          <div data-page-node-id="1tiPOqGlKV7fkGkeuogudJ" class="main"><b data-page-node-id="C8VCgs7kkEUO5xbxWyRi7Y" class="tname"><!--pnid:IPL91jUM9Nhl80wSul6QFG-->晴天</b><span data-page-node-id="cfHQya2EMAuuWKiH9rGHml" class="tmeta"><!--pnid:eqBcquEblXa2O9Ad17mafm-->周杰伦 · 叶惠美</span></div>
+          <span data-page-node-id="h8XyXBKs0dL9NCoPrfAalc" class="time"><!--pnid:ZzHRP6Qo3rYohvFedOBRDw-->04:29</span>
+        </div>
+        <div data-page-node-id="h2EXxMANnhXuYRhAEAINxD" class="track">
+          <span data-page-node-id="eHEFFnJ5JPRZv8XilsBBq4" class="idx"><!--pnid:XU3xlSnQyS4Vr4nX4ZdzeG-->02</span>
+          <div data-page-node-id="rdshvQhsy6kVJs4zfYIMC2" class="art" style="background:linear-gradient(150deg,#4a9075,#245a48)"><!--pnid:MuO4DzV8PQGOfZZ5V3zesn-->晴</div>
+          <div data-page-node-id="ULTjhgwWB4DoRvnbGSmzPd" class="main"><b data-page-node-id="iP2cIe2D26vsFjdqQOwJnu" class="tname"><!--pnid:nWzGJ0gIRdtULH01eo7goa-->晴天 (Live)</b><span data-page-node-id="ggpJFHvFPp4PXyW8ucx7J8" class="tmeta"><!--pnid:CMZUJJfAJzpoa9vz5dZXEX-->周杰伦 · 世界巡回演唱会</span></div>
+          <span data-page-node-id="YUejVNx7X4TnhqiSjqNqfj" class="time"><!--pnid:hwbI4sAMuDMEgFONftRXei-->05:12</span>
+        </div>
+        <div data-page-node-id="Xj037Xjj27tky92lPNtCiT" class="track">
+          <span data-page-node-id="xuf0zP7PXPDcO1cJmwTPHt" class="idx"><!--pnid:0XNgtoaG5HQIQut83boSaV-->03</span>
+          <div data-page-node-id="v9DX3tKfky8UO45UE6JesN" class="art" style="background:linear-gradient(150deg,#9a6b4a,#5a3a24)"><!--pnid:05ynBxBEUX9nQKxz7P2GgL-->晴</div>
+          <div data-page-node-id="hCjftlC1UlDSPexXgoxUI3" class="main"><b data-page-node-id="M6rvLgxmYFjqgqGgk0io4e" class="tname"><!--pnid:ppr9aodn2ueHK87eXFRPd4-->晴天</b><span data-page-node-id="h18VhLABtjKx9EWBYj7Tfs" class="tmeta"><!--pnid:Fc4lTNGxlWJeg8dOiaG65l-->云汐 · 翻唱合集</span></div>
+          <span data-page-node-id="xGIRAen8xjRp7FZxVKMiCI" class="time"><!--pnid:XeGuzivKtqNEbmpXtwrTXd-->04:21</span>
+        </div>
+        <div data-page-node-id="1HUA5kbwYrNaSKfz977hqF" class="track">
+          <span data-page-node-id="ig4qAk6AsPrYM9rKztmwX0" class="idx"><!--pnid:j2lskAuMQ8XWo4FwfPktuk-->04</span>
+          <div data-page-node-id="ScDsHymESXnUocelX7Amuh" class="art" style="background:linear-gradient(150deg,#7d5f93,#463257)"><!--pnid:epndQsI8IN2RYUCDp72Nzq-->晴</div>
+          <div data-page-node-id="z8McOQJmlhjsgm8i0tIr0O" class="main"><b data-page-node-id="zTM26bhuqwxd4l6792jxlE" class="tname"><!--pnid:fQQdbwoqKNj4YWaPcbsyLf-->晴天雨</b><span data-page-node-id="gpPr5T0G1wQlRdPEjo8qsl" class="tmeta"><!--pnid:TS1mx21DxiWB4r2eJ1sGQl-->林小满 · 晴天雨</span></div>
+          <span data-page-node-id="HQuDiLQRcrMq6Xokykodv8" class="time"><!--pnid:zud4tHHlVRL7YeZxYmGsDK-->03:58</span>
+        </div>
+        <div data-page-node-id="fTsYyDphXxYIOkgaJObH7A" class="track">
+          <span data-page-node-id="ZTlcJjTxjxeWVvNYttTK1f" class="idx"><!--pnid:qRp4yUtWGDBNIXtht6bvMU-->05</span>
+          <div data-page-node-id="uTRYZYyMuRgVdcmOItxZiZ" class="art" style="background:linear-gradient(150deg,#4f6f9c,#263a58)"><!--pnid:Bc1TeMTT6ymc6dZTUlj9B3-->晴</div>
+          <div data-page-node-id="ndqc43EIBCFemZY8SNQMTu" class="main"><b data-page-node-id="gdrJ3K5UdFcXyUB8XLWq0J" class="tname"><!--pnid:6EoHjOrm6jLoTLBR8fu0DL-->晴空航线</b><span data-page-node-id="wTkTv36nwWS6g3AuNRSK5x" class="tmeta"><!--pnid:xzzB1fGLtPTOoeZtO3lECr-->Meting Demo · 离线演示音轨</span></div>
+          <span data-page-node-id="0Spgv9ZEy0WgXmC5owtwQl" class="time"><!--pnid:n3TasHRnvkBnvMMVrdm12K-->04:36</span>
+        </div>
+        <div data-page-node-id="55zLULqAxJenppL3VeUBD8" class="track">
+          <span data-page-node-id="Bm5CZo4dqRnJKES85nZgDv" class="idx"><!--pnid:XDVN3MSF7oZQIs9GGGjLDz-->06</span>
+          <div data-page-node-id="DKJKuSYA4tLE7JVAq1D1b3" class="art" style="background:linear-gradient(150deg,#9c5a5a,#5a2c2c)"><!--pnid:pSDRMNlu2KpSSfDtFvOewk-->雨</div>
+          <div data-page-node-id="noecSxnwpEEjwQBONFb567" class="main"><b data-page-node-id="MuvXtQx4ReVAf3do4YYeuw" class="tname"><!--pnid:KUeBwsS9cByJOJrt0mcepj-->雨下一整晚</b><span data-page-node-id="3BgHbubAAF9Vohu2zCnPK9" class="tmeta"><!--pnid:ScyN1fdSGoQ02sYvWmoLyo-->周杰伦 · 跨时代</span></div>
+          <span data-page-node-id="rwvCEUu4ujj6JXNpIoJMuY" class="time"><!--pnid:uaYttGTFCseJw4Z6JGDbKk-->04:16</span>
+        </div>
+      </div>
+
+      <div data-page-node-id="BIXvhJHYYwoa6N2JdtkV1d" class="mini">
+        <div data-page-node-id="W1aoXfCsd3ncHFM4QmRAgj" class="prog"><i data-page-node-id="8l1RX39cpVok13ExHlQrcB" style="width:34%"></i></div>
+        <div data-page-node-id="kjmd9UGV00I9SrAeRoDj0r" class="art" style="background:linear-gradient(150deg,#3f7d96,#1d4050)"><!--pnid:MK82W8V6gT7LrZE9IzperL-->晴</div>
+        <div data-page-node-id="sQCK4x9vnvm9QN8Q6TrAdL" class="mt"><b data-page-node-id="IisVPY1vKd5hYt65DnASYD"><!--pnid:DWQWPuTKiiA7RIjuacyTsG-->晴天</b><span data-page-node-id="mlFms3sccHnpT0KqqohxGz"><!--pnid:Zco80zNR7xqv1DkpXvWvYY-->周杰伦</span></div>
+        <div data-page-node-id="ayh4aniQZCSfbMyf2ctK8r" class="play"><svg data-page-node-id="RbZMWd4a9UUy2TBXpb8GGM" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="A0uPVORFJlOg9hzNukOWnP" height="14" rx="1" width="3.4" x="7" y="5"/><rect data-page-node-id="yAL8LWitzmJeSRFOMMOrOr" height="14" rx="1" width="3.4" x="13.6" y="5"/></svg></div>
+        <div data-page-node-id="G1CQRTgCQftjspqkne99kf" class="q"><svg data-page-node-id="9rdhixoLkhavcVVyaJuhEB" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="ThEAfXNLPmTwQxWMFkxxZv" d="M4 7h16M4 12h11M4 17h13"/></svg></div>
+      </div>
+
+      <div data-page-node-id="Wwgm1mgmHf2r1sNscpSTY9" class="tabbar">
+        <div data-page-node-id="hdZNsqlUQEvMj3x2tljAT4" class="tab"><svg data-page-node-id="Se6q3WZknyIRP4DaJNUdts" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="lGCC5254PL2U213Z9w6bV2" d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-page-node-id="9Bxn3KUsz0MMK6SsXRff22"><!--pnid:6ohEsokDgcDUihtLd09hHc-->首页</span></div>
+        <div data-page-node-id="A3z6fxBU0pP6WVjzWVEGlY" class="tab on"><svg data-page-node-id="gbNTenSRJK33yUnUDHsqqC" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="tLQl61TOyiY1PIi9LFqZ3p" cx="11" cy="11" r="6.4"/><path data-page-node-id="emdGgtkhrahUrs3wuED3Dz" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg><span data-page-node-id="QSPdBCOrD37yIPFzcKPyAy"><!--pnid:YlNrcMSqRhJAgwOp2PNNYu-->搜索</span></div>
+        <div data-page-node-id="f4ZBMCb2vnXIVPSAYloQY3" class="tab"><svg data-page-node-id="NOrdF6F0HkGXv8ntEKMPZI" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="Kyq9oDOVd3pxfecALDaC6U" cx="12" cy="8.5" r="3.6"/><path data-page-node-id="EqsptdyVdoyeraUVgSlN8y" d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6" stroke-linecap="round"/></svg><span data-page-node-id="JgyitntsAW5BW5C2UUpESh"><!--pnid:cV38UhHbOcQlnj1aFpK27G-->我的</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="tbbBBMqMschbL8hN4VNJT0" class="caption"><!--pnid:XqpZ0sNe0UqPR3MleCfYdx-->搜索结果 · 综合 / 单曲 / 艺人</div>
+  </div>
+
+  <!--pnid:Bzjg5UdrFRHniL7w2xESP5--><!-- 我的 -->
+  <div data-page-node-id="Xbhu1lJWeHcZeOe0JSdvxW" class="frame">
+    <div data-page-node-id="NQCSLIMlUv7KmM4DTOfOJ8" class="phone">
+      <div data-page-node-id="mfdue1vXaifCb6HNvi2U0j" class="status"><span data-page-node-id="zZWcIsahbusINqopkfXUYw"><!--pnid:Kpfn4XxtIO4Dm4rZhUukUv-->9:41</span><span data-page-node-id="LbzP9TdPTGAW9ctMMhBOKP" class="right"><span data-page-node-id="N6W6T3x5HrOPwS8lJ1KcNo"><!--pnid:Mi3OnNPBK9ywMKonYsg0tb-->●●●</span><i data-page-node-id="IRlcdO4nAlliKjzb1gHMSr"></i></span></div>
+      <div data-page-node-id="Zkp9aGXJW2lMWeZGElweg7" class="topbar">
+        <div data-page-node-id="8D5FSupKsxVGHHC4VKPweO" class="nav">
+          <div data-page-node-id="BSnR7mB8g0I1nqLfIC8lJH" class="icon-btn"><svg data-page-node-id="eVZSkruJwBnNYsIsXi6QN0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="uFeYjTF5PwBTKYzkDxIJhb" d="M4 7h16M4 12h11M4 17h14"/></svg></div>
+          <div data-page-node-id="WUbRVniJBDleCUjZQwAzp2" class="brand"><div data-page-node-id="lNxkFFyMVYMBpoz1GmENKs" class="brand-mark"><div data-page-node-id="UwnxXCmsYMgg9MUwauHuiR" class="bars"><i data-page-node-id="JMLs9ghJeG7n9ViKRGMDCw"></i><i data-page-node-id="9b6QFbALhHl2AQQIzEOgym"></i><i data-page-node-id="yGlHdY7DxHvKGP2z54XOqH"></i></div></div><div data-page-node-id="EuADsDHp0brfvMQ38VVymj" class="brand-text"><!--pnid:sUdHnA7rFLIiHDyOnpOvaQ-->Meting<em data-page-node-id="GDGECs9nYQ467PCnaGOd5T"><!--pnid:kU3lbSaVkyJri5OagYEJfo-->Player</em></div></div>
+          <div data-page-node-id="ES3vHVGqFep9xgnAMvlC2Z" class="spacer"></div>
+          <div data-page-node-id="UhSbX5srdPrCvt3KvWwIrm" class="icon-btn"><svg data-page-node-id="yA4LIKCRHVQrMdTNRn7vSA" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="UC7TnKlOemZEQATAunS1TD" cx="11" cy="11" r="6.4"/><path data-page-node-id="LFAxMZsudsy92mg5IgK5VQ" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+      <div data-page-node-id="q9PYp5F15NxZoXzg8sUy9T" class="view">
+        <div data-page-node-id="mTejKMS4DAfdZ5cyPPiB0K" class="me-hero">
+          <div data-page-node-id="YPmRo1AQkxkOMSD0KNtNs9" class="me-top">
+            <div data-page-node-id="lMaZ5UuYsG8X5WMIpCBUQQ" class="me-mark"><div data-page-node-id="a3Tb3erHTYfcOPQSL47kBB" class="bars"><i data-page-node-id="eVqGn3tDFgDfKOzr3C1dZP"></i><i data-page-node-id="G9yNXjlFljRPOKsyjLOnZZ"></i><i data-page-node-id="FPLiqct8CTJFOzeX8QMden"></i></div></div>
+            <div data-page-node-id="OGlrAQwpUUPRU4ScHLsLow"><div data-page-node-id="XoVMD2ANOpHDYZ5CFkobdN" class="me-name"><!--pnid:ZWRh7pxxiYnF8rpS9ltyF9-->Meting Player</div><div data-page-node-id="yXebtFQ6K7QeKD1A3dcTd4" class="me-sub"><!--pnid:aL1oENupwrRRS04Cx93nJS-->本地播放器 · 数据只存在这台设备</div></div>
+          </div>
+          <div data-page-node-id="x6Z9t1CcbtutfmG8frmUvh" class="me-stats">
+            <div data-page-node-id="gS0fuET05sHL3HQkE75ULd" class="me-stat"><b data-page-node-id="39xL9GkULmpmPEkwJTFNOI"><!--pnid:AiMpXVORExUJeazTVMwapC-->24</b><span data-page-node-id="thRWvrftL6x5GUBCuSXTwH"><!--pnid:MJTDYUDH1wEJV1Q8odQnqG-->队列</span></div>
+            <div data-page-node-id="rFHMI204V3xgwpiowr8qko" class="me-stat"><b data-page-node-id="9O9DMAU3wbu4IyUYhRV6Fz"><!--pnid:VEsWSyXo5FH2VSODgigom5-->36</b><span data-page-node-id="XjnrlSo6n2DkIQcUlfe6wN"><!--pnid:mWUlGNV7t4oIMFMoimP6Re-->最近播放</span></div>
+            <div data-page-node-id="KnDFt8HP7bfuQNWO61lmEW" class="me-stat"><b data-page-node-id="3zViJ30TOneSJeayvOGLje"><!--pnid:ulkyPjIXTqUTnI3MsmnW31-->12</b><span data-page-node-id="CFYwgYCLYDapdMNBVDbERa"><!--pnid:4oDI6kHXFECC3xZpuCIkr4-->收藏</span></div>
+          </div>
+        </div>
+
+        <div data-page-node-id="Bjk26kpvpZjoEc69oLHiD9" class="me-notice"><span data-page-node-id="GLspVthN5RusFoBMxghbwB" class="chip-w"><!--pnid:3vIeMXupQ9WhehODWbz6rh-->本地</span><p data-page-node-id="ncJn1ncFfvJm3qmBCiGA3u"><!--pnid:BklWVtiBaFhtrnB6yugRRD-->队列、最近播放、收藏和搜索历史都存在本机，不上传任何数据。</p></div>
+
+        <div data-page-node-id="6EXIVpjGsyYeX1cRlWo6Gl" class="card">
+          <div data-page-node-id="pvbaIv7R3MkccXafWaISDK" style="display:flex; justify-content:space-between; align-items:center"><div data-page-node-id="9IENPdZkHxQ1FwuwO0OMsO" class="card-title"><!--pnid:7UK0ikF2kibK6ExBOYbLWA-->最近播放</div><span data-page-node-id="sF0MX28gFiVJ34A4WGJxDr" style="font-size:9.5px; color:var(--text-3)"><!--pnid:3nzwwUpzZ7Xv3yPKXOzH3G-->清空</span></div>
+          <div data-page-node-id="KFbn7Atk4EEGMNxMwfYCLq" class="track" style="padding-left:2px; padding-right:2px">
+            <span data-page-node-id="PliXnmKLHNkoeLjJzjCEDa" class="idx"><!--pnid:IbSsQob0H6s3aRYswEn8HS-->01</span>
+            <div data-page-node-id="m0wvs7GYJ4a4d0kzWjCkQn" class="art" style="background:linear-gradient(150deg,#3f7d96,#1d4050)"><!--pnid:NHr6DCcLa5WkcaamW8fHxp-->晴</div>
+            <div data-page-node-id="PaRaQq4wPZP871xyITfKrt" class="main"><b data-page-node-id="N2rP8bWXT4OZDJyJx9C4BR" class="tname"><!--pnid:WWEbNS2PugV9N3Pc94QasO-->晴天</b><span data-page-node-id="PU1ZjN1YAYZrIYgXMHrEfR" class="tmeta"><!--pnid:QXDLhgiDsOgo543stlHMw5-->周杰伦 · 叶惠美</span></div>
+            <span data-page-node-id="lA6PRBMe68WDsMb8yVzGKu" class="time"><!--pnid:tAkYeXkIGKCzCWXCAV7Kdu-->04:29</span>
+          </div>
+          <div data-page-node-id="VMWvquaLalRKzjsfaFSNXy" class="track" style="padding-left:2px; padding-right:2px">
+            <span data-page-node-id="6lC5nxuT9F5uGK5Wo2ES0P" class="idx"><!--pnid:epJsNKvIz7mhb8KRQcZ5pv-->02</span>
+            <div data-page-node-id="Ijuk6tXVAASohDRXTT7NRY" class="art" style="background:linear-gradient(150deg,#4a9075,#245a48)"><!--pnid:P3Qovn11aMRPAZ31ZYFeiM-->折</div>
+            <div data-page-node-id="LsYOiofa5WM3SKUACbZlLN" class="main"><b data-page-node-id="yQFauy2OghG88UuFGZk8LD" class="tname"><!--pnid:hNkP3rAlKDj5niE2hRuQzt-->折返</b><span data-page-node-id="eAiLpyi0VhNxbkXjRRlLwz" class="tmeta"><!--pnid:PHw4LOz6Sbfar0VMyguhx8-->雾岛 · 折返</span></div>
+            <span data-page-node-id="Vm8dGZPUFmuWG3Mi3KQUQA" class="time"><!--pnid:cVwZ681iYin2u7m9UEclRG-->03:06</span>
+          </div>
+          <div data-page-node-id="0BZEWYcK3R6BnQbpduenOs" class="track" style="padding-left:2px; padding-right:2px">
+            <span data-page-node-id="FvNbR2DL78Xk6XKZhu4hhS" class="idx"><!--pnid:fk9hQo4yNHzXMn4HxhlmLB-->03</span>
+            <div data-page-node-id="nPbDvUabita9MCYOkDnUgL" class="art" style="background:linear-gradient(150deg,#9a6b4a,#5a3a24)"><!--pnid:O08PjVdoU6fEDAdHix0d2o-->L</div>
+            <div data-page-node-id="44VJxrOafLuWe2x4sukK8m" class="main"><b data-page-node-id="Zhr70fCFV034Vrn1dOHDGN" class="tname"><!--pnid:LD8zAs32KMY9iaSNCErwbN-->Lighthouse</b><span data-page-node-id="RhPME9V3Pi7g0Vetw1nCN6" class="tmeta"><!--pnid:m9MwiAdOzbJm8fQKhC9QnP-->Mono Lake · Harbor Lights</span></div>
+            <span data-page-node-id="yyjfviN3p83VWL45nnkzhX" class="time"><!--pnid:SdjxJi0cDNal3VvEYBZKyW-->05:42</span>
+          </div>
+        </div>
+
+        <div data-page-node-id="8RculmdoiuJi4PwvxXlf97" class="card">
+          <div data-page-node-id="uvIuS3AoYi2sUZwJMtywZq" class="card-title"><!--pnid:1kAe5y323WlBZzzo7RngiJ-->我的</div>
+          <div data-page-node-id="ditdZwdcui5YU5W0zQOkjB" class="me-row"><span data-page-node-id="8og2H99QiMBjpIquX87Eff"><!--pnid:ibDZ8jr2kxm7YfJuboyoNS-->我的收藏</span><span data-page-node-id="aD8UAZUpDi1ppqjIXm5jKK" class="hint"><!--pnid:Ovb1I1Oa3RYllaCQIM8aMS-->12 首 <i data-page-node-id="troMGbTz3WtMk0iBRXaUth" class="arw-s"></i></span></div>
+        </div>
+
+        <div data-page-node-id="3FO5MXtwPeZq6JOaf5kLTo" class="card">
+          <div data-page-node-id="XmlB0InKHq5SxDpB9GMYNq" class="card-title"><!--pnid:8sj5Ju2J56FaxLgmQBr0M5-->现在可用</div>
+          <div data-page-node-id="uumFY1hoGWvGeQnviYVKev" class="me-row"><span data-page-node-id="xmwyYLEeKab5Kkw66ujdon"><!--pnid:2iJt0IpHWfZpw5L3qj62M8-->播放队列</span><span data-page-node-id="j2tLPoymfC6jM69rbkE7nO" class="hint"><!--pnid:GvILNn2pk074WiUOT7kAA5-->24 首 <i data-page-node-id="CuY2Hpy5N3mV5Z908DHSgU" class="arw-s"></i></span></div>
+          <div data-page-node-id="q6n7eYEYkFWxZ4wdhLUmnD" class="me-row"><span data-page-node-id="TNaWVe0TvE5J1ggVCdX9pz"><!--pnid:fGOSsnbCNfL2FhTzJmQm8E-->设置</span><span data-page-node-id="dn1PQZXiR2cOfH81hMBtHf" class="hint"><!--pnid:8d32NQ6i9bmPrXsSC1HSSJ-->网易云音乐 · 高品质 320K <i data-page-node-id="0TgYEINDQ4PKZwjxEnLsbE" class="arw-s"></i></span></div>
+          <div data-page-node-id="oswdXDN0rN58ARPXNl04BP" class="me-row"><span data-page-node-id="TPbkMnK3m0SfeJWr4Gik3c"><!--pnid:5KUqyDM5zgDu0C3JCWvhI5-->关于</span><span data-page-node-id="REcpqA4xhaWVCV2NbwPuPU" class="hint"><!--pnid:VqhRIKVN1WQ4yWtcXz0Jfv-->Meting 协议 · v0.2.0 <i data-page-node-id="QCvyXLzJCFh2EAS4xNEMwv" class="arw-s"></i></span></div>
+        </div>
+      </div>
+
+      <div data-page-node-id="nkvDG8PyceIlvxknQOGS1Q" class="mini">
+        <div data-page-node-id="pgBLUS1lOKR8T0mIEV6FF5" class="prog"><i data-page-node-id="aHfT3zMl3hSzWzNFkfHyL9" style="width:12%"></i></div>
+        <div data-page-node-id="bbJC8Clobvsr2K6fL5VQpg" class="art" style="background:linear-gradient(150deg,#3f7d96,#1d4050)"><!--pnid:mOSqdVjEUS151vYNbg6Iin-->晴</div>
+        <div data-page-node-id="kgn3cq0cVSgLX76eSSZqs0" class="mt"><b data-page-node-id="b9utLeVCCdOY8EivEJbv6v"><!--pnid:spf3uS1vurXsTsWIRLmBcj-->晴天</b><span data-page-node-id="MPehSuI3uOew13dzKTUrBf"><!--pnid:tPpMcmlVTiDFt7mtYSloLe-->周杰伦</span></div>
+        <div data-page-node-id="zGN3DK0VB65dGRuVmSulkG" class="play"><svg data-page-node-id="HbSanlUt9TVdHHxJr5ahjh" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="27KRe99HiYxziU6lk3feUF" height="14" rx="1" width="3.4" x="7" y="5"/><rect data-page-node-id="83tWe7CH08SZqnkPlQL3ce" height="14" rx="1" width="3.4" x="13.6" y="5"/></svg></div>
+        <div data-page-node-id="LaxaBA4bkkanU9EPnGn3YN" class="q"><svg data-page-node-id="ujxFs9KmIbymSrcoMz5s3J" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="hfIqjPMAJ7Hgv653PzgQ1K" d="M4 7h16M4 12h11M4 17h13"/></svg></div>
+      </div>
+
+      <div data-page-node-id="HZko7UEtBLmsxqoOmNrimN" class="tabbar">
+        <div data-page-node-id="AHwB1SjLcuRmJC6hbBHH45" class="tab"><svg data-page-node-id="qpI5VTPjOPPCY3ZXtIpnW7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="wbkCKoXMb2AMw7e7EneamI" d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-page-node-id="iOb9iFxvCb6T9wWYA5VP5c"><!--pnid:l2vAcHNFyjif1BLXUV43Ia-->首页</span></div>
+        <div data-page-node-id="MfYjZyFYLhxt0vWS8bmDv0" class="tab"><svg data-page-node-id="B601nrk78eIuGwUjsbeTyM" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="ZGHFZQNuMZd6b3uIJSoeW1" cx="11" cy="11" r="6.4"/><path data-page-node-id="YutzbwfxqjrtzPXBSybHpK" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg><span data-page-node-id="VSMxYJxlcxUIk3rFzR9rwV"><!--pnid:1c1L0UhBIzkywQuzgWmo5I-->搜索</span></div>
+        <div data-page-node-id="pBCogzPP8ycqngpxGM3mG1" class="tab on"><svg data-page-node-id="DlbrByStz21RVvSel29J7W" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="qaj5PBUAAqnil9LQywo9mC" cx="12" cy="8.5" r="3.6"/><path data-page-node-id="kOf32p5LKKq7fQYYf6dCYY" d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6" stroke-linecap="round"/></svg><span data-page-node-id="TCCT0VzqJENZBwDfW7C9pe"><!--pnid:L07Sz84kh0SkL4hPFLuw3P-->我的</span></div>
+      </div>
+    </div>
+    <div data-page-node-id="pSNtbbSA94xAxq3WMHmncO" class="caption"><!--pnid:NVnthEh0xZwNjGv7pUplFl-->我的 · 队列 / 最近播放 / 收藏</div>
+  </div>
+
+  <!--pnid:7a43hfKx0hFTPE1XoU7Eh1--><!-- 设置 -->
+  <div data-page-node-id="QqJhyhFQWe3O3mNGpjJ7go" class="frame">
+    <div data-page-node-id="FqbNEUpQPHulwdHMkh57sg" class="phone">
+      <div data-page-node-id="oGj27kH90z4vl5QTXhd3wv" class="status"><span data-page-node-id="8p54XNkFxGoWRqk2xl4h32"><!--pnid:tQ24h5x2oD65aLYs2Thrac-->9:41</span><span data-page-node-id="He96EkZDoU2Zm1ivO5DfVh" class="right"><span data-page-node-id="KnXQbxeMbgqu9uCm9o9vpD"><!--pnid:nBmUe5PYDIOYlPNHyRUAr5-->●●●</span><i data-page-node-id="f02JeC8Z7cmFXC7Bc0oGPC"></i></span></div>
+      <div data-page-node-id="rEd0qN9sB4Uoc57X0d2Ze2" class="topbar">
+        <div data-page-node-id="hqr3a1GpYtCaNbC9alrQ9A" class="nav">
+          <div data-page-node-id="Q9GOKWc2metXp5d8UyR3vW" class="icon-btn"><svg data-page-node-id="I34TBdNYUoabAH22TZdtsn" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="8Z2lWMwlFsrD9Cfie5NiqS" d="M15 5l-7 7 7 7"/></svg></div>
+          <div data-page-node-id="xODz94r3vMfzxs5xFIjutg" class="brand"><div data-page-node-id="GQy2PmrOqtpNt0fdjUhaLX" class="brand-mark"><div data-page-node-id="B9WG7ux7dWpkRi8xm2MCh1" class="bars"><i data-page-node-id="yz0L5niBYVXCxMbCfUvvbL"></i><i data-page-node-id="yXNOq9jmHDMJGyYVrkHFzZ"></i><i data-page-node-id="erKcfDpCONUCpp08qTwUvB"></i></div></div><div data-page-node-id="7StFKD6t5zwIb9PS4OCWeB" class="brand-text"><!--pnid:67Ua7rglUn8FszfvlMhYxT-->Meting<em data-page-node-id="5YB7qF9lgPjQu00Npuvnwo"><!--pnid:SwoE7e4M8zqe6syT2TT3Jz-->Player</em></div></div>
+          <div data-page-node-id="tfXbK4EwfoC4PyluITxoTS" class="spacer"></div>
+          <div data-page-node-id="LoRCWHzCMsotfFrJL3PunV" class="icon-btn"><svg data-page-node-id="qSecvNsEMirojiTV4V4pyT" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle data-page-node-id="JuIcKF3frpzX5BjT1dPfZa" cx="11" cy="11" r="6.4"/><path data-page-node-id="VfzQzvrL7s2RG3cGgxLLut" d="M16 16l4.2 4.2" stroke-linecap="round"/></svg></div>
+        </div>
+      </div>
+      <div data-page-node-id="xxvrZqI2WTpmli6EutwQ6r" class="view">
+        <div data-page-node-id="n1QWkeXiA58hkkI2qr3dyd" class="seg">
+          <span data-page-node-id="KCZi7E1yZ1COuJNSpZKvWi" class="on"><!--pnid:mpRllsZSUXf2QYF7cgHJg2-->播放</span><span data-page-node-id="VLOTEmYMrd9SJuA22cZN2x"><!--pnid:CC6BUOgRtZqNhNgRLQauL3-->音源</span><span data-page-node-id="fvxOLHjzUmOhFNRSjT8XSN"><!--pnid:V2bbX5ko3OiXhJY81mfLsc-->外观</span><span data-page-node-id="Dr4J3Vj3kj81sZyZGiGMq2"><!--pnid:kAuwQGIvcz2gxH5itfPV24-->数据</span><span data-page-node-id="f2YQL0aSuWzN3yCzwuc6Vl"><!--pnid:zaE6PZmMGFEgR4bEn81MO4-->关于</span>
+        </div>
+
+        <div data-page-node-id="dGUehcMKD9GmZ82uZentsn" class="set-card">
+          <h3 data-page-node-id="fJelK8p6FwpBwyY1zjowiW"><!--pnid:7WL5nCMyJVLfdL7oaqPO3l-->播放</h3>
+          <div data-page-node-id="ZGR2eE0x96WlzKhoDCvciq" class="desc"><!--pnid:FpmzMzqY8y2cbB3jzfmvQg-->音质与连播偏好会保存在本机</div>
+          <div data-page-node-id="a2FgzoGD8wfcyievfzUHF3" class="set-block">
+            <span data-page-node-id="ZN4xSgw67X8tHsLAHwC909" class="label"><!--pnid:cgT3ZZFkIKLexFl5C9l4tB-->音质</span>
+            <span data-page-node-id="ekdOQjEeQBN3SUqjG7v5Z8" class="sub"><!--pnid:gnruUYNcwnKAt4RNSlawPG-->请求 320K 时若音源仅提供 128K 会自动降级</span>
+            <div data-page-node-id="dPIDDN4QUNzQukbw0MY2VZ" class="segs"><span data-page-node-id="ixhTBdTcVtuCWdtihhSgIM"><!--pnid:071X1aORpLf4ckUuY3E7OI-->标准</span><span data-page-node-id="8CbwRDFPidadz9BRfpuNut" class="on"><!--pnid:FWHa3IRXjOADc1srWO9XNF-->高品质</span><span data-page-node-id="xY8DXpOsRxk0wwsrbSxuIt"><!--pnid:rO1RcbiDQPITX2jyhaYUGV-->超高</span></div>
+          </div>
+          <div data-page-node-id="ZBPxsO46nmwDtbkH5gH2AE" class="set-block" style="display:flex; align-items:center; justify-content:space-between">
+            <div data-page-node-id="OapYsfOt42l6OLI2kYHZnt"><span data-page-node-id="sSa63zGGw2ZWm2A0B0cZLb" class="label"><!--pnid:gVgRKIyg4dSd8aA4R6rk28-->自动播放下一首</span><span data-page-node-id="oH0SFiOG4LJ1wp3ti7o7qP" class="sub"><!--pnid:wuLRR54sK8NzIJDcYAzhRA-->一曲结束后继续播放队列</span></div>
+            <div data-page-node-id="lV2JjMBCuSb5FSspUBJP1O" class="switch"></div>
+          </div>
+          <div data-page-node-id="WyGP2qvcqON8wIFLhZrPVh" class="set-block">
+            <span data-page-node-id="JxN7XysZAIucQShcA6lBB5" class="label"><!--pnid:voIMZWkYvxhmlvFquOya69-->默认播放模式</span>
+            <div data-page-node-id="MZ7mEgg8Kzupq8geHa5mwd" class="segs"><span data-page-node-id="ZXOZLhbu7pIvwiXUbEkNko"><!--pnid:dcg7VLiRdfjyeUQmEwsMxJ-->顺序播放</span><span data-page-node-id="p1EhhIcG2sFBINyAiNYO8Z" class="on"><!--pnid:Gq3xYkFDCYAZv1I1FfrYsn-->列表循环</span><span data-page-node-id="ZCwe4QjJPhXyCpDwMCnWIZ"><!--pnid:uAhpDFdxNMhStUSkkTnOOJ-->单曲循环</span></div>
+          </div>
+        </div>
+
+        <div data-page-node-id="tAoyqA68beeK2vzJ34kRT1" class="set-card">
+          <h3 data-page-node-id="oOu8q3HzSFV5OJMGgwtHOC"><!--pnid:NsfGMqfyeYbC9X2pLqpGgM-->默认音源</h3>
+          <div data-page-node-id="qr2ujApuBKLMIDNgqqcPD2" class="desc"><!--pnid:iWLtUJAJlOGJxN1TklVVIT-->决定首页榜单、搜索默认项与播放解析</div>
+          <div data-page-node-id="Yl5d3efpwbNEdVfEmXcijP" style="margin-top:8px">
+            <div data-page-node-id="cxKippYqgQgLf6y6y06jgc" class="me-row" style="min-height:38px"><span data-page-node-id="IVP0NaQJiyxYXlwJIGuhoy" style="display:flex; align-items:center; gap:8px"><span data-page-node-id="8DeRu1lytX7UW6dIrEPDyJ" style="width:28px; height:28px; border-radius:9px; background:var(--accent-soft); color:var(--accent-strong); display:grid; place-items:center; font-size:10px"><!--pnid:tgdWX81JQFhl6PFl1vuwgv-->网</span><!--pnid:AIzLjYFXiKDBdkqYxBrxSE-->网易云音乐</span><span data-page-node-id="DN9GphzZ3950puWKKmLC0l" style="width:18px; height:18px; border-radius:50%; border:2px solid var(--accent-strong); display:grid; place-items:center"><i data-page-node-id="JfKeSl6rM39hmrsuyfGy20" style="width:8px; height:8px; border-radius:50%; background:var(--accent-strong); display:block"></i></span></div>
+            <div data-page-node-id="0CA6QcmkNLxaQ6yb3dA62z" class="me-row" style="min-height:38px"><span data-page-node-id="SFnisZojSWPS2X7VDxCQDI" style="display:flex; align-items:center; gap:8px"><span data-page-node-id="ggOanK8uOu1oL48rRkVxGM" style="width:28px; height:28px; border-radius:9px; background:var(--chip); color:var(--text-2); display:grid; place-items:center; font-size:10px"><!--pnid:7mySIvtNMvgd1hilbnxOSc-->QQ</span><!--pnid:eEhnDB8YRJutKBmHSoDYK0-->QQ 音乐</span><span data-page-node-id="7nKEF0VhQIyFMhuu2NdMCz" style="width:18px; height:18px; border-radius:50%; border:2px solid var(--chip); display:block"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-page-node-id="yrzeF178MLGeGyJm3Y91eZ" class="mini flat">
+        <div data-page-node-id="viUX4b41MPbM2IjVEbNCrV" class="prog"><i data-page-node-id="P7DPVe49ZPy8AliKQdHJEW" style="width:45%"></i></div>
+        <div data-page-node-id="Rcjxm8WJM0YNTeCSn4xOpd" class="art" style="background:linear-gradient(150deg,#3f7d96,#1d4050)"><!--pnid:djbE0rxozvEr3yrHofHI2v-->晴</div>
+        <div data-page-node-id="1lLvGHd8BlpqibyvNDzLtC" class="mt"><b data-page-node-id="nuXvD2cegNKjoT3FSIXMCy"><!--pnid:YbDEL8YUg92d0s8RAfkBKa-->晴天</b><span data-page-node-id="zoSntLHWWNA9v7aAoTShU6"><!--pnid:hLyTOFg5IpjL1S3toMiA1b-->周杰伦</span></div>
+        <div data-page-node-id="3DhrziWxwFHw5PNlxFZ8NJ" class="play"><svg data-page-node-id="u1jVtDVqWQEU89KIK4E8xm" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="CGNkIweUfV0vVaooc2JwNG" height="14" rx="1" width="3.4" x="7" y="5"/><rect data-page-node-id="wWbOzJPqWc9Hwk9C7XqxXI" height="14" rx="1" width="3.4" x="13.6" y="5"/></svg></div>
+        <div data-page-node-id="m1qHheUwVYyph7W8snZu3y" class="q"><svg data-page-node-id="K2rC8UjReTKCJQi9kYWiz7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="bxnv3jkOu0TBbIAjUKakHe" d="M4 7h16M4 12h11M4 17h13"/></svg></div>
+      </div>
+    </div>
+    <div data-page-node-id="5TXCDdjUv3uqViDHcTHSY6" class="caption"><!--pnid:btGSYM8zlWx0qDFnZOBY7e-->设置 · 五段式分组（播放 / 音源 / 外观 / 数据 / 关于）</div>
+  </div>
+
+  <!--pnid:98QlXJTEuIbYPk1REtX3dW--><!-- 播放页 -->
+  <div data-page-node-id="GDtn48ZJxhXVR6uuPYkoYj" class="frame">
+    <div data-page-node-id="On7BI3d2ZRC75Qetacm4If" class="phone player">
+      <div data-page-node-id="U4zTHdbnY7vfieyN96afgB" class="status"><span data-page-node-id="3hj3wA5X0ZamkKjgsV9LCl"><!--pnid:mt59rT4Aq5ANsakgznh2YI-->9:41</span><span data-page-node-id="ZCOqo2QLT1fZW3CMIZ6cFL" class="right"><span data-page-node-id="rWXi08yKbp5JHsRCFxK7UN"><!--pnid:4gdrqekIPrCy9DQxjsFAJ1-->●●●</span><i data-page-node-id="RqBcj2it73EhNwd2jIYEwj"></i></span></div>
+      <div data-page-node-id="gLyA6GG7xCTp1F6H7rNuaN" class="glow"></div>
+      <div data-page-node-id="BKj3f9ZXNkO2hRb5bRUrAn" class="scrim"></div>
+      <div data-page-node-id="5GoSI5NFw5QfOWqM7CqguY" class="p-inner">
+        <div data-page-node-id="S4yKYqq5V3LiLf8FGSYfvq" class="p-head">
+          <div data-page-node-id="lcfwxjVxBp5Pq2uewm2SDJ" class="ic"><svg data-page-node-id="4qHK5JAMDgTf7MA4JmTN6Q" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path data-page-node-id="zj3LYppAISO4sOSw21q3nf" d="M6 9l6 6 6-6"/></svg></div>
+          <div data-page-node-id="RwD2yZq9478raCtPMNkG97" class="t"><!--pnid:St4QNrYTHSdGv5mgkNhfBx-->网易云音乐 · 正在播放</div>
+          <div data-page-node-id="ElCUYVUEwM2Q6WLCvrQzxK" class="ic"><svg data-page-node-id="o7RvOYBX59zRekwz4NCPFv" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewBox="0 0 24 24"><path data-page-node-id="H6jRF2wpw4fGWzSbHhFOfA" d="M4 7h16M4 12h11M4 17h13"/></svg></div>
+        </div>
+
+        <div data-page-node-id="KBizAnrNJ7aObQGXGe9Exz" class="disc-wrap">
+          <div data-page-node-id="IS2Uw0btABHSVpZaZJnLGI" class="disc">
+            <div data-page-node-id="ZM6tQjRAirvCAjvxPsYzDd" class="disc-art"><!--pnid:qNGMVVhC4iBoyaqLvN4lMG-->晴</div>
+          </div>
+        </div>
+
+        <div data-page-node-id="0bpuQS0LdLhRpzo8qTHk4r" class="p-meta">
+          <div data-page-node-id="2BqLa7wYM0eZ8L55IxPNWJ" class="n"><!--pnid:an4n4lqSUR9BCpCsLy2ad4-->晴天</div>
+          <div data-page-node-id="4a6FPVOELYW3SdnXl3hLOO" class="a"><!--pnid:3jftM1SjJ2tga9y2DZeErq-->周杰伦 · 叶惠美</div>
+        </div>
+
+        <div data-page-node-id="loJkUGKk4UlJqPdrqnZUs5" class="p-slider">
+          <div data-page-node-id="Z8OXJMBywY5Z1mD4WvnoQa" class="line"></div>
+          <div data-page-node-id="SshnSgMHVI6my6B7voWVpx" class="p-times"><span data-page-node-id="gYTvM6cDBsHQkPSS3MWwNQ"><!--pnid:ZkWkRGOBUXmJhNoPVjKIrz-->01:32</span><span data-page-node-id="xxBer05KuQXc9LdDprxP5o"><!--pnid:Zh5lYhuzyi10A2fJn4IgKZ-->04:29</span></div>
+        </div>
+
+        <div data-page-node-id="lbaeGxRx7LNtCwsU5axFrm" class="p-controls">
+          <div data-page-node-id="Kypk3eJubXx8N6WpqfrBrF" class="p-side"><span data-page-node-id="8WgtGzPUoP5LkqODwxKPVn" class="mode"><!--pnid:QnWl3JdPDoXAS1Sg7wtOz1-->列表循环</span></div>
+          <div data-page-node-id="Z7XLg64P3TyWUJm49n0eqK" class="p-btn"><svg data-page-node-id="ssRrZCCI7PSLqRrF4sbdON" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="RGbdJhKRHFFM4cnr3qtkJp" height="12" rx="1" width="2.6" x="5" y="6"/><path data-page-node-id="mYIEVd7djKqEpfitkXbnBH" d="M19 6v12l-9-6z"/></svg></div>
+          <div data-page-node-id="2nGyP5EprBGtvfsn3HcQxo" class="p-main"><svg data-page-node-id="jaEfSelyh9XHmkFbla9WNz" fill="currentColor" viewBox="0 0 24 24"><rect data-page-node-id="RMHKvHmD2zTlIbgswAridv" height="14" rx="1" width="4" x="6.5" y="5"/><rect data-page-node-id="JGQpSHDbfBFfGUEXz1vMs1" height="14" rx="1" width="4" x="13.5" y="5"/></svg></div>
+          <div data-page-node-id="FmfNFpkawP4HlUNri2XcGb" class="p-btn"><svg data-page-node-id="O6gzERxq9ntFARKijXNclE" fill="currentColor" viewBox="0 0 24 24"><path data-page-node-id="G5tTrs81RS5kcUac5xbrij" d="M5 6v12l9-6z"/><rect data-page-node-id="NHSzeNSfpH8PsJ1UvfdKCB" height="12" rx="1" width="2.6" x="16.4" y="6"/></svg></div>
+          <div data-page-node-id="Tlq4Gjfh7n5DUYDTD0VwML" class="p-side right"><!--pnid:qNIVom00TqLf8Mkvk6qDjo-->♥</div>
+        </div>
+
+        <div data-page-node-id="qZhE6Ji5pODGnBut0XS9dL" class="p-chips">
+          <span data-page-node-id="3EpyxwsRTVXHjQo5MZ9LzF" class="p-chip"><!--pnid:R8RtqEmKwKNt7wgyLeYeS6-->队列 24</span>
+          <span data-page-node-id="WVxrHZwr0tDxsLui7satN4" class="p-chip"><!--pnid:4rAasGlZBl7AVlkVlnmJcb-->已收藏</span>
+          <span data-page-node-id="CFLqVtQUoxVDGL0Ld399JX" class="p-chip"><!--pnid:retCMvHKRuMCX1k7hDG2fQ-->网易云音乐</span>
+        </div>
+      </div>
+    </div>
+    <div data-page-node-id="yqLuY5AdIp7wspnJKbHHL3" class="caption"><!--pnid:cCYe5WIeNnimkvVwYNZnDk-->播放页 · 黑胶盘 / 进度 / 队列 / 收藏</div>
+  </div>
+
+</div>
+</body>
+</html>

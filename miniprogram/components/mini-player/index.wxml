@@ -1,0 +1,33 @@
+<view class="mini {{item ? '' : 'mini--empty'}} {{aboveTab ? '' : 'mini--flat'}}" bindtap="onOpen">
+  <view class="mini__progress">
+    <view class="mini__bar" style="width: {{item ? progress : 0}}%"></view>
+  </view>
+
+  <view class="mini__art" style="{{item ? item.coverStyle : ''}}">
+    <image
+      wx:if="{{item && item.cover && !failed}}"
+      class="cover__img"
+      src="{{item.cover}}"
+      mode="aspectFill"
+      binderror="onCoverError"
+    />
+    <text wx:elif="{{item}}" class="cover__initial">{{item.initial}}</text>
+    <view wx:else class="mini__logo"><view class="mini__logo-bar"></view><view class="mini__logo-bar mini__logo-bar--hi"></view><view class="mini__logo-bar mini__logo-bar--mid"></view></view>
+  </view>
+
+  <view class="mini__text">
+    <text class="mini__title">{{item ? item.name : '还没有播放'}}</text>
+    <text class="mini__sub">{{item ? item.artist : '去首页挑一首'}}</text>
+  </view>
+
+  <view class="mini__play {{loading ? 'is-loading' : ''}}" catchtap="onToggle">
+    <view wx:if="{{loading}}" class="mini__spin"></view>
+    <view wx:elif="{{playing}}" class="ic-pause"></view>
+    <view wx:else class="ic-play"></view>
+  </view>
+
+  <view class="mini__queue" catchtap="onQueue">
+    <view class="ic-queue"></view>
+    <text wx:if="{{queueCount > 0}}" class="mini__count">{{queueCount}}</text>
+  </view>
+</view>

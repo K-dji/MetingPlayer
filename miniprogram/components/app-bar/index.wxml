@@ -1,0 +1,59 @@
+<!--
+  自定义顶栏。
+  固定在顶部，高度 = 状态栏 + 内容行。
+  右上角刻意留空：微信胶囊就在那儿，放任何按钮都会被压住。
+  搜索键放在品牌右边，右侧整段由 padding-right 让给胶囊。
+-->
+<view
+  class="bar"
+  style="padding-top: {{statusBarHeight}}px; height: {{barHeight}}px;"
+>
+  <view
+    class="bar__inner"
+    style="height: {{navBarHeight}}px; padding-right: {{capsuleRight}}px;"
+  >
+    <view
+      wx:if="{{back}}"
+      class="bar__btn bar__btn--edge"
+      hover-class="bar__btn--hover"
+      bindtap="onBack"
+    >
+      <view class="ic-back"></view>
+    </view>
+    <view
+      wx:else
+      class="bar__btn bar__btn--edge"
+      hover-class="bar__btn--hover"
+      bindtap="onMenu"
+    >
+      <view class="ic-menu"><view class="ic-menu__line"></view><view class="ic-menu__line"></view><view class="ic-menu__line"></view></view>
+    </view>
+
+    <view class="brand" bindtap="onHome">
+      <view class="brand__mark">
+        <view class="brand__wave"><view class="brand__bar"></view><view class="brand__bar brand__bar--sh"></view><view class="brand__bar brand__bar--mid"></view></view>
+      </view>
+      <view class="brand__text">
+        <text class="brand__name">Meting</text>
+        <text wx:if="{{!isSmall}}" class="brand__em">Player</text>
+      </view>
+    </view>
+
+    <view
+      class="bar__btn bar__btn--search"
+      hover-class="bar__btn--hover"
+      bindtap="onSearch"
+    >
+      <view class="ic-search-local"></view>
+    </view>
+
+    <!-- 右侧只留空间，不放控件 -->
+    <view class="bar__spacer"></view>
+  </view>
+</view>
+
+<view
+  wx:if="{{!noPlaceholder}}"
+  class="bar__placeholder"
+  style="height: {{placeholderHeight}}px;"
+></view>

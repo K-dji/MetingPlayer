@@ -1,0 +1,17 @@
+# 依赖与构建产物 —— 千万不能进代码包（微信限制：单包 2MB，总计 20MB）
+node_modules/
+*.log
+
+# 编译器缓存
+.tsbuildinfo
+*.tsbuildinfo
+.miniprogram/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# 本地私有配置（开发者工具会生成，含个人调试设置）
+project.private.config.json

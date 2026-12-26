@@ -1,0 +1,17 @@
+<view class="empty">
+  <view class="empty__badge">
+    <view class="empty__wave">
+      <view class="empty__bar"></view>
+      <view class="empty__bar empty__bar--hi"></view>
+      <view class="empty__bar empty__bar--mid"></view>
+    </view>
+  </view>
+  <text class="empty__title">{{title}}</text>
+  <text wx:if="{{desc}}" class="empty__desc">{{desc}}</text>
+  <view
+    wx:if="{{action}}"
+    class="empty__action"
+    hover-class="pressed"
+    bindtap="onAction"
+  >{{action}}</view>
+</view>

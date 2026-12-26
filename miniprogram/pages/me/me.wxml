@@ -1,0 +1,124 @@
+<view class="page-root {{themeClass}}">
+  <app-bar bind:menu="onMenu" bind:search="onSearch" bind:home="onHome" />
+
+  <view class="view">
+    <view class="page">
+      <view class="me-hero">
+        <view class="me-hero__top">
+          <view class="me-hero__mark">
+            <view class="wave"><view class="wave__bar"></view><view class="wave__bar wave__bar--hi"></view><view class="wave__bar wave__bar--mid"></view></view>
+          </view>
+          <view class="me-hero__id">
+            <text class="me-hero__name">Meting Player</text>
+            <text class="me-hero__sub" bindtap="onLoginTap">{{loginText}}</text>
+          </view>
+          <view class="me-hero__badge {{loggedIn ? 'is-on' : ''}}" bindtap="onLoginTap">
+            <text>{{loggedIn ? '已登录' : '未登录'}}</text>
+          </view>
+        </view>
+
+        <view class="me-hero__stats">
+          <view class="me-stat" bindtap="onOpenQueue">
+            <text class="me-stat__value">{{queueCount}}</text>
+            <text class="me-stat__label">队列</text>
+          </view>
+          <view class="me-stat" bindtap="onScrollRecent">
+            <text class="me-stat__value">{{recentCount}}</text>
+            <text class="me-stat__label">最近播放</text>
+          </view>
+          <view class="me-stat" bindtap="onFavorites">
+            <text class="me-stat__value">{{favoriteCount}}</text>
+            <text class="me-stat__label">收藏</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="notice">
+        <text class="chip chip--warn">云端</text>
+        <text class="notice__text">收藏已保存到云端，换手机登录同一个微信也能看到；播放记录和搜索历史仍只存在本机。</text>
+      </view>
+
+      <view id="recentCard" class="card me-card">
+        <view class="me-card__head">
+          <text class="me-card__title">最近播放</text>
+          <text wx:if="{{recentCount > 0}}" class="me-card__action" bindtap="onClearRecent">清空</text>
+        </view>
+
+        <view wx:if="{{recent.length === 0}}" class="me-empty">
+          还没有播放记录，去首页或搜索里点一首试试。
+        </view>
+
+        <view wx:else class="tracklist">
+          <song-item
+            wx:for="{{recent}}"
+            wx:key="key"
+            wx:for-index="si"
+            item="{{item}}"
+            active="{{playerItem && playerItem.key === item.key}}"
+            playing="{{playerPlaying}}"
+            data-si="{{si}}"
+            bind:select="onRecentSelect"
+          />
+        </view>
+      </view>
+
+      <view class="card me-card me-card--tight">
+        <text class="me-card__title">我的</text>
+        <view class="me-row" hover-class="me-row--hover" bindtap="onFavorites">
+          <text class="me-row__label">我的收藏</text>
+          <view class="me-row__right">
+            <text class="me-row__hint">{{favoriteCount}} 首</text>
+            <view class="arrow"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="card me-card me-card--tight">
+        <text class="me-card__title">现在可用</text>
+
+        <view class="me-row" hover-class="me-row--hover" bindtap="onOpenQueue">
+          <text class="me-row__label">播放队列</text>
+          <view class="me-row__right">
+            <text class="me-row__hint">{{queueCount}} 首</text>
+            <view class="arrow"></view>
+          </view>
+        </view>
+        <view class="divider"></view>
+
+        <view class="me-row" hover-class="me-row--hover" bindtap="onSettings">
+          <text class="me-row__label">设置</text>
+          <view class="me-row__right">
+            <text class="me-row__hint">{{serverName}} · {{qualityLabel}}</text>
+            <view class="arrow"></view>
+          </view>
+        </view>
+        <view class="divider"></view>
+
+        <view class="me-row" hover-class="me-row--hover" bindtap="onAbout">
+          <text class="me-row__label">关于</text>
+          <view class="me-row__right">
+            <text class="me-row__hint">Meting 协议 · v0.2.0</text>
+            <view class="arrow"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="me-foot">
+        <text class="me-foot__text">收藏已同步到云端，播放记录只保存在本机</text>
+      </view>
+    </view>
+  </view>
+
+  <mini-player
+    item="{{playerItem}}"
+    playing="{{playerPlaying}}"
+    loading="{{playerLoading}}"
+    progress="{{playerProgress}}"
+    queueCount="{{queueCount}}"
+    bind:open="onOpenPlayer"
+    bind:toggle="onToggle"
+    bind:queue="onOpenQueue"
+  />
+
+  <app-drawer show="{{showDrawer}}" active="me" bind:close="onCloseDrawer" />
+</view>

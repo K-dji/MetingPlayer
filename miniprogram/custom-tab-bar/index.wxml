@@ -1,0 +1,17 @@
+<view class="tabbar {{themeClass}}">
+  <view
+    wx:for="{{tabs}}"
+    wx:key="key"
+    class="tabbar__item {{selected === index ? 'is-active' : ''}}"
+    data-index="{{index}}"
+    bindtap="onSwitch"
+  >
+    <view class="tabbar__indicator"></view>
+    <view class="tabbar__icon">
+      <view wx:if="{{item.key === 'home'}}" class="ic-home"></view>
+      <view wx:elif="{{item.key === 'search'}}" class="ic-mag"></view>
+      <view wx:else class="ic-user"></view>
+    </view>
+    <text class="tabbar__label">{{item.label}}</text>
+  </view>
+</view>

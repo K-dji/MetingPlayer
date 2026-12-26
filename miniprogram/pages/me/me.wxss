@@ -1,0 +1,245 @@
+.me-hero {
+  position: relative;
+  border-radius: 36rpx;
+  padding: 34rpx 32rpx 28rpx;
+  background: linear-gradient(150deg, #1e4d59 0%, #143541 46%, #0b1d24 100%);
+  box-shadow: 0 18rpx 44rpx rgba(8, 30, 38, 0.28);
+  overflow: hidden;
+  color: #eaf3f5;
+}
+
+.me-hero::before {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: -70%;
+  height: 140%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(96, 196, 210, 0.34), transparent 70%);
+  pointer-events: none;
+}
+
+.me-hero__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.me-hero__mark {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 7rpx;
+  height: 40rpx;
+}
+
+.wave__bar {
+  width: 6rpx;
+  height: 20rpx;
+  border-radius: 3rpx;
+  background: #7fd7e2;
+}
+
+.wave__bar--hi {
+  height: 36rpx;
+}
+
+.wave__bar--mid {
+  height: 27rpx;
+}
+
+.me-hero__id {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.me-hero__name {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #eef6f8;
+}
+
+.me-hero__sub {
+  font-size: 22rpx;
+  color: rgba(234, 243, 245, 0.72);
+}
+
+/* 登录状态小标签：已登录是青色，未登录是半透明 */
+.me-hero__badge {
+  margin-left: auto;
+  flex: none;
+  height: 44rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.18);
+  color: rgba(234, 243, 245, 0.78);
+  font-size: 20rpx;
+}
+
+.me-hero__badge.is-on {
+  background: rgba(127, 215, 226, 0.18);
+  border-color: rgba(127, 215, 226, 0.4);
+  color: #9ce6ef;
+}
+
+.me-hero__stats {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.14);
+}
+
+.me-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.me-stat__value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #eef6f8;
+  font-variant-numeric: tabular-nums;
+}
+
+.me-stat__label {
+  font-size: 21rpx;
+  color: rgba(234, 243, 245, 0.68);
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 26rpx;
+  background: rgba(230, 180, 90, 0.1);
+  border: 1rpx solid rgba(230, 180, 90, 0.26);
+}
+
+.notice .chip {
+  height: 32rpx;
+  padding: 0 12rpx;
+  font-size: 19rpx;
+  margin-top: 2rpx;
+}
+
+.notice__text {
+  flex: 1;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #96701f;
+}
+
+.me-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 28rpx 24rpx;
+}
+
+.me-card--tight {
+  gap: 0;
+}
+
+.me-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4rpx;
+}
+
+.me-card__title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--text);
+  padding: 0 4rpx 8rpx;
+}
+
+.me-card--tight .me-card__title {
+  padding-bottom: 12rpx;
+}
+
+.me-card__action {
+  font-size: 22rpx;
+  color: var(--text-3);
+  padding: 0 4rpx 8rpx;
+}
+
+.me-empty {
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: var(--text-2);
+  padding: 8rpx 4rpx 12rpx;
+}
+
+.tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.me-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  min-height: 92rpx;
+  padding: 0 4rpx;
+  border-radius: 20rpx;
+}
+
+.me-row--hover {
+  background: var(--chip);
+}
+
+.me-row__label {
+  font-size: 27rpx;
+  color: var(--text);
+}
+
+.me-row__right {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  min-width: 0;
+}
+
+.me-row__hint {
+  font-size: 22rpx;
+  color: var(--text-3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.me-foot {
+  display: flex;
+  justify-content: center;
+  padding: 8rpx 0 16rpx;
+}
+
+.me-foot__text {
+  font-size: 20rpx;
+  color: var(--text-3);
+}

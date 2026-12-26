@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "我的收藏",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "app-bar": "/components/app-bar/index",
+    "song-item": "/components/song-item/index",
+    "mini-player": "/components/mini-player/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

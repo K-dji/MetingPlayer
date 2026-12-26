@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "设置",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "app-bar": "/components/app-bar/index",
+    "mini-player": "/components/mini-player/index"
+  }
+}

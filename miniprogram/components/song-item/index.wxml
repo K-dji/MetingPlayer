@@ -1,0 +1,37 @@
+<view
+  class="track {{active ? 'track--on' : ''}}"
+  hover-class="track--hover"
+  bindtap="onTap"
+>
+  <view wx:if="{{showIndex}}" class="track__index">
+    <view wx:if="{{active && playing}}" class="eq">
+      <view class="eq__bar"></view>
+      <view class="eq__bar"></view>
+      <view class="eq__bar"></view>
+    </view>
+    <text wx:else>{{item.indexLabel}}</text>
+  </view>
+
+  <view wx:if="{{showCover}}" class="track__art" style="{{item.coverStyle}}">
+    <image
+      wx:if="{{item.cover && !failed}}"
+      class="cover__img"
+      src="{{item.cover}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onCoverError"
+    />
+    <text wx:else class="cover__initial">{{item.initial}}</text>
+  </view>
+
+  <view class="track__main">
+    <text class="track__name">{{item.name}}</text>
+    <view class="track__meta">
+      <text class="track__artist">{{item.artist}}</text>
+      <text wx:if="{{item.album}}" class="track__album">· {{item.album}}</text>
+    </view>
+  </view>
+
+  <text wx:if="{{item.durationText}}" class="track__time">{{item.durationText}}</text>
+  <view wx:else class="track__more">›</view>
+</view>

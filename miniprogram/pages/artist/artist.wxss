@@ -1,0 +1,115 @@
+.artist-head {
+  display: flex;
+  align-items: center;
+  gap: 26rpx;
+  padding: 16rpx 4rpx 10rpx;
+}
+
+.artist-head__art {
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 14rpx 36rpx rgba(12, 38, 48, 0.18);
+}
+
+.artist-head__initial {
+  font-size: 66rpx;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.artist-head__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.artist-head__name {
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: -0.6rpx;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.artist-head__meta {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.artist-head__actions {
+  margin-top: 10rpx;
+}
+
+.artist-head__actions .btn {
+  height: 64rpx;
+  padding: 0 24rpx;
+  gap: 8rpx;
+  align-self: flex-start;
+}
+
+.artist-head__actions .ic-play {
+  border-left-width: 13rpx;
+  border-top-width: 8rpx;
+  border-bottom-width: 8rpx;
+}
+
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.sk-row {
+  height: 108rpx;
+  border-radius: 24rpx;
+}
+
+.tracklist {
+  display: flex;
+  flex-direction: column;
+  gap: 2rpx;
+}
+
+.error-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding: 32rpx;
+  border-radius: 32rpx;
+  background: var(--elev);
+  border: 1rpx solid var(--line);
+}
+
+.error-card__title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.error-card__text {
+  font-size: 23rpx;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.error-card .btn {
+  align-self: flex-start;
+  height: 68rpx;
+}
+
+.artist-empty {
+  padding: 80rpx 20rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--text-2);
+}
