@@ -22,6 +22,7 @@
     </header>
     <div class="view">
       <div class="page" id="homePage">
+        <div class="refresh-bar" id="refreshBar">下拉刷新，换一批新歌</div>
         <div class="rail" id="chartRail"></div>
         <div id="homeSections"></div>
         <div class="section">
@@ -58,6 +59,10 @@
           <div class="searchbar__submit" id="searchSubmit">搜索</div>
         </div>
         <div class="sources" id="sourceChips"></div>
+        <div class="tabs" id="searchTabs" style="display:none">
+          <div class="tabs__item is-on" data-stab="song"><span class="tabs__text">单曲</span><div class="tabs__line"></div></div>
+          <div class="tabs__item" data-stab="artist"><span class="tabs__text">艺人</span><div class="tabs__line"></div></div>
+        </div>
         <div id="searchIntro">
           <div class="block">
             <div class="block__title">热门搜索</div>
@@ -67,7 +72,7 @@
             <div class="block__head"><div class="block__title">搜索历史</div><div class="block__action" id="clearSearchHistory">清空</div></div>
             <div class="tags" id="historyTags"></div>
           </div>
-          <div class="ai">
+          <div class="ai" id="aiBlock">
             <div class="ai__head">
               <div class="ai__badge">AI</div>
               <div class="ai__text">
@@ -87,9 +92,123 @@
           </div>
         </div>
         <div id="searchOut" style="display:none">
+          <div id="aiNoteBox" style="display:none"></div>
           <div class="result-meta" id="resultMeta"></div>
-          <div class="tracklist" id="resultList"></div>
-          <div class="more" id="loadMore" style="display:none">加载更多</div>
+          <div id="songTabBox">
+            <div class="tracklist" id="resultList"></div>
+            <div class="more" id="loadMore" style="display:none">加载更多</div>
+          </div>
+          <div id="artistTabBox" style="display:none">
+            <div class="artists" id="artistList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 艺人页 ======================== -->
+  <section class="page-root subpage" id="page-artist" style="display:none">
+    <header class="bar">
+      <div class="bar__btn" data-back-search><div class="ic-back"></div></div>
+      <div class="bar__title" id="artistName">艺人</div>
+      <div class="bar__btn" id="artistPlayAll" style="opacity:.85"><i class="ic-play"></i></div>
+    </header>
+    <div class="view">
+      <div class="page">
+        <div class="artist-hero" id="artistHero"></div>
+        <div class="result-meta"><span id="artistCount">共 0 首</span></div>
+        <div class="tracklist" id="artistTrackList"></div>
+        <div class="empty" id="artistEmpty" style="display:none">
+          <div class="empty__title">没有找到这位艺人的歌</div>
+          <div class="empty__desc">换一个音源，或直接搜艺人的代表作</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 设置页 ======================== -->
+  <section class="page-root subpage" id="page-settings" style="display:none">
+    <header class="bar">
+      <div class="bar__btn" data-back-me><div class="ic-back"></div></div>
+      <div class="bar__title">设置</div>
+      <div class="bar__btn" style="visibility:hidden">·</div>
+    </header>
+    <div class="view">
+      <div class="page" id="settingsPage">
+        <div class="section">
+          <div class="section-title">播放</div>
+          <div class="card card--flat">
+            <div class="row"><div class="row__label">音质</div></div>
+            <div class="opt-row" id="optQuality">
+              <div class="chip-btn" data-v="128">标准</div>
+              <div class="chip-btn" data-v="320">高品质</div>
+              <div class="chip-btn" data-v="999">超高</div>
+            </div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">默认音源</div></div>
+            <div class="opt-row" id="optSource">
+              <div class="chip-btn" data-v="netease">网易云</div>
+              <div class="chip-btn" data-v="kugou">酷狗</div>
+              <div class="chip-btn" data-v="kuwo">酷我</div>
+              <div class="chip-btn" data-v="tencent">QQ</div>
+              <div class="chip-btn" data-v="migu">咪咕</div>
+            </div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">离线演示模式</div><div class="row__hint"><span class="toggle" id="optDemo"></span></div></div>
+            <div class="hint-line">接口全部不可用时的保底演示音轨，开启后不请求网络</div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">外观与 AI</div>
+          <div class="card card--flat">
+            <div class="row" id="themeToggle2"><div class="row__label">深浅色外观</div><div class="row__hint"><span id="themeLabel2">浅色</span><div class="arrow"></div></div></div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">AI 功能</div><div class="row__hint"><span class="toggle" id="optAi"></span></div></div>
+            <div class="hint-line">关闭后隐藏 AI 找歌与 AI 编排歌单，不再发起 AI 请求</div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">音源接口</div>
+          <div class="card card--flat">
+            <div id="apiList"></div>
+            <div class="row" style="justify-content:flex-end;padding:10px 0 4px"><div class="btn btn--ghost" id="apiTestBtn">测试连通</div></div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">音频中转</div><div class="row__hint"><span id="proxyState">未设置</span></div></div>
+            <div class="proxy-row">
+              <input id="proxyInput" placeholder="https://your-domain/audio?url={url}">
+              <div class="btn btn--solid" id="proxySave">保存</div>
+            </div>
+            <div class="hint-line">音频直链会 302 到各平台 CDN，自建中转后只需配一个域名。留空 = 不使用</div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">数据</div>
+          <div class="card card--flat">
+            <div class="row"><div class="row__label">本机存储占用</div><div class="row__hint" id="storageKB">0 KB</div></div>
+            <div class="divider"></div>
+            <div class="row" id="clearSearchCacheRow"><div class="row__label">清空搜索 / 榜单缓存</div><div class="row__hint"><div class="arrow"></div></div></div>
+            <div class="divider"></div>
+            <div class="row" id="clearHistoryRow2"><div class="row__label">清空播放历史</div><div class="row__hint"><div class="arrow"></div></div></div>
+            <div class="divider"></div>
+            <div class="row" id="clearFavsRow2"><div class="row__label">清空收藏</div><div class="row__hint"><div class="arrow"></div></div></div>
+            <div class="divider"></div>
+            <div class="row" id="resetSettingsRow"><div class="row__label">恢复默认设置</div><div class="row__hint"><div class="arrow"></div></div></div>
+            <div class="hint-line">收藏、历史与缓存都只保存在本机，清掉无法恢复</div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">关于</div>
+          <div class="card card--flat">
+            <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.1.0</div></div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">音源</div><div class="row__hint">Meting 协议 · 多实例兜底</div></div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">AI 模型</div><div class="row__hint">GLM · glm-4-flash</div></div>
+          </div>
+        </div>
+        <div class="footer">
+          <div class="footer__text">Meting Player · 基于 Meting 协议</div>
+          <div class="footer__sub">音频由各音乐平台提供，仅供学习交流</div>
         </div>
       </div>
     </div>
@@ -98,7 +217,7 @@
   <!-- ======================== 我的 ======================== -->
   <section class="page-root" id="page-me" style="display:none">
     <header class="bar">
-      <div class="bar__btn" data-goto="page-home"><div class="ic-menu"><i></i><i></i><i></i></div></div>
+      <div class="bar__btn" data-menu><div class="ic-menu"><i></i><i></i><i></i></div></div>
       <div class="brand"><div class="brand__mark"><i></i><i class="hi"></i><i class="mid"></i></div><span class="brand__name">Meting</span><span class="brand__em">Player</span></div>
       <div class="bar__btn" data-goto="page-search"><div class="ic-search"></div></div>
     </header>
@@ -118,12 +237,14 @@
           <div class="divider"></div>
           <div class="row" data-goto="page-history"><div class="row__label">播放历史</div><div class="row__hint"><span id="hisHint">仅本机</span><div class="arrow"></div></div></div>
           <div class="divider"></div>
+          <div class="row" data-goto="page-settings"><div class="row__label">设置</div><div class="row__hint"><span>音质 · 接口 · 数据</span><div class="arrow"></div></div></div>
+          <div class="divider"></div>
           <div class="row" id="themeToggle"><div class="row__label">深浅色外观</div><div class="row__hint"><span id="themeLabel">浅色</span><div class="arrow"></div></div></div>
           <div class="divider"></div>
           <div class="row" id="clearAllRow"><div class="row__label">清空全部本地数据</div><div class="row__hint"><div class="arrow"></div></div></div>
         </div>
         <div class="card card--flat">
-          <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.0.0 (H5 / APK)</div></div>
+          <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.1.0 (H5 / APK)</div></div>
           <div class="divider"></div>
           <div class="row"><div class="row__label">音源</div><div class="row__hint">Meting 协议 · 多实例兜底</div></div>
           <div class="divider"></div>
@@ -187,9 +308,21 @@
         <div class="np__head-gap"></div>
       </div>
       <div class="np__stage"><div class="disc" id="disc"><div class="disc__ring"></div><div class="disc__art" id="discArt"></div></div></div>
+
+      <div class="resume-bar" id="resumeBar" style="display:none">
+        <div class="resume-bar__text" id="resumeText"></div>
+        <div class="resume-bar__btn" id="resumeGo">继续</div>
+        <div class="resume-bar__close" id="resumeDismiss">×</div>
+      </div>
+      <div class="short-bar" id="shortBar" style="display:none">
+        <div class="short-bar__text">该音乐可能不是完整版，建议手动尝试切换</div>
+        <div class="short-bar__btn" id="shortSwitch">换源</div>
+      </div>
+
       <div class="np__meta">
         <div class="np__name" id="npName">还没有播放</div>
         <div class="np__artist" id="npArtist">去首页挑一首</div>
+        <div class="np__error" id="npError"></div>
       </div>
       <div class="np__lyric" id="npLyric">
         <div class="np__lyric-line" id="npLyricCur"></div>
@@ -266,6 +399,7 @@
       <div class="drawer__item" data-goto="page-search">搜索</div>
       <div class="drawer__item" data-goto="page-favorites">我的收藏</div>
       <div class="drawer__item" data-goto="page-history">播放历史</div>
+      <div class="drawer__item" data-goto="page-settings">设置</div>
       <div class="drawer__item" data-goto="page-me">我的</div>
     </div>
     <div class="drawer__foot">收藏仅保存在本机 · 基于 Meting 协议</div>

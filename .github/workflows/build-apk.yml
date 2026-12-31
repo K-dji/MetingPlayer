@@ -69,16 +69,16 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/release/*.apk output/MetingPlayer-v1.0.0.apk
+          cp android/app/build/outputs/apk/release/*.apk output/MetingPlayer-v1.1.0.apk
           ls -lh output/
 
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=v1.0.0
+          TAG=v1.1.0
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "MetingPlayer v1.0.0" \
-              --notes "Meting Player 安卓版（WebView 壳）。收藏保存在本机；音源为 Meting 多实例。"
-          gh release upload "$TAG" output/MetingPlayer-v1.0.0.apk --repo "$GITHUB_REPOSITORY" --clobber
+              --title "MetingPlayer v1.1.0" \
+              --notes "v1.1.0：功能对齐小程序（设置页/音质/艺人搜索/断点续播/自动换源/下一首预热/首页下拉刷新）；WebView 改用 WebViewAssetLoader 标准源，修复手机上播放条操控问题。"
+          gh release upload "$TAG" output/MetingPlayer-v1.1.0.apk --repo "$GITHUB_REPOSITORY" --clobber
