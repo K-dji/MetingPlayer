@@ -72,9 +72,13 @@ jobs:
           cp android/app/build/outputs/apk/release/*.apk output/MetingPlayer-v1.0.0.apk
           ls -lh output/
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MetingPlayer-APK
-          path: output/*.apk
-          retention-days: 90
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=v1.0.0
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "MetingPlayer v1.0.0" \
+              --notes "Meting Player 安卓版（WebView 壳）。收藏保存在本机；音源为 Meting 多实例。"
+          gh release upload "$TAG" output/MetingPlayer-v1.0.0.apk --repo "$GITHUB_REPOSITORY" --clobber
