@@ -2,7 +2,7 @@
   "description": "Meting Player - 多音源音乐播放器（微信小程序教育版）",
   "miniprogramRoot": "miniprogram/",
   "compileType": "miniprogram",
-  "appid": "wx45a0b631ddd28c63",
+  "appid": "touristappid",
   "projectname": "meting-player",
   "packOptions": {
     "ignore": [
@@ -89,5 +89,6 @@
     "tabSize": 2
   },
   "isBlankTemplate": false,
-  "simulatorPluginLibVersion": {}
+  "simulatorPluginLibVersion": {},
+  "isGameTourist": false
 }

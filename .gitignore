@@ -15,3 +15,11 @@ Thumbs.db
 
 # 本地私有配置（开发者工具会生成，含个人调试设置）
 project.private.config.json
+
+# Android 构建产物
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+!app/**/*.apk

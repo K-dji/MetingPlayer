@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreProps = new Properties()
+def ksPropsFile = rootProject.file("keystore.properties")
+if (ksPropsFile.exists()) {
+    ksPropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'com.meting.player'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.meting.player"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = file("keystore.jks")
+            if (ksFile.exists() && keystoreProps.storePassword) {
+                storeFile ksFile
+                storePassword keystoreProps.storePassword
+                keyAlias keystoreProps.keyAlias
+                keyPassword keystoreProps.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (file("keystore.jks").exists() && keystoreProps.storePassword) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

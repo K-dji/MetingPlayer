@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#143541">
+  <title>Meting Player</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="theme-light">
+
+  <!-- ======================== 首页 ======================== -->
+  <section class="page-root" id="page-home">
+    <header class="bar">
+      <div class="bar__btn" data-menu><div class="ic-menu"><i></i><i></i><i></i></div></div>
+      <div class="brand">
+        <div class="brand__mark"><i></i><i class="hi"></i><i class="mid"></i></div>
+        <span class="brand__name">Meting</span>
+        <span class="brand__em">Player</span>
+      </div>
+      <div class="bar__btn" data-goto="page-search"><div class="ic-search"></div></div>
+    </header>
+    <div class="view">
+      <div class="page" id="homePage">
+        <div class="rail" id="chartRail"></div>
+        <div id="homeSections"></div>
+        <div class="section">
+          <div class="section-head">
+            <div>
+              <div class="section-title">精选歌单</div>
+              <div class="section-sub" id="curationSub">AI 暂时没应答，先用这组备选</div>
+            </div>
+            <div class="link-btn" id="refreshCuration">换一组</div>
+          </div>
+          <div class="grid" id="playlistGrid"></div>
+        </div>
+        <div class="footer">
+          <div class="footer__text">Meting Player · 基于 Meting 协议</div>
+          <div class="footer__sub">音频由各音乐平台提供，仅供学习交流</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 搜索页 ======================== -->
+  <section class="page-root" id="page-search" style="display:none">
+    <header class="bar">
+      <div class="bar__btn" data-goto="page-home"><div class="ic-back"></div></div>
+      <div class="brand"><div class="brand__mark"><i></i><i class="hi"></i><i class="mid"></i></div><span class="brand__name">Meting</span><span class="brand__em">Player</span></div>
+      <div class="bar__btn" data-goto="page-home"><div class="ic-user"></div></div>
+    </header>
+    <div class="view">
+      <div class="page" id="searchPage">
+        <div class="searchbar">
+          <div class="searchbar__ic"><div class="ic-search"></div></div>
+          <input id="searchInput" placeholder="搜索歌曲、歌手" enterkeyhint="search">
+          <div class="searchbar__clear" id="searchClear" style="display:none">×</div>
+          <div class="searchbar__submit" id="searchSubmit">搜索</div>
+        </div>
+        <div class="sources" id="sourceChips"></div>
+        <div id="searchIntro">
+          <div class="block">
+            <div class="block__title">热门搜索</div>
+            <div class="tags" id="hotTags"></div>
+          </div>
+          <div class="block" id="historyBlock" style="display:none">
+            <div class="block__head"><div class="block__title">搜索历史</div><div class="block__action" id="clearSearchHistory">清空</div></div>
+            <div class="tags" id="historyTags"></div>
+          </div>
+          <div class="ai">
+            <div class="ai__head">
+              <div class="ai__badge">AI</div>
+              <div class="ai__text">
+                <div class="ai__title" id="aiTitle">说不清想听什么？</div>
+                <div class="ai__sub">用一句话描述场景、心情或风格，AI 帮你找歌</div>
+              </div>
+            </div>
+            <div class="ai__input-row">
+              <input id="aiInput" placeholder="例如：适合跑步的英文歌">
+              <div class="ai__go" id="aiGo">帮我找</div>
+            </div>
+            <div class="ai__examples" id="aiExamples"></div>
+          </div>
+          <div class="hint-card">
+            <div class="hint-card__title">关于版权</div>
+            <div class="hint-card__text">搜索结果来自各音乐平台公开接口，部分曲目可能因为版权限制无法播放，可以切换音源再试。</div>
+          </div>
+        </div>
+        <div id="searchOut" style="display:none">
+          <div class="result-meta" id="resultMeta"></div>
+          <div class="tracklist" id="resultList"></div>
+          <div class="more" id="loadMore" style="display:none">加载更多</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 我的 ======================== -->
+  <section class="page-root" id="page-me" style="display:none">
+    <header class="bar">
+      <div class="bar__btn" data-goto="page-home"><div class="ic-menu"><i></i><i></i><i></i></div></div>
+      <div class="brand"><div class="brand__mark"><i></i><i class="hi"></i><i class="mid"></i></div><span class="brand__name">Meting</span><span class="brand__em">Player</span></div>
+      <div class="bar__btn" data-goto="page-search"><div class="ic-search"></div></div>
+    </header>
+    <div class="view">
+      <div class="page">
+        <div class="notice">
+          <div class="notice__dot">!</div>
+          <div class="notice__text">收藏保存在本机，不上传云端；播放记录和搜索历史也只存在本机。</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card" data-goto="page-favorites"><div class="stat-card__num" id="statFav">0</div><div class="stat-card__label">收藏</div></div>
+          <div class="stat-card" data-goto="page-history"><div class="stat-card__num" id="statHis">0</div><div class="stat-card__label">最近播放</div></div>
+          <div class="stat-card" data-goto="page-search"><div class="stat-card__num" id="statSearch">0</div><div class="stat-card__label">搜索历史</div></div>
+        </div>
+        <div class="card card--flat">
+          <div class="row" data-goto="page-favorites"><div class="row__label">我的收藏</div><div class="row__hint"><span id="favHint">本地保存</span><div class="arrow"></div></div></div>
+          <div class="divider"></div>
+          <div class="row" data-goto="page-history"><div class="row__label">播放历史</div><div class="row__hint"><span id="hisHint">仅本机</span><div class="arrow"></div></div></div>
+          <div class="divider"></div>
+          <div class="row" id="themeToggle"><div class="row__label">深浅色外观</div><div class="row__hint"><span id="themeLabel">浅色</span><div class="arrow"></div></div></div>
+          <div class="divider"></div>
+          <div class="row" id="clearAllRow"><div class="row__label">清空全部本地数据</div><div class="row__hint"><div class="arrow"></div></div></div>
+        </div>
+        <div class="card card--flat">
+          <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.0.0 (H5 / APK)</div></div>
+          <div class="divider"></div>
+          <div class="row"><div class="row__label">音源</div><div class="row__hint">Meting 协议 · 多实例兜底</div></div>
+          <div class="divider"></div>
+          <div class="row"><div class="row__label">AI 模型</div><div class="row__hint">GLM · glm-4-flash</div></div>
+        </div>
+        <div class="footer">
+          <div class="footer__text">Meting Player · 基于 Meting 协议</div>
+          <div class="footer__sub">音频由各音乐平台提供，仅供学习交流</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 收藏页 ======================== -->
+  <section class="page-root subpage" id="page-favorites" style="display:none">
+    <header class="bar">
+      <div class="bar__btn" data-back><div class="ic-back"></div></div>
+      <div class="bar__title">我的收藏</div>
+      <div class="bar__btn" id="clearFavs" style="opacity:.7">清空</div>
+    </header>
+    <div class="view">
+      <div class="page">
+        <div class="result-meta"><span id="favCount">共 0 首 · 保存在本机</span></div>
+        <div class="tracklist" id="favList"></div>
+        <div class="empty" id="favEmpty" style="display:none">
+          <div class="empty__title">还没有收藏</div>
+          <div class="empty__desc">在播放页点 ♥，喜欢的歌就存进本机了</div>
+          <div class="btn btn--solid" data-goto="page-search">去搜歌</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 播放历史页 ======================== -->
+  <section class="page-root subpage" id="page-history" style="display:none">
+    <header class="bar">
+      <div class="bar__btn" data-back><div class="ic-back"></div></div>
+      <div class="bar__title">播放历史</div>
+      <div class="bar__btn" id="clearHis" style="opacity:.7">清空</div>
+    </header>
+    <div class="view">
+      <div class="page">
+        <div class="result-meta"><span id="hisCount">共 0 条 · 仅本机</span></div>
+        <div class="tracklist" id="hisList"></div>
+        <div class="empty" id="hisEmpty" style="display:none">
+          <div class="empty__title">还没有播放记录</div>
+          <div class="empty__desc">播过一首歌后，这里会记下来（只存在本机）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 播放页 ======================== -->
+  <section class="np" id="playerPage" style="display:none">
+    <div class="np__bg" id="npBg"></div>
+    <div class="np__scrim"></div>
+    <div class="np__inner">
+      <div class="np__head">
+        <div class="np__icon" id="npBack"><div class="chev"></div></div>
+        <div class="np__head-title" id="npHeadTitle">Meting Player</div>
+        <div class="np__head-gap"></div>
+      </div>
+      <div class="np__stage"><div class="disc" id="disc"><div class="disc__ring"></div><div class="disc__art" id="discArt"></div></div></div>
+      <div class="np__meta">
+        <div class="np__name" id="npName">还没有播放</div>
+        <div class="np__artist" id="npArtist">去首页挑一首</div>
+      </div>
+      <div class="np__lyric" id="npLyric">
+        <div class="np__lyric-line" id="npLyricCur"></div>
+        <div class="np__lyric-next" id="npLyricNext"></div>
+      </div>
+      <div class="np__progress">
+        <input type="range" class="np__slider" id="npSeek" min="0" max="1000" value="0">
+        <div class="np__times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
+      </div>
+      <div class="np__controls">
+        <div class="np__side" id="npMode"><span class="np__mode" id="npModeLabel">列表循环</span></div>
+        <div class="np__btn" id="npPrev"><div class="ic-prev"></div></div>
+        <div class="np__main" id="npPlay"><div class="np__main-ic" id="npPlayIc"></div></div>
+        <div class="np__btn" id="npNext"><div class="ic-next"></div></div>
+        <div class="np__side np__side--right" id="npFav"><span class="heart" id="npHeart">♡</span></div>
+      </div>
+      <div class="np__chips">
+        <div class="pchip" id="npQueue"><div class="ic-queue"></div><span id="npQueueCount">队列 0</span></div>
+        <div class="pchip" id="npFavChip"><span id="npFavText">收藏</span></div>
+        <div class="pchip" id="npSource"><span id="npSourceName">音源</span><span class="pchip__switch">换源</span></div>
+      </div>
+    </div>
+
+    <div class="mask" id="queueMask" style="display:none"></div>
+    <div class="sheet" id="queueSheet" style="display:none">
+      <div class="sheet__grab"></div>
+      <div class="queue-head"><div class="queue-title">播放队列</div><div class="queue-count" id="qCount">0 首</div></div>
+      <div class="queue-list" id="queueList"></div>
+    </div>
+
+    <div class="mask" id="sourceMask" style="display:none"></div>
+    <div class="sheet" id="sourceSheet" style="display:none">
+      <div class="sheet__grab"></div>
+      <div class="queue-head"><div class="queue-title">换音源</div><div class="queue-count">换到别的平台再试一次</div></div>
+      <div class="source-list" id="sourceList"></div>
+      <div class="source-foot">换源只认歌名和歌手都一样的版本，不会放成翻唱。</div>
+    </div>
+
+    <div class="lyric-full" id="lyricFull" style="display:none">
+      <div class="lyric-full__head">
+        <div class="np__icon" id="lyricClose"><div class="chev chev--down"></div></div>
+        <div class="lyric-full__title"><div class="lyric-full__name" id="lfName"></div><div class="lyric-full__artist" id="lfArtist"></div></div>
+        <div class="np__head-gap"></div>
+      </div>
+      <div class="lyric-full__body" id="lfBody"></div>
+      <div class="lyric-full__foot">
+        <div class="lyric-full__time" id="lfTime">0:00 / 0:00</div>
+        <div class="lyric-full__btn" id="lfPlay"><div class="np__main-ic" id="lfPlayIc"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 迷你播放条 -->
+  <div class="mini" id="miniBar" style="display:none">
+    <div class="mini__progress"><div class="mini__bar" id="miniProg"></div></div>
+    <div class="mini__art" id="miniArt"></div>
+    <div class="mini__text">
+      <div class="mini__title" id="miniTitle">还没有播放</div>
+      <div class="mini__sub" id="miniArtist">去首页挑一首</div>
+    </div>
+    <div class="mini__play" id="miniPlay"><div class="ic-play" id="miniPlayIc"></div></div>
+    <div class="mini__queue" id="miniQueue"><div class="ic-queue"></div><span class="mini__count" id="miniCount" style="display:none">0</span></div>
+  </div>
+
+  <!-- 侧边抽屉 -->
+  <div class="mask" id="drawerMask" style="display:none"></div>
+  <div class="drawer" id="drawer" style="display:none">
+    <div class="drawer__head">
+      <div class="brand"><div class="brand__mark"><i></i><i class="hi"></i><i class="mid"></i></div><span class="brand__name">Meting</span><span class="brand__em">Player</span></div>
+      <div class="drawer__close" id="drawerClose">×</div>
+    </div>
+    <div class="drawer__list">
+      <div class="drawer__item" data-goto="page-home">首页</div>
+      <div class="drawer__item" data-goto="page-search">搜索</div>
+      <div class="drawer__item" data-goto="page-favorites">我的收藏</div>
+      <div class="drawer__item" data-goto="page-history">播放历史</div>
+      <div class="drawer__item" data-goto="page-me">我的</div>
+    </div>
+    <div class="drawer__foot">收藏仅保存在本机 · 基于 Meting 协议</div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" style="display:none"></div>
+
+  <!-- 底部导航 -->
+  <nav class="tabbar" id="tabbar">
+    <div class="tabbar__item is-active" data-goto="page-home" data-tab="page-home">
+      <div class="tabbar__indicator"></div>
+      <div class="tabbar__icon"><div class="ic-home"></div></div>
+      <div class="tabbar__label">首页</div>
+    </div>
+    <div class="tabbar__item" data-goto="page-search" data-tab="page-search">
+      <div class="tabbar__indicator"></div>
+      <div class="tabbar__icon"><div class="ic-mag"></div></div>
+      <div class="tabbar__label">搜索</div>
+    </div>
+    <div class="tabbar__item" data-goto="page-me" data-tab="page-me">
+      <div class="tabbar__indicator"></div>
+      <div class="tabbar__icon"><div class="ic-user"></div></div>
+      <div class="tabbar__label">我的</div>
+    </div>
+  </nav>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

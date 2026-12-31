@@ -760,3 +760,12 @@ miniprogram/
 ## Roadmap
 
 歌词滚动 → 歌单详情与分享 → 后台播放与锁屏控制（`BackgroundAudioManager`）→ 每日推荐与个性化。
+
+
+## Android APK（2026-12-31）
+
+`android/` 内置了一个纯 WebView 原生壳（无需 Capacitor / npm），加载 `android/app/src/main/assets/public/` 下的 H5 版（与小程序一比一：首页榜单、搜索、AI 找歌、播放页、歌词、换源、收藏纯本地）。
+
+- APK 构建：推送到 GitHub 后由 `.github/workflows/build-apk.yml` 自动构建签名，在 Actions 的 Artifacts 里下载 `MetingPlayer-APK`。
+- 签名：首次构建时 CI 自动生成 keystore 并回写仓库（`android/app/keystore.jks`），保证后续版本签名一致、可覆盖安装。
+- 小程序端改动：appid 移除（touristappid）、收藏改为纯本机存储（`services/favorites.ts` 已移除云端同步）。

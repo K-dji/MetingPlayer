@@ -316,8 +316,6 @@
         <view class="set-card">
           <view class="set-row"><text class="set-label">版本</text><text class="set-value">v{{appVersion}}</text></view>
           <view class="divider"></view>
-          <view class="set-row"><text class="set-label">AppID</text><text class="set-value">{{appId}}</text></view>
-          <view class="divider"></view>
           <view class="set-row"><text class="set-label">AI 模型</text><text class="set-value">{{aiModel}}</text></view>
           <view class="divider"></view>
           <view class="set-row">

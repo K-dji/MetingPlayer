@@ -1,0 +1,80 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Generate signing keystore (first run only)
+        id: keystore
+        working-directory: android
+        run: |
+          if [ ! -f app/keystore.jks ]; then
+            keytool -genkeypair -v \
+              -keystore app/keystore.jks \
+              -storepass meting2026 \
+              -alias meting \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -dname "CN=Meting Player, OU=Personal, O=Meting, L=CN, ST=CN, C=CN"
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+            echo "Keystore generated for the first time; subsequent builds will reuse it"
+          else
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Write keystore.properties
+        working-directory: android
+        run: |
+          cat > keystore.properties <<'EOF'
+          storePassword=meting2026
+          keyAlias=meting
+          keyPassword=meting2026
+          EOF
+
+      - name: Build release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Commit keystore (keep the same signature across builds)
+        if: steps.keystore.outputs.generated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add android/app/keystore.jks
+          git commit -m "chore: add signing keystore [skip ci]"
+          git push
+
+      - name: Collect APK
+        run: |
+          mkdir -p output
+          cp android/app/build/outputs/apk/release/*.apk output/MetingPlayer-v1.0.0.apk
+          ls -lh output/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MetingPlayer-APK
+          path: output/*.apk
+          retention-days: 90

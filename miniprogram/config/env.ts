@@ -6,7 +6,6 @@
  */
 export const APP_NAME = 'Meting Player';
 export const APP_VERSION = '0.8.1';
-export const APP_ID = 'wxe65a408c239ad6d6';
 
 /**
  * 云开发环境 ID。留空 = 用小程序默认环境。

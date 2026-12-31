@@ -1,5 +1,4 @@
 import {
-  APP_ID,
   APP_VERSION,
   AUDIO_HOST_HINTS,
   DEFAULT_API_TEMPLATE,
@@ -79,7 +78,6 @@ interface SettingsData {
   /** 后台连播自检的一句话结论 */
   bgSummary: string;
   appVersion: string;
-  appId: string;
   aiModel: string;
   playerItem: SongView | null;
   playerPlaying: boolean;
@@ -180,7 +178,6 @@ Page({
     preloadFileCount: 0,
     bgSummary: '',
     appVersion: APP_VERSION,
-    appId: APP_ID,
     aiModel: describeAiRuntime(),
     playerItem: null as SongView | null,
     playerPlaying: false,
