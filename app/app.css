@@ -701,3 +701,50 @@ body.theme-dark { --accent-text: #6fc9d6; }
 }
 .refresh-bar.visible { height: 26px; line-height: 26px; }
 
+
+/* ==========================================================================
+   v1.2.0：音量条 / 码率标签 / 聚合来源徽标 / 首次引导
+   ========================================================================== */
+
+.np__volume {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 10px; padding: 0 6px;
+}
+.np__vol-ic { font-size: 14px; flex: none; }
+.np__volume input {
+  flex: 1; height: 4px; -webkit-appearance: none; appearance: none;
+  background: rgba(255,255,255,0.22); border-radius: 2px; outline: none;
+}
+.np__volume input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.np__volume input::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 50%; background: #fff; }
+.np__volume input::-moz-range-track { height: 4px; background: rgba(255,255,255,0.22); border-radius: 2px; }
+
+.np__times { align-items: baseline; }
+.np__mid { text-align: center; }
+#npQuality {
+  font-size: 10px; color: #9ce6ef; border: 1px solid rgba(156,230,239,0.4);
+  border-radius: 999px; padding: 1px 7px;
+}
+#npQuality:empty { display: none; }
+
+.track__src {
+  font-size: 9.5px; color: var(--accent-text); background: var(--accent-soft);
+  border-radius: 999px; padding: 1px 6px; margin-right: 4px; flex: none;
+}
+
+.onboarding {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(7, 20, 26, 0.75);
+  display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.onboarding.visible { display: flex; }
+.onboarding__card {
+  background: var(--elev); border-radius: 22px; padding: 24px 20px;
+  max-width: 340px; width: 100%; color: var(--text);
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.onboarding__brand { justify-content: center; }
+.onboarding__title { font-size: 17px; font-weight: 800; text-align: center; }
+.onboarding__item { font-size: 13px; color: var(--text-2); line-height: 1.7; }
+.onboarding__go { width: 100%; }

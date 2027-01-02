@@ -156,6 +156,9 @@
             <div class="divider"></div>
             <div class="row"><div class="row__label">离线演示模式</div><div class="row__hint"><span class="toggle" id="optDemo"></span></div></div>
             <div class="hint-line">接口全部不可用时的保底演示音轨，开启后不请求网络</div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">聚合搜索</div><div class="row__hint"><span class="toggle" id="optAgg"></span></div></div>
+            <div class="hint-line">同时搜网易云 + 酷狗并合并结果，覆盖更广（稍慢一点，每行标注来源）</div>
           </div>
         </div>
         <div class="section">
@@ -170,8 +173,15 @@
         <div class="section">
           <div class="section-title">音源接口</div>
           <div class="card card--flat">
+            <div class="row" id="apiTestRow"><div class="row__label">接口连通测试</div><div class="row__hint"><div class="btn btn--ghost" id="apiTestBtn">测试</div></div></div>
             <div id="apiList"></div>
-            <div class="row" style="justify-content:flex-end;padding:10px 0 4px"><div class="btn btn--ghost" id="apiTestBtn">测试连通</div></div>
+            <div class="divider"></div>
+            <div class="row"><div class="row__label">自定义 Meting API</div><div class="row__hint"><span id="apiBaseState">内置多实例</span></div></div>
+            <div class="proxy-row">
+              <input id="apiBaseInput" placeholder="https://your-meting-api.com（留空用内置）">
+              <div class="btn btn--solid" id="apiBaseSave">保存</div>
+            </div>
+            <div class="hint-line">填自己的 Meting 服务地址后，搜索/解析/歌词全部走它；留空则用内置多实例兜底</div>
             <div class="divider"></div>
             <div class="row"><div class="row__label">音频中转</div><div class="row__hint"><span id="proxyState">未设置</span></div></div>
             <div class="proxy-row">
@@ -199,7 +209,7 @@
         <div class="section">
           <div class="section-title">关于</div>
           <div class="card card--flat">
-            <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.1.0</div></div>
+            <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.2.0</div></div>
             <div class="divider"></div>
             <div class="row"><div class="row__label">音源</div><div class="row__hint">Meting 协议 · 多实例兜底</div></div>
             <div class="divider"></div>
@@ -244,7 +254,7 @@
           <div class="row" id="clearAllRow"><div class="row__label">清空全部本地数据</div><div class="row__hint"><div class="arrow"></div></div></div>
         </div>
         <div class="card card--flat">
-          <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.1.0 (H5 / APK)</div></div>
+          <div class="row"><div class="row__label">版本</div><div class="row__hint">v1.2.0 (H5 / APK)</div></div>
           <div class="divider"></div>
           <div class="row"><div class="row__label">音源</div><div class="row__hint">Meting 协议 · 多实例兜底</div></div>
           <div class="divider"></div>
@@ -330,7 +340,7 @@
       </div>
       <div class="np__progress">
         <input type="range" class="np__slider" id="npSeek" min="0" max="1000" value="0">
-        <div class="np__times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
+        <div class="np__times"><span id="npCur">0:00</span><span class="np__mid"><span id="npQuality"></span></span><span id="npDur">0:00</span></div>
       </div>
       <div class="np__controls">
         <div class="np__side" id="npMode"><span class="np__mode" id="npModeLabel">列表循环</span></div>
@@ -343,6 +353,10 @@
         <div class="pchip" id="npQueue"><div class="ic-queue"></div><span id="npQueueCount">队列 0</span></div>
         <div class="pchip" id="npFavChip"><span id="npFavText">收藏</span></div>
         <div class="pchip" id="npSource"><span id="npSourceName">音源</span><span class="pchip__switch">换源</span></div>
+      </div>
+      <div class="np__volume">
+        <span class="np__vol-ic" id="volIcon">🔊</span>
+        <input type="range" id="npVol" min="0" max="100" value="100">
       </div>
     </div>
 
@@ -407,6 +421,18 @@
 
   <!-- Toast -->
   <div class="toast" id="toast" style="display:none"></div>
+
+  <!-- 首次使用引导 -->
+  <div class="onboarding" id="onboarding" style="display:none">
+    <div class="onboarding__card">
+      <div class="brand onboarding__brand"><div class="brand__mark"><i></i><i class="hi"></i><i class="mid"></i></div><span class="brand__name">Meting</span><span class="brand__em">Player</span></div>
+      <div class="onboarding__title">欢迎使用</div>
+      <div class="onboarding__item">🎵 首页榜单、精选歌单、搜索点歌即播；收藏保存在本机</div>
+      <div class="onboarding__item">📱 底部迷你条点击或上滑，打开带歌词的播放页</div>
+      <div class="onboarding__item">🛠 设置里可切换音质/音源、测试接口、自定义 Meting API</div>
+      <div class="btn btn--solid onboarding__go" id="onbGo">开始使用</div>
+    </div>
+  </div>
 
   <!-- 底部导航 -->
   <nav class="tabbar" id="tabbar">

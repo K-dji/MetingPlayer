@@ -69,16 +69,24 @@ jobs:
       - name: Collect APK
         run: |
           mkdir -p output
-          cp android/app/build/outputs/apk/release/*.apk output/MetingPlayer-v1.1.0.apk
+          cp android/app/build/outputs/apk/release/*.apk output/MetingPlayer-v1.2.0.apk
           ls -lh output/
+
+      - name: Build all-in-one zip (source + APK)
+        run: |
+          git archive --format=zip --prefix=MetingPlayer/ -o /tmp/src.zip HEAD
+          cd /tmp && mkdir repack && cd repack && unzip -q /tmp/src.zip
+          cp "$GITHUB_WORKSPACE/output/MetingPlayer-v1.2.0.apk" MetingPlayer/
+          zip -qr "$GITHUB_WORKSPACE/output/MetingPlayer-v1.2.0-all.zip" MetingPlayer
+          ls -lh "$GITHUB_WORKSPACE/output/"
 
       - name: Publish APK to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=v1.1.0
+          TAG=v1.2.0
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
-              --title "MetingPlayer v1.1.0" \
-              --notes "v1.1.0：功能对齐小程序（设置页/音质/艺人搜索/断点续播/自动换源/下一首预热/首页下拉刷新）；WebView 改用 WebViewAssetLoader 标准源，修复手机上播放条操控问题。"
-          gh release upload "$TAG" output/MetingPlayer-v1.1.0.apk --repo "$GITHUB_REPOSITORY" --clobber
+              --title "MetingPlayer v1.2.0" \
+              --notes "v1.2.0（借鉴 meting-player.pages.dev）：MediaSession 锁屏/耳机控制、音量记忆、码率显示、自定义 Meting API、聚合搜索、首次使用引导。"
+          gh release upload "$TAG" output/MetingPlayer-v1.2.0.apk output/MetingPlayer-v1.2.0-all.zip --repo "$GITHUB_REPOSITORY" --clobber

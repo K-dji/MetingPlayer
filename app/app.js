@@ -20,6 +20,15 @@ const API_ENDPOINTS = [
 ];
 
 function buildUrl(ep, server, type, id) {
+  // 设置了自定义 Meting API：所有请求都走它（地址拼接规则与外部服务一致）
+  const base = (getSettings().apiBase || '').trim().replace(/\/+$/, '');
+  if (base) {
+    let joiner = '/';
+    try { const path = new URL(base).pathname; joiner = (path === '/' || path === '') ? '/' : ''; } catch (e) {}
+    let url = base + joiner + '?server=' + encodeURIComponent(server) + '&type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id);
+    if (type === 'url') url += '&quality=' + encodeURIComponent(getSettings().quality || '320');
+    return url;
+  }
   let url = ep.template
     .replace('{server}', encodeURIComponent(server))
     .replace('{type}', encodeURIComponent(type))
@@ -28,7 +37,14 @@ function buildUrl(ep, server, type, id) {
   if (ep.key === 'kfjie') url += '&quality=' + encodeURIComponent(getSettings().quality || '320');
   return url;
 }
-function usable(server) { return API_ENDPOINTS.filter((ep) => !ep.servers || ep.servers.includes(server)); }
+function endpointsFor(server) { return API_ENDPOINTS.filter((ep) => !ep.servers || ep.servers.includes(server)); }
+/** 设置了自定义 API 时，所有请求收敛为一个自定义端点 */
+function endpointsFor(server) {
+  if ((getSettings().apiBase || '').trim()) {
+    return [{ key: 'custom', servers: null, search: true, stream: true, playlist: true }];
+  }
+  return API_ENDPOINTS.filter((ep) => !ep.servers || ep.servers.includes(server));
+}
 
 async function fetchWithTimeout(url, ms) {
   const ctrl = new AbortController();
@@ -112,6 +128,9 @@ const DEFAULT_SETTINGS = {
   useDemoData: false,
   audioProxy: '',
   mode: 'loop',
+  volume: 1,            // 音量 0~1，记忆上次设置
+  apiBase: '',          // 自定义 Meting API 地址，留空用内置多实例
+  aggregate: false,     // 聚合搜索：同时搜网易云+酷狗合并结果
 };
 function getSettings() { return Object.assign({}, DEFAULT_SETTINGS, lsGet(SET_KEY, {})); }
 function saveSettings(patch) {
@@ -210,7 +229,7 @@ async function fetchPlaylist(playlistId, server) {
   const hit = cache[playlistId];
   if (hit && Date.now() - hit.at < PLAYLIST_TTL && hit.list && hit.list.length) return hit.list;
 
-  for (const ep of usable(server)) {
+  for (const ep of endpointsFor(server)) {
     if (!ep.playlist) continue;
     try {
       const data = await fetchJson(buildUrl(ep, server, 'playlist', playlistId), 20000);
@@ -228,12 +247,43 @@ async function fetchPlaylist(playlistId, server) {
 const SEARCH_CACHE_TTL = 10 * 60 * 1000;
 async function searchSongs(word, server) {
   if (demoMode()) return demoSearch(word);
+  // 聚合搜索：网易云 + 酷狗并行，按「歌名+歌手」去重合并，每行标注来源
+  if (getSettings().aggregate && (server === 'netease' || server === 'kugou')) {
+    const cache = lsGet(SEARCH_CACHE_KEY, {});
+    const ck = 'agg|' + word;
+    const hit = cache[ck];
+    if (hit && Date.now() - hit.at < SEARCH_CACHE_TTL && hit.list) return hit.list;
+    const settled = await Promise.allSettled([
+      searchSingle(word, 'netease'),
+      searchSingle(word, 'kugou'),
+    ]);
+    const seen = new Set();
+    const merged = [];
+    const ordered = server === 'kugou' ? [settled[1], settled[0]] : settled;
+    ordered.forEach((r) => {
+      if (r.status !== 'fulfilled') return;
+      r.value.forEach((s) => {
+        const k = normalizeTitle(s.name) + '|' + normalizeTitle(s.artist);
+        if (seen.has(k)) return;
+        seen.add(k);
+        merged.push(Object.assign({}, s, { __src: (PLATFORM_META[s.source] || {}).name || s.source }));
+      });
+    });
+    if (merged.length) {
+      cache[ck] = { at: Date.now(), list: merged.slice(0, 60) };
+      lsSet(SEARCH_CACHE_KEY, cache);
+    }
+    return merged;
+  }
+  return searchSingle(word, server);
+}
+async function searchSingle(word, server) {
   const cache = lsGet(SEARCH_CACHE_KEY, {});
   const ck = server + '|' + word;
   const hit = cache[ck];
   if (hit && Date.now() - hit.at < SEARCH_CACHE_TTL && hit.list) return hit.list;
 
-  const eps = usable(server).filter((ep) => ep.search);
+  const eps = endpointsFor(server).filter((ep) => ep.search);
   for (const ep of eps) {
     try {
       const data = await fetchJson(buildUrl(ep, server, 'search', word));
@@ -328,7 +378,7 @@ async function resolveCrossPlatform(song) {
       const hits = await searchSongs(song.name + ' ' + firstArtist(song.artist), server);
       const hit = hits.find((s) => normalizeTitle(s.name) === normalizeTitle(song.name)) || hits[0];
       if (!hit) continue;
-      for (const ep of usable(server)) {
+      for (const ep of endpointsFor(server)) {
         if (!ep.stream) continue;
         try {
           const res = await fetchWithTimeout(buildUrl(ep, server, 'url', hit.id), 12000);
@@ -391,6 +441,12 @@ function fmtTime(t) {
   if (!t || !isFinite(t)) return '0:00';
   return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 }
+function qualityLabel(q) {
+  if (q === '999') return '无损';
+  if (q === '320') return '320K';
+  if (q === '192') return '192K';
+  return '128K';
+}
 
 /* ------------------------------- 断点续播 ------------------------------- */
 
@@ -419,7 +475,7 @@ async function resolveStream(song) {
     state.prewarmed = null;
     return { url };
   }
-  for (const ep of usable(song.source)) {
+  for (const ep of endpointsFor(song.source)) {
     if (!ep.stream) continue;
     try {
       const res = await fetchWithTimeout(buildUrl(ep, song.source, 'url', song.id), 12000);
@@ -495,6 +551,7 @@ async function playIndex(i) {
     state.playing = true;
     loadLyric(state.current);
     prewarmNext();
+    document.getElementById('npQuality').textContent = qualityLabel(getSettings().quality);
   } catch (e) {
     state.playing = false;
     state.error = e.message || '播放失败';
@@ -547,8 +604,8 @@ function cycleMode() {
 }
 
 audio.addEventListener('ended', () => nextSong(true));
-audio.addEventListener('play', () => { state.playing = true; renderPlayerStates(); });
-audio.addEventListener('pause', () => { state.playing = false; renderPlayerStates(); saveResume(); });
+audio.addEventListener('play', () => { state.playing = true; renderPlayerStates(); syncMediaSession(); });
+audio.addEventListener('pause', () => { state.playing = false; renderPlayerStates(); syncMediaSession(); saveResume(); });
 audio.addEventListener('loadedmetadata', () => {
   document.getElementById('npDur').textContent = fmtTime(audio.duration);
   // 短音频提示：量到的时长不到 40 秒，多半是试听/剪辑版
@@ -575,6 +632,55 @@ audio.addEventListener('error', () => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveResume(); });
 
+/* ------------------------------- MediaSession（锁屏 / 耳机线控） ------------------------------- */
+
+function syncMediaSession() {
+  if (!('mediaSession' in navigator) || !state.current) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: state.current.name,
+      artist: state.current.artist,
+      album: state.current.album || 'Meting Player',
+      artwork: state.current.cover
+        ? [{ src: state.current.cover, sizes: '512x512', type: 'image/jpeg' }]
+        : [],
+    });
+    navigator.mediaSession.playbackState = state.playing ? 'playing' : 'paused';
+  } catch (e) { /* 老内核忽略 */ }
+}
+if ('mediaSession' in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler('play', () => { audio.play().catch(() => {}); });
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', prevSong);
+    navigator.mediaSession.setActionHandler('nexttrack', () => nextSong(false));
+    navigator.mediaSession.setActionHandler('seekto', (d) => {
+      if (d && d.seekTime != null) audio.currentTime = d.seekTime;
+    });
+  } catch (e) { /* 部分动作不支持时忽略 */ }
+}
+
+/* ------------------------------- 音量（记忆上次设置） ------------------------------- */
+
+(function () {
+  const vol = Math.min(1, Math.max(0, typeof getSettings().volume === 'number' ? getSettings().volume : 1));
+  audio.volume = vol;
+  const slider = document.getElementById('npVol');
+  const icon = document.getElementById('volIcon');
+  slider.value = Math.round(vol * 100);
+  const volGlyph = () => {
+    const v = audio.volume;
+    icon.textContent = v === 0 ? '🔇' : (v < 0.5 ? '🔉' : '🔊');
+  };
+  volGlyph();
+  slider.addEventListener('input', (ev) => {
+    const v = ev.target.value / 100;
+    audio.volume = v;
+    saveSettings({ volume: v });
+    volGlyph();
+  });
+})();
+
 /* ================================ 歌词 ================================ */
 
 function parseLrc(text) {
@@ -598,7 +704,7 @@ async function loadLyric(song) {
   state.lyricActive = -1;
   document.getElementById('npLyricCur').textContent = '';
   document.getElementById('npLyricNext').textContent = '';
-  for (const ep of usable(song.source)) {
+  for (const ep of endpointsFor(song.source)) {
     try {
       const res = await fetchWithTimeout(buildUrl(ep, song.source, 'lrc', song.id), 10000);
       if (!res.ok) continue;
@@ -688,7 +794,7 @@ async function switchSource(target) {
     const hit = hits.find((s) => normalizeTitle(s.name) === normalizeTitle(song.name)) || hits[0];
     if (!hit) { toast('没有找到这首歌，换个平台试试'); return; }
     let url = null;
-    for (const ep of usable(target)) {
+    for (const ep of endpointsFor(target)) {
       if (!ep.stream) continue;
       try {
         const res = await fetchWithTimeout(buildUrl(ep, target, 'url', hit.id), 12000);
@@ -742,7 +848,7 @@ function trackHtml(s, opts) {
     (s.cover ? '<img loading="lazy" src="' + esc(s.cover) + '" onerror="this.remove()">' : esc(initial(s))) + '</div>';
   return '<div class="track ' + (active ? 'track--on' : '') + '" data-key="' + esc(songKey(s)) + '">' +
     indexPart + coverPart +
-    '<div class="track__main"><span class="track__name">' + esc(s.name) + '</span>' +
+    '<div class="track__main"><span class="track__name">' + (s.__src ? '<span class="track__src">' + esc(s.__src) + '</span>' : '') + esc(s.name) + '</span>' +
     '<div class="track__meta">' + esc(s.artist) + (s.album ? ' · ' + esc(s.album) : '') + '</div></div>' +
     (s.duration ? '<span class="track__time">' + durationText(s.duration) + '</span>' : '<div class="track__more">›</div>') +
     '</div>';
@@ -877,6 +983,7 @@ function updateNowPlaying() {
   renderHeart();
   renderQueue();
   highlightPlayingRows();
+  syncMediaSession();
 }
 
 function highlightPlayingRows() {
@@ -1021,6 +1128,14 @@ function renderSettingsPage() {
   demo.classList.toggle('is-on', !!s.useDemoData);
   demo.onclick = () => { saveSettings({ useDemoData: !s.useDemoData }); renderSettingsPage(); };
 
+  const agg = document.getElementById('optAgg');
+  agg.classList.toggle('is-on', !!s.aggregate);
+  agg.onclick = () => { saveSettings({ aggregate: !s.aggregate }); renderSettingsPage(); };
+
+  const base = (s.apiBase || '').trim();
+  document.getElementById('apiBaseInput').value = base;
+  document.getElementById('apiBaseState').textContent = base ? '已自定义' : '内置多实例';
+
   const ai = document.getElementById('optAi');
   ai.classList.toggle('is-on', !!s.aiEnabled);
   ai.onclick = () => {
@@ -1068,6 +1183,14 @@ document.getElementById('proxySave').addEventListener('click', () => {
   saveSettings({ audioProxy: v });
   document.getElementById('proxyState').textContent = v ? '已设置' : '未设置';
   toast(v ? '音频中转已保存' : '音频中转已清空');
+});
+document.getElementById('apiBaseSave').addEventListener('click', () => {
+  let v = document.getElementById('apiBaseInput').value.trim().replace(/\/+$/, '');
+  if (v && v.indexOf('http') !== 0) v = 'https://' + v;
+  saveSettings({ apiBase: v });
+  document.getElementById('apiBaseState').textContent = v ? '已自定义' : '内置多实例';
+  lsSet(SEARCH_CACHE_KEY, {});
+  toast(v ? '自定义 API 已保存，缓存已清空' : '已恢复内置多实例');
 });
 function renderStorageKB() {
   let bytes = 0;
@@ -1528,3 +1651,14 @@ if (state.queue.length && !state.current) {
   document.getElementById('miniBar').style.display = 'flex';
 }
 if (getSettings().theme === 'dark') document.body.className = 'theme-dark';
+
+/* 首次使用引导 */
+(function () {
+  if (lsGet('mp.h5.onboarded', false)) return;
+  const box = document.getElementById('onboarding');
+  box.classList.add('visible');
+  document.getElementById('onbGo').addEventListener('click', () => {
+    box.classList.remove('visible');
+    lsSet('mp.h5.onboarded', true);
+  });
+})();
